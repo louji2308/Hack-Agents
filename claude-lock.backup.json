@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "origin": {
+    "base_url": "https://api.anthropic.com",
+    "organization_id": "460ff66a-c238-49e0-acdb-a05b5aaa7c28",
+    "workspace_id": "wrkspc_018DxkACx8L948TkkuoHMdLG"
+  },
+  "resources": {
+    "./agents/orchestrator.md": {
+      "kind": "agent",
+      "id": "agent_01XNwxYPB2YfBbrYGgCmuiao",
+      "version": "1",
+      "hash": "bafc262006e71fa4aa5e10c10b747021",
+      "remote_hash": "e4de11ebea91fa09dc3cacffde4b7556",
+      "stamp": "1"
+    },
+    "./agents/seats/bottleneck-mathematician.md": {
+      "kind": "agent",
+      "id": "agent_01DoBgtRGGoEv1r3WXpEJDYh",
+      "version": "1",
+      "hash": "0dcffd3227ad8cc5b6cb384c6d5f1481",
+      "remote_hash": "ebceccaa75b3fd0d83bb0f9e3bb5b649",
+      "stamp": "1"
+    },
+    "./agents/seats/cold-reader.md": {
+      "kind": "agent",
+      "id": "agent_01DqeLwseBPy4TMB8s5dzWPR",
+      "version": "1",
+      "hash": "0059b43d532f16cca574f174829895ed",
+      "remote_hash": "e3d5b3cafd2d118b75fda5eee06e67f1",
+      "stamp": "1"
+    },
+    "./agents/seats/demo-engineer.md": {
+      "kind": "agent",
+      "id": "agent_01EfAV7vGfKrcW7ipoJKimRb",
+      "version": "1",
+      "hash": "6c444bb89c268aa8fa907bb6816d8ad2",
+      "remote_hash": "0d72145e55affc790037b91aa2ba245c",
+      "stamp": "1"
+    },
+    "./agents/seats/domain-insider.md": {
+      "kind": "agent",
+      "id": "agent_019QGL2iQNHyp9kXBSpqniTG",
+      "version": "1",
+      "hash": "1540fde014e06cb02d1720c6fcd49d91",
+      "remote_hash": "325ff05f2e9fb045e72b97602cf496a7",
+      "stamp": "1"
+    },
+    "./agents/seats/evidence-auditor.md": {
+      "kind": "agent",
+      "id": "agent_01KWtGZe3yZc1sfPu94yxcSQ",
+      "version": "1",
+      "hash": "e428cb80cc53762baa0c87bb6e5d343f",
+      "remote_hash": "dc39e28b63f7f2b62aa7141f2c0962a2",
+      "stamp": "1"
+    },
+    "./agents/seats/glue-master.md": {
+      "kind": "agent",
+      "id": "agent_01YMS9vNsJC7GTbvJcKoHBfb",
+      "version": "1",
+      "hash": "3cfd20118a12eb311d2e32030c07a887",
+      "remote_hash": "e22509a39d0eddb26df2352ef90bde10",
+      "stamp": "1"
+    },
+    "./agents/seats/judge-simulator.md": {
+      "kind": "agent",
+      "id": "agent_018bah34jTjSXS36YmtvmVew",
+      "version": "1",
+      "hash": "67505b15ebe240a3ebc6b47be369e650",
+      "remote_hash": "e86699c39201b4ef92e5472440ee7305",
+      "stamp": "1"
+    },
+    "./agents/seats/kill-scope.md": {
+      "kind": "agent",
+      "id": "agent_018AJtZGZZSc5WGF7dHWSFMQ",
+      "version": "1",
+      "hash": "cf2254e884f613e85b37727aa127895c",
+      "remote_hash": "9e92812539fa4788b55be7ac4a7fccbd",
+      "stamp": "1"
+    },
+    "./agents/seats/mechanism-importer.md": {
+      "kind": "agent",
+      "id": "agent_01J9HrtuFWrqPTVASn8bUGsj",
+      "version": "1",
+      "hash": "f64d31f93c0133ff5b23e96ce7ad4f21",
+      "remote_hash": "29541049f21523b75c559e3423f09427",
+      "stamp": "1"
+    },
+    "./agents/seats/meta-reviewer.md": {
+      "kind": "agent",
+      "id": "agent_01DoCKHMdQ1JEJvJybrL2rme",
+      "version": "1",
+      "hash": "f71e69428e23d298654461abf13a6a36",
+      "remote_hash": "ece01525b0c19ae80e63c87663851a57",
+      "stamp": "1"
+    },
+    "./agents/seats/paper-translator.md": {
+      "kind": "agent",
+      "id": "agent_01XtLwaporUKPST1eAE3vt9c",
+      "version": "1",
+      "hash": "a830d825ada4ac8d694232b202880136",
+      "remote_hash": "cbe34c15f2a5e43e1ec5730d08e82d88",
+      "stamp": "1"
+    },
+    "./agents/seats/principal-engineer.md": {
+      "kind": "agent",
+      "id": "agent_01Ss6z5Za44Tjh5AEydALUNo",
+      "version": "1",
+      "hash": "ac55900be271cc6cbb85d3fdac7cb8c1",
+      "remote_hash": "d1498331ed1fe3fb32a7eed7ab8d5a49",
+      "stamp": "1"
+    },
+    "./agents/seats/prior-art-hunter.md": {
+      "kind": "agent",
+      "id": "agent_014rh31QnfpymXLzRtse8xj5",
+      "version": "1",
+      "hash": "f2a0bbfa5657c8d0559eaf7c2e89834e",
+      "remote_hash": "ffeeb2332353e7463f71a520ea926f19",
+      "stamp": "1"
+    },
+    "./agents/seats/realist.md": {
+      "kind": "agent",
+      "id": "agent_01WjFw4VsuYysjWTz5k33g5g",
+      "version": "1",
+      "hash": "f468015349e485d8a3853a8b8be8da72",
+      "remote_hash": "6e5e93249816f65db42b5bb196909b77",
+      "stamp": "1"
+    },
+    "./agents/seats/red-team.md": {
+      "kind": "agent",
+      "id": "agent_015ojfPxFyd2Cku3htLTfgYs",
+      "version": "1",
+      "hash": "8d7115b5fa380ca893c2cd53a9cee3e9",
+      "remote_hash": "7aa06f3d5d6a9398c0d14404ad5cb634",
+      "stamp": "1"
+    },
+    "./agents/seats/reverse-engineer.md": {
+      "kind": "agent",
+      "id": "agent_01SJ97dZZ4Y8xWo5QzHyowES",
+      "version": "1",
+      "hash": "e32f65412df6dcecc784ed5f5c18f78b",
+      "remote_hash": "0d50030fd26bd6b048b9d2683e5899b2",
+      "stamp": "1"
+    },
+    "./environment.yaml": {
+      "kind": "environment",
+      "id": "env_01WdEi8qcm6FXzTYmLnQYwzT",
+      "hash": "f7a8ca1ff6a2a107bc23ef6697a3b203",
+      "remote_hash": "24c92558105493339ba1ca60e04b98ca",
+      "stamp": "2026-11-24T08:59:26.615996Z"
+    },
+    "./memory/grandmaster-corpus.yaml": {
+      "kind": "memory_store",
+      "id": "memstore_01TSKyoG7HT25kM4Jmz2xwGK",
+      "hash": "c2b5d4b2fa2d2b2e9e263ee8b73c6043",
+      "remote_hash": "c2b5d4b2fa2d2b2e9e263ee8b73c6043",
+      "stamp": "2026-11-24T08:59:27.384814Z"
+    },
+    "./memory/grandmaster-lessons.yaml": {
+      "kind": "memory_store",
+      "id": "memstore_01PVFJx2FatPs2g9SWS1AyXA",
+      "hash": "2966cdf67d17f32c8262c38e1867e0aa",
+      "remote_hash": "2966cdf67d17f32c8262c38e1867e0aa",
+      "stamp": "2026-11-24T08:59:28.120457Z"
+    },
+    "./skills/certification": {
+      "kind": "skill",
+      "id": "skill_01YYKmKwpS9B7RgnQ72qJonj",
+      "version": "skver_01Nv6NP9aSZKcknCBwygsTAV",
+      "hash": "7cdb4e22a07875b4b5d5e1889d02f8f3"
+    },
+    "./skills/dossier-template": {
+      "kind": "skill",
+      "id": "skill_01TmwsvXcYyDQHNXm24aEeEW",
+      "version": "skver_01S8kUaZNKBtDevYwqJk1qx6",
+      "hash": "0c24994032ed6bda55754fb24856f435"
+    },
+    "./skills/expert-lenses": {
+      "kind": "skill",
+      "id": "skill_01DUDjd9oHrxSwWZGMprcJti",
+      "version": "skver_01TLBuX7LuxXXMpdvnDWdk3t",
+      "hash": "35e47985f504a9c5e4edab3955df147c"
+    },
+    "./skills/funnel-protocol": {
+      "kind": "skill",
+      "id": "skill_011t3ky3JCn6ScsQ61cbYmYG",
+      "version": "skver_01JvnQReuC66tCaaCQtHrSxb",
+      "hash": "84c286c39411459a5d905bfbb4417438"
+    },
+    "./skills/long-running-ops": {
+      "kind": "skill",
+      "id": "skill_017DPp9oPLCstPBev6ydjAHa",
+      "version": "skver_01C8KSqNQdH2uZ5HXTPwVTH4",
+      "hash": "f8c00fb8ea5f8cc0c3663e2edb54c47f"
+    },
+    "./skills/reverse-engineering": {
+      "kind": "skill",
+      "id": "skill_019H5YGn5chkAkDqTMR5JZ2d",
+      "version": "skver_013vZsygDihBH8CJoSBEkJJc",
+      "hash": "9e2a8259987403fa0be1c6d62008d6a9"
+    },
+    "./skills/schemas": {
+      "kind": "skill",
+      "id": "skill_01QZKBxMECVRFp2o4vSKpxcD",
+      "version": "skver_01JDYwj47sK72XiPYpV4ufL9",
+      "hash": "a33f0ca66a8495e31122ba00037ee513"
+    }
+  }
+}
