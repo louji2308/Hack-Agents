@@ -1,0 +1,149 @@
+=== qnx virtio created:>2026-10-15
+5
+Mizzen-Studios/qnx-hostshare | 2026-11-12 | Read-only virtio-9p host-folder driver for QNX 8.0 in QEMU, as a resource manager
+SeongRaeNoh/fs-9p | 2026-11-21 | Test QNX 8.0 code on the QNX kernel from make, ctest and git bisect: a QNX driver mounts your host folder in a QEMU guest (virtio-9p).
+Tradoooo/passerelle | 2026-11-10 | Passerelle - shared folder for QNX 8.0 guests under QEMU: virtio transport (PCI/MMIO), 9P2000.L and virtiofs clients, resource manager, conf
+Marc-Dvci/Patchbay | 2026-11-16 | Virtio I2C and SPI master drivers for QNX 8.0, built on the QNX Driver Development Kit, with a back end that simulates real sensor chips, so
+Tradoooo/toile | 2026-11-12 | Toile — pilote virtio-gpu 2D et intégration Screen pour QNX 8.0 en invité (VM QEMU). Cœur portable C11 + jumeau Python + driver invité. QNX 
+=== qnx iommu OR smmu OR smmuman created:>2026-10-01
+522
+Shiyou-Qi/QNX-Agent | 2026-10-12 | Qi-NX — reverse-engineering agents for DeepSeek Harness A reverse-engineering toolkit for DSH: three selectable Agent presets, an MCP server
+JayJay3071/nbt-android-auto | 2026-11-09 | Wired Android Auto for the original BMW NBT head unit (QNX 6.5 x86): hardware video, iDrive controller, cluster navigation
+st1ng/nbtevo-carplay-advanced | 2026-11-13 | CarPlay Advanced Settings for the BMW / MINI NBT Evo head unit: full-screen CarPlay, iDrive knob and touchpad, turn-by-turn in the cluster a
+aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto | 2026-10-02 | Tegra-only Audi MHI2 MU1438 Virtual Cockpit integration: working CarPlay and Android Auto
+samertall/pulseguard-rt | 2026-11-10 | Offline QNX SDP 8.0 trace analyzer with dispatch latency insights, mutex-wait signals, interactive dashboards, and CI regression checks.
+harman-f/MHI2-MHI2Q-MH2P-Firmware-Toolkit | 2026-10-02 | Host-side extraction and analysis toolkit for MHI2/MHI2Q/MH2P firmware packages
+thegoodengineers/qnx-porter | 2026-11-10 | Agent that ports open-source C/C++ libraries to QNX 8.0, fixes build errors with reviewable patches, and proves each port with the library's
+bryanmishkin/supra-native-hud | 2026-11-16 | Native QNX tachometer for the Toyota GR Supra HUD: live RPM, persistent startup, factory-priority handoff and recovery
+1mikew/mst2-altscreen-carplay | 2026-10-10 | CarPlay maps on the Virtual Cockpit of MIB2 Standard (MST2) head units — work in progress
+EazyLee30/reberry | 2026-10-11 | The keyboard remembers. BlackBerry Classic restoration field notes, reusable agent skill and a trilingual journal.
+dsultanr/f515-adas-qnx | 2026-10-27 | F515 ADAS QNX: Android app, QNX FCW daemon, AutoSpeed model and portable build kit
+mukeshkbj/QNX | 2026-11-06 | 
+Octo-o-o-o/bb10-volte | 2026-10-27 | 让黑莓 Q10、Q20、Passport 用上 VoLTE。已支持移动、联通、电信；一次安装，后续关机换卡自动适配。Windows / macOS，开源实验版。
+Yalozo/nbt-aad-usb-tools | 2026-11-04 | USB installer, updater and uninstaller for NBT-AAD on NBT Evo ID5/ID6 (QNX). Independent community tool for research and educational use.
+iscle/mib-link | 2026-10-06 | MIB-Link: Wi-Fi management, browser console and TCP gateway for MHI2 head units on Pico W (RP2040) and ESP32-S3
+Nileshkrishesh/QNX | 2026-11-19 | 
+a78c7/touareg-cn-carplay-mods | 2026-10-22 | VW Touareg CR (2019-2023 MH2p): Fullscreen & Wireless CarPlay, Android Auto, HUD & Digital Cockpit Cluster Maps, 60fps Skins, Signed OTA — 途
+BexelOJ/QNX | 2026-10-22 | QNX 8.0 in Rpi4B+
+ChHaEoN/QNX | 2026-11-03 | 
+s4chinjha/qnx | 2026-11-21 | 
+deathwalker80/nbt-aa-tile | 2026-11-08 | Android Auto tile in the main menu of BMW/MINI NBT EVO head units, as a small program next to NBT-AAD (RRudkinp's CarLife mechanism)
+Thejalm/qnx | 2026-10-03 | 
+kingoftheland/qnx-doctor | 2026-11-16 | QNX Doctor — static analyzer for QNX Neutrino images (QNX Global Hackathon 2026)
+Alvaro-Soto-Aguilar/QNX | 2026-11-08 | 
+=== qnx tpm created:>2026-10-01
+0
+=== qnx rust driver created:>2026-10-01
+1
+Qerope/elysium-qnx | 2026-10-30 | Elysium-QNX: RISC-V microkernel with QNX-style message passing; drivers in Rust behind a C shim
+=== qnx kani OR cbmc OR verified created:>2026-10-01
+522
+Shiyou-Qi/QNX-Agent | 2026-10-12 | Qi-NX — reverse-engineering agents for DeepSeek Harness A reverse-engineering toolkit for DSH: three selectable Agent presets, an MCP server
+JayJay3071/nbt-android-auto | 2026-11-09 | Wired Android Auto for the original BMW NBT head unit (QNX 6.5 x86): hardware video, iDrive controller, cluster navigation
+st1ng/nbtevo-carplay-advanced | 2026-11-13 | CarPlay Advanced Settings for the BMW / MINI NBT Evo head unit: full-screen CarPlay, iDrive knob and touchpad, turn-by-turn in the cluster a
+aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto | 2026-10-02 | Tegra-only Audi MHI2 MU1438 Virtual Cockpit integration: working CarPlay and Android Auto
+johnsonliu51/audi-mmi3g-research | 2026-10-25 | Audi MMI 3G QNX research notes, verified progress and reproduction boundaries
+samertall/pulseguard-rt | 2026-11-10 | Offline QNX SDP 8.0 trace analyzer with dispatch latency insights, mutex-wait signals, interactive dashboards, and CI regression checks.
+harman-f/MHI2-MHI2Q-MH2P-Firmware-Toolkit | 2026-10-02 | Host-side extraction and analysis toolkit for MHI2/MHI2Q/MH2P firmware packages
+thegoodengineers/qnx-porter | 2026-11-10 | Agent that ports open-source C/C++ libraries to QNX 8.0, fixes build errors with reviewable patches, and proves each port with the library's
+DeltaX-Kairos/deltax-qnx-trace | 2026-11-18 | Offline QNX 8.0 IPC deadline investigator with verified decision replay
+ChHaEoN/qnx-mcp-server | 2026-11-09 | Read-only MCP server that diagnoses QNX 8.0 targets over verified SSH/SFTP
+bryanmishkin/supra-native-hud | 2026-11-16 | Native QNX tachometer for the Toyota GR Supra HUD: live RPM, persistent startup, factory-priority handoff and recovery
+1mikew/mst2-altscreen-carplay | 2026-10-10 | CarPlay maps on the Virtual Cockpit of MIB2 Standard (MST2) head units — work in progress
+web4light/geall-qnx8-studio | 2026-11-13 | G(E)A(L)L — Panoramiks · Asterisk · Obelisk Formal Verification & Workflow Studio for QNX SDP 8.0
+jeffrey-graham/qnx8-rt-inspector | 2026-11-10 | QNX-RT-Inspector: QNX SDP 8.0 Microkernel IPC Deadlock, Priority Inversion, WCET & secpol Verification Suite + Interactive Codelab
+jalnanco/neutrinoguard-qnx8 | 2026-11-23 | Host static analyzer, QNX 7.1 / Linux RT to QNX OS 8.0 migration engine, microkernel IPC deadlock verifier & secpol/IFS synthesizer
+EazyLee30/reberry | 2026-10-11 | The keyboard remembers. BlackBerry Classic restoration field notes, reusable agent skill and a trilingual journal.
+DesignMaster-Solutions/coldchain-guard-qnx | 2026-11-02 | Simulated vaccine-fridge guard on QNX 8.0: resource manager, deadline alarms, SLM crash restart, hash-chained audit verified on the host
+Elucidator-hky/qnx-link-proof | 2026-11-04 | Explain one QNX8 executable link failure with actual symbol evidence and opt-in cross-link verification.
+dsultanr/f515-adas-qnx | 2026-10-27 | F515 ADAS QNX: Android app, QNX FCW daemon, AutoSpeed model and portable build kit
+mukeshkbj/QNX | 2026-11-06 | 
+Octo-o-o-o/bb10-volte | 2026-10-27 | 让黑莓 Q10、Q20、Passport 用上 VoLTE。已支持移动、联通、电信；一次安装，后续关机换卡自动适配。Windows / macOS，开源实验版。
+Yalozo/nbt-aad-usb-tools | 2026-11-04 | USB installer, updater and uninstaller for NBT-AAD on NBT Evo ID5/ID6 (QNX). Independent community tool for research and educational use.
+iscle/mib-link | 2026-10-06 | MIB-Link: Wi-Fi management, browser console and TCP gateway for MHI2 head units on Pico W (RP2040) and ESP32-S3
+Nileshkrishesh/QNX | 2026-11-19 | 
+=== qnx io-sock created:>2026-10-01
+0
+=== qnx ivshmem created:>2025-01-01
+0
+=== qnx 10base-t1s OR tc6 OR lan865x
+2208
+varghes/Raspberry-QNX | 2016-08-27 | Raspberry Pi -QNX  ( BCM2835 )
+yinjinzhong/qnx | 2017-11-04 | QNX
+alexplaskett/QNXSecurity | 2015-11-13 | QNX and BB10 Security Tools
+RunzeJustin/qnx660 | 2016-12-30 | qnx660
+RunzeJustin/R-CarM3_Salvator_qnx70 | 2017-06-29 | QNX_700
+ReFirmLabs/qnx6-extractor | 2020-07-28 | extractor for QNX6 filesystem format.
+markotikvic/QNX-BBB | 2015-12-22 | QNX Neutrino on BeagleBoneBlack
+daileyet/qnx-beginner | 2020-07-09 | QNX beginer sample and learning meterials
+RunzeJustin/qnx650 | 2016-12-30 | qnx650
+qnx-ports/build-files | 2024-09-03 | QNX build files and instructions for ports
+zhuhaijun753/qnx700-vm_x86_64 | 2019-12-30 | 
+neal3991/QNX | 2018-11-20 | Real-Time Programming using QNX 7.0 - Neutrino RTOS
+varghes/QNX-QT-Apps | 2017-09-19 | QNX QT Applications 
+luka-dev/qnx65-armv7-toolchain | 2026-07-22 | Docker cross-toolchain for QNX Neutrino 6.5.0 armle-v7 - GCC C11 & C++17, Go, and Rust in one image.
+PX4/DriverFramework | 2015-11-03 | Operating system and flight stack agnostic driver framework for POSIX (Linux, NuttX, Mac OS, QNX, VxWorks).
+ubyyj/qnx660 | 2017-08-23 | qnx660 windows host
+NetherlandsForensicInstitute/qnxmount | 2022-12-01 | Filesystem parsers to mount non-standard QNX images.
+varghes/BeagleboneBlack-QNX-QT | 2017-09-01 | Beaglebone black (AM335X ) HDMI (TDA19988) QNX QT 
+arunpradeep-sec/RTOS-Using-QNX | 2026-01-25 | 
+kyo504/gles-tutorials | 2016-01-22 | OpenGL ES 2.0 Tutorials on QNX
+h4570/qnx-audi | 2021-08-22 | QNX game for Audi's MMI system
+hejunbok/ChangAn-QNX | 2018-05-17 | HG
+ADVANTECH-Corp/adv-imx6-qnx700-bsp | 2017-04-13 | 
+vocho/qnxpkgsrcmirror | 2015-09-30 | 
+=== qnx attestation created:>2026-10-01
+1
+CenterDigitalTrust/MD-Confirm-RTOS | 2026-11-11 | Tamper-evident camera-frame attestation on QNX 8.0: PRNU sensor check, timing jitter metrics, Ed25519-signed Merkle journal (RFC 6962), opti
+=== qnx dma created:>2026-10-01
+0
+=== qnx trace equivalence OR mmio trace created:>2026-10-01
+20
+samertall/pulseguard-rt | 2026-11-10 | Offline QNX SDP 8.0 trace analyzer with dispatch latency insights, mutex-wait signals, interactive dashboards, and CI regression checks.
+jajanb923-netizen/qnx-trace-lens | 2026-11-22 | QNX 8.0 scheduling analyzer: parses traceprinter output, detects priority inversions, renders an HTML report with an SVG timeline. Includes 
+DeltaX-Kairos/deltax-qnx-trace | 2026-11-18 | Offline QNX 8.0 IPC deadline investigator with verified decision replay
+NikhilGogu/qnx-trace-studio | 2026-11-03 | Explains missed deadlines on QNX OS 8.0 from a kernel trace. Names the priority inversion with its evidence. Perfetto output and a CI check.
+Aschenbath/kevscope | 2026-11-04 | QNX kernel trace (.kev) analysis: find priority inversions and open QNX 8.0 traces in Perfetto
+ml13c/resiliencelab | 2026-11-12 | QNX Hackathon Submission: Automatic deadline-miss analysis for QNX 8.0 message passing, using kernel traces.
+ClaudeOpusPremiumAgent/sendgraph | 2026-11-05 | Finds QNX message-passing deadlocks in a trace of a healthy system
+Fuze5k/qtrace | 2026-11-24 | strace for the QNX 8.0 microkernel: decode kernel-call and message-passing traces
+SeongRaeNoh/otel-qnx | 2026-11-22 | OpenTelemetry C++ v1.30.0 ported to QNX SDP 8.0 (x86_64), with W3C trace context carried across QNX message passing
+DmitriyTopka/qnx-blueprint | 2026-11-03 | Architecture contracts for QNX 8.0 systems, checked against kernel traces and enforced by security policy
+nlewisbyt-hash/deadlinelens | 2026-11-13 | A host tool that finds missed deadlines, jitter, and priority inversions in real QNX 8.0 traces.
+Khanhtnq/qnx-kev-doctor | 2026-11-14 | QNX SDP 8.0 Neutrino Microkernel .kev Trace, SRR IPC Deadlock & Priority-Inversion Analyzer (Rust + C++20)
+HammrLord/kevscope | 2026-11-19 | Find the 900 µs stall in a 2 GB QNX trace: streaming traceprinter analyser (deadline misses, culprits, IRQ/IPC timing) + codelab. QNX Global
+NoOneAhead/qnx-pulse | 2026-11-22 | QNX 8.0 Microkernel Trace, IPC Topology, Buildfile & Secpol Studio + Native C /dev/qnxpulse Resource Manager & Interactive Codelab
+Basekick-Labs/rtcollector-qnx | 2026-11-03 | Real-time-safe telemetry collector for QNX 8.0: kernel traces, system and app metrics, streamed to Arc or MQTT
+seunghyeon1004/pathfinder-qnx | 2026-11-05 | Pathfinder: a real-time trace doctor for QNX 8.0 — reproduces the 1997 Mars Pathfinder priority inversion and catches it automatically
+Khozhijon/kevscope | 2026-11-20 | Host tool for QNX SDP 8.0 kernel event traces: Perfetto timelines, scheduling stats and priority-inversion analysis from traceprinter output
+vinit1009/deadline-ci | 2026-11-09 | Turn QNX kernel traces into pass/fail timing tests for CI: latency, round-trip, jitter and CPU budgets, JUnit, SVG timelines, a GitHub Actio
+Tradoooo/replique | 2026-11-12 | Réplique — machine à remonter le temps pour QNX 8.0 : figer la trace au crash (Déclic), expliquer l'interblocage (Autopsie), rejouer l'ordon
+RakshitChaturvedi/Aion | 2026-11-08 | AION is a QNX-native real-time verification and root-cause analysis tool. It analyzes kernel traces to detect scheduling failures, reconstru
+=== qnx canfd OR can-fd OR sja1000 created:>2026-10-01
+523
+Shiyou-Qi/QNX-Agent | 2026-10-12 | Qi-NX — reverse-engineering agents for DeepSeek Harness A reverse-engineering toolkit for DSH: three selectable Agent presets, an MCP server
+JayJay3071/nbt-android-auto | 2026-11-09 | Wired Android Auto for the original BMW NBT head unit (QNX 6.5 x86): hardware video, iDrive controller, cluster navigation
+st1ng/nbtevo-carplay-advanced | 2026-11-13 | CarPlay Advanced Settings for the BMW / MINI NBT Evo head unit: full-screen CarPlay, iDrive knob and touchpad, turn-by-turn in the cluster a
+aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto | 2026-10-02 | Tegra-only Audi MHI2 MU1438 Virtual Cockpit integration: working CarPlay and Android Auto
+NikhilGogu/qnx-ctucanfd | 2026-11-03 | QNX 8.0 CAN FD driver for QEMU's CTU CAN FD board, built on libcan. Kill the driver and a supervisor restarts it. No CAN board needed.
+samertall/pulseguard-rt | 2026-11-10 | Offline QNX SDP 8.0 trace analyzer with dispatch latency insights, mutex-wait signals, interactive dashboards, and CI regression checks.
+harman-f/MHI2-MHI2Q-MH2P-Firmware-Toolkit | 2026-10-02 | Host-side extraction and analysis toolkit for MHI2/MHI2Q/MH2P firmware packages
+thegoodengineers/qnx-porter | 2026-11-10 | Agent that ports open-source C/C++ libraries to QNX 8.0, fixes build errors with reviewable patches, and proves each port with the library's
+wenizmohamed/qnx-brakewire-adas | 2026-11-21 | QNX Neutrino 8.0 ISO 26262 ASIL-D Brake-by-Wire, CAN-FD CRC-16 Validator & LiDAR/Radar Sensor Fusion Digital Twin
+bryanmishkin/supra-native-hud | 2026-11-16 | Native QNX tachometer for the Toyota GR Supra HUD: live RPM, persistent startup, factory-priority handoff and recovery
+1mikew/mst2-altscreen-carplay | 2026-10-10 | CarPlay maps on the Virtual Cockpit of MIB2 Standard (MST2) head units — work in progress
+EazyLee30/reberry | 2026-10-11 | The keyboard remembers. BlackBerry Classic restoration field notes, reusable agent skill and a trilingual journal.
+dsultanr/f515-adas-qnx | 2026-10-27 | F515 ADAS QNX: Android app, QNX FCW daemon, AutoSpeed model and portable build kit
+mukeshkbj/QNX | 2026-11-06 | 
+Octo-o-o-o/bb10-volte | 2026-10-27 | 让黑莓 Q10、Q20、Passport 用上 VoLTE。已支持移动、联通、电信；一次安装，后续关机换卡自动适配。Windows / macOS，开源实验版。
+Yalozo/nbt-aad-usb-tools | 2026-11-04 | USB installer, updater and uninstaller for NBT-AAD on NBT Evo ID5/ID6 (QNX). Independent community tool for research and educational use.
+iscle/mib-link | 2026-10-06 | MIB-Link: Wi-Fi management, browser console and TCP gateway for MHI2 head units on Pico W (RP2040) and ESP32-S3
+Nileshkrishesh/QNX | 2026-11-19 | 
+a78c7/touareg-cn-carplay-mods | 2026-10-22 | VW Touareg CR (2019-2023 MH2p): Fullscreen & Wireless CarPlay, Android Auto, HUD & Digital Cockpit Cluster Maps, 60fps Skins, Signed OTA — 途
+BexelOJ/QNX | 2026-10-22 | QNX 8.0 in Rpi4B+
+ChHaEoN/QNX | 2026-11-03 | 
+s4chinjha/qnx | 2026-11-21 | 
+deathwalker80/nbt-aa-tile | 2026-11-08 | Android Auto tile in the main menu of BMW/MINI NBT EVO head units, as a small program next to NBT-AAD (RRudkinp's CarLife mechanism)
+Thejalm/qnx | 2026-10-03 | 
+
+[exited with code 0]

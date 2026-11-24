@@ -1,6 +1,7 @@
 """Offline tests for client/run.py and client/score.py. No network: the anthropic SDK is replaced by a
 fake that replays scripted session events. Run: python tests/test_client.py (tests/validate.py runs it too)."""
 import json
+import os
 import sys
 import tempfile
 import types
@@ -423,6 +424,22 @@ with tempfile.TemporaryDirectory() as td:
     o = score.score_cert("gauntlet", "Prior-Art Hunter (bulk-crawl variant)", "g", json.dumps(list("abcdefghij")), d)
     check("review 11: variant name uses S6 thresholds", o["seat"] == "S6" and o["pass"] is False)
     check("review 11: gauntlet key without a seat is refused", "error" in score.score_cert("gauntlet", "S6", "noseat", "[]", d))
+
+# cloud containers: a dedicated key variable, pinned to the public API host
+_seen = {}
+fake.Anthropic = lambda **kw: _seen.update(kw) or "client"
+_saved = {k: os.environ.pop(k, None) for k in ("GM_ANTHROPIC_API_KEY",)}
+os.environ["GM_ANTHROPIC_API_KEY"] = "sk-test"
+run.make_client()
+check("GM_ANTHROPIC_API_KEY is used with the public API host",
+      _seen.get("api_key") == "sk-test" and _seen.get("base_url") == "https://api.anthropic.com")
+del os.environ["GM_ANTHROPIC_API_KEY"]
+_seen.clear()
+run.make_client()
+check("without GM_ANTHROPIC_API_KEY the SDK's own credential lookup is used", "api_key" not in _seen and "base_url" not in _seen)
+for k, v in _saved.items():
+    if v is not None:
+        os.environ[k] = v
 
 print(f"\n{passes} passed, {fails} failed")
 sys.exit(1 if fails else 0)

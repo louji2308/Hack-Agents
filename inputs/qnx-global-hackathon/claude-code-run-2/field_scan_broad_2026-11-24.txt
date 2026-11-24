@@ -1,0 +1,100 @@
+JayJay3071/nbt-android-auto | 2026-11-09 | Wired Android Auto for the original BMW NBT head unit (QNX 6.5 x86): hardware video, iDrive controller, cluster navigation
+st1ng/nbtevo-carplay-advanced | 2026-11-13 | CarPlay Advanced Settings for the BMW / MINI NBT Evo head unit: full-screen CarPlay, iDrive knob and touchpad, turn-by-turn in the cluster and HUD
+samertall/pulseguard-rt | 2026-11-10 | Offline QNX SDP 8.0 trace analyzer with dispatch latency insights, mutex-wait signals, interactive dashboards, and CI regression checks.
+thegoodengineers/qnx-porter | 2026-11-10 | Agent that ports open-source C/C++ libraries to QNX 8.0, fixes build errors with reviewable patches, and proves each port with the library's own tests on a QNX 
+bryanmishkin/supra-native-hud | 2026-11-16 | Native QNX tachometer for the Toyota GR Supra HUD: live RPM, persistent startup, factory-priority handoff and recovery
+mukeshkbj/QNX | 2026-11-06 | 
+Yalozo/nbt-aad-usb-tools | 2026-11-04 | USB installer, updater and uninstaller for NBT-AAD on NBT Evo ID5/ID6 (QNX). Independent community tool for research and educational use.
+Nileshkrishesh/QNX | 2026-11-19 | 
+ChHaEoN/QNX | 2026-11-03 | 
+s4chinjha/qnx | 2026-11-21 | 
+deathwalker80/nbt-aa-tile | 2026-11-08 | Android Auto tile in the main menu of BMW/MINI NBT EVO head units, as a small program next to NBT-AAD (RRudkinp's CarLife mechanism)
+kingoftheland/qnx-doctor | 2026-11-16 | QNX Doctor — static analyzer for QNX Neutrino images (QNX Global Hackathon 2026)
+Alvaro-Soto-Aguilar/QNX | 2026-11-08 | 
+girlb0ss1990/QNXIntegrationAdvisor | 2026-11-09 | The code for a tool that reports on the compability and the use of QNX Software within your current code
+darendrarp/qnx-hackathon-qnxcheck | 2026-11-19 | qnxcheck — host-side static analysis toolkit for QNX 8.0: mkifs buildfile linter, Linux-to-QNX portability scanner, license-free IFS inspector. QNX Global Hacka
+jalnanco/neutrinoguard-qnx8 | 2026-11-23 | Host static analyzer, QNX 7.1 / Linux RT to QNX OS 8.0 migration engine, microkernel IPC deadlock verifier & secpol/IFS synthesizer
+Matze89x/mib2q-ambient-fx | 2026-11-05 | Vehicle-reactive ambient lighting effects for the Audi MHI2Q (MU1329): Momentum, Momentum select, Atmosphere, Scroll and Drive, added to the MMI’s ambient light
+gil906/devpost-qnx-global-hackathon-31083 | 2026-11-14 | QNX-PulseScope: Real-Time IPC Oscilloscope & MCP Diagnostics Bridge for QNX SDP 8.0 (QNX Global Hackathon)
+olamidefasogbon/workcell-guard | 2026-11-23 | QNX HACKATHON PROJECT
+DesignMaster-Solutions/qnx8-resmgr-codelab | 2026-11-02 | Codelab: your first QNX 8.0 resource manager, built and booted from a Mac (Docker + QEMU)
+web4light/geall-qnx8-studio | 2026-11-13 | G(E)A(L)L — Panoramiks · Asterisk · Obelisk Formal Verification & Workflow Studio for QNX SDP 8.0
+the-qnx-quirks/qnx8-resmgr-driver | 2026-11-17 | 
+alwaysalearner1234/qnx8-resmgr-driver | 2026-11-17 | 
+jeffrey-graham/qnx8-rt-inspector | 2026-11-10 | QNX-RT-Inspector: QNX SDP 8.0 Microkernel IPC Deadlock, Priority Inversion, WCET & secpol Verification Suite + Interactive Codelab
+80ie/jian | 2026-11-14 | qnx-esque panel
+charry99/qnx-health-checker | 2026-11-10 | QNX Project Health Checker — static analysis for QNX 8.0 projects (QNX Global Hackathon, Developer Tooling & Host Tools)
+CodeSteve1/QNX_kernel_knights_CHN-025 | 2026-11-20 | QNX Hackathon Finals Submission
+kbns2000/qsentry | 2026-11-07 | On-device sensor-fault sentinel for QNX 8.0 (QNX Global Hackathon)
+atommonarchbeam/qnxjixvj | 2026-11-16 | 
+FreZZZeR/evocode | 2026-11-10 | Clean-room open-source toolkit for BMW NBT EVO (QNX): coding (BMWSigVerify), FSC owner-CA activations, and OPT_DEBUG root over ENET/HSFZ. Pure-stdlib Python.
+Gemmahadi/qnx-buildfile-lint | 2026-11-18 | qnx-buildfile-lint — QNX 8.0 mkifs buildfile linter + IFS image inspector
+MSAbhishek22/cagecheck-qnx | 2026-11-05 | CageCheck port to QNX 8.0 — prep and scaffold for the QNX hackathon port; not yet run on QNX or submitted.
+DesignMaster-Solutions/qnxrun | 2026-11-03 | cargo run for QNX 8.0: compile, deliver and run on a QNX target in QEMU from macOS or Linux, with the exit code back on the host
+itulo/resfuzz | 2026-11-17 | Coverage-guided fuzzer for QNX 8.0 resource managers (QNX Global Hackathon)
+dualwarez/qnx-copilot | 2026-11-19 | AI build/run companion for QNX 8.0 - QNX Global Hackathon 2026
+suganthikannan093-hue/qnxray | 2026-11-04 | 
+coledemole52/qnxscout | 2026-11-05 | QNX 8.0 port-readiness scanner for C/C++: source locations, fixes, and QNX evidence. Apache-2.0.
+skye-cqu/qnx-test-farm | 2026-11-10 | QNX Test Farm - AI-orchestrated parallel QNX 8.0 QEMU regression grid | QNX Global Hackathon 2026 entry (Developer Tooling & Host Tools)
+lifeofmorr/qnxtrace | 2026-11-24 | Boot-health CI for QNX 8.0 targets — console + slog2 log analysis with a crash-tier health gate
+Lion0871/qpa-qnx-portability-audit | 2026-11-22 | QNX Portability Audit - scan Linux/POSIX C/C++ for QNX 8.0 (Neutrino) portability blockers. QNX Global Hackathon 2026 entry.
+slowwwkiss/qnxkit | 2026-11-16 | 
+amazing200guy1-a11y/qnxguard | 2026-11-03 | Real-Time Microkernel Memory Circuit-Breaker & IPC Anomaly Sentinel for BlackBerry QNX 8.0 RTOS
+sawi57003-ops/qnxrun | 2026-11-23 | One-command QNX 8.0 image builder and QEMU runner (QNX Global Hackathon 2026)
+kontenlaris-studio/qnx-host-kit | 2026-11-21 | Host tool for QNX 8.0 development: scaffold QNX C projects, analyze slog2 logs, readiness-check submissions. QNX Global Hackathon 2026.
+nyxlabs29-cyber/qnxport | 2026-11-07 | Host-side porting assistant for QNX OS 8.0: scans C/C++ Linux projects, reports what to change (Markdown/JSON/SARIF), generates qcc/CMake scaffolds. Built by AI
+urelkdubdqwr/qnxprobe | 2026-11-19 | Host-based static scanner flagging real-time hazards in QNX 8.0 C/C++ sources
+koboejare/qnxbcg | 2026-11-14 | 
+taufik52/qnxrt | 2026-11-13 | 
+roothongkong-ctrl/AU57x-R22-QNX65-Build | 2026-11-21 | 
+atss0/qnx-hotswap | 2026-11-08 | Upgrade a running QNX 8.0 driver without its clients noticing (QNX Global Hackathon 2026)
+cezo484/qnx-logscan | 2026-11-19 | 
+NikhilGogu/qnx-ctucanfd | 2026-11-03 | QNX 8.0 CAN FD driver for QEMU's CTU CAN FD board, built on libcan. Kill the driver and a supervisor restarts it. No CAN board needed.
+lsalazar3d/qnx-schedgate | 2026-11-19 | schedgate: a deadline-check tool for QNX real-time task schedules (hackathon entry, AI-assisted)
+gavin-rose/elixir-qnx | 2026-11-03 | Erlang/OTP, Elixir and Phoenix LiveView on QNX 8.0 (x86_64 + aarch64), with an upstream OTP cross-compile PR
+seunghyeon1004/pathfinder-qnx | 2026-11-05 | Pathfinder: a real-time trace doctor for QNX 8.0 — reproduces the 1997 Mars Pathfinder priority inversion and catches it automatically
+josepha-mayo/continuum-qnx | 2026-11-18 | Rehearse live service updates on QNX 8 and capture the first behavioral difference.
+Pritahi/vitalsguard-rt | 2026-11-12 | Deterministic real-time patient-vitals alarm engine for QNX 8.0 (QNX Global Hackathon)
+A2aji/qnx-lint | 2026-11-20 | qnx-lint: a QNX 8.0 portability checker for C/C++ code — scan for Linux-only APIs, get fix suggestions, and generate QNX build scaffolding. Built for the QNX Gl
+DmitriyTopka/qnx-blueprint | 2026-11-03 | Architecture contracts for QNX 8.0 systems, checked against kernel traces and enforced by security policy
+Shine-5705/port8 | 2026-11-18 | Find what breaks moving QNX SDP 7.1 code to QNX 8.0. Doc-cited rules, SARIF, GitHub Action. QNX Global Hackathon 2026.
+PHONGUIT22/QNX-aegis | 2026-11-10 | Real-time QNX Neutrino RTOS 8.0 microkernel inspector, IPC deadlock detective, ClockCycles() benchmark, and autonomous AI hot-patching MCP server.
+Qasim-Hamid/intrinsic-qnx | 2026-11-18 | 
+yohunshadow/nats-qnx | 2026-11-21 | NATS messaging for QNX 8.0: nats.c port + /dev/nats resource manager with pulse-driven subscribers
+D1349375/fprime-qnx | 2026-11-18 | 
+mura0420/usecheck | 2026-11-15 | Check QNX usage messages against getopt() and previe what use prints (QNX SDP 8.0)
+shamanth-p911/QNX_car | 2026-11-08 | 
+JoshuaF-ML/triage-qnx | 2026-11-15 | Real-time AI inference for QNX 8.0 where the OS enforces deadlines: a resource manager that inherits caller priority, so a life-critical question preempts a cha
+Basekick-Labs/rtcollector-qnx | 2026-11-03 | Real-time-safe telemetry collector for QNX 8.0: kernel traces, system and app metrics, streamed to Arc or MQTT
+LeeJinMing/qnx-runcheck | 2026-11-22 | A host tool for diagnosing QNX 8 build, target connection, upload, and run stages.
+dcain2336/entr-qnx | 2026-11-16 | Port of entr (file-change command runner) to QNX 8.0 — QNX Global Hackathon entry
+Azharelly/Orbisafe-QNX | 2026-11-20 | Distance-based safety controller for robots on QNX 8.0: MOVE/SLOW/STOP decisions, input validation, timeout-triggered SAFE MODE and recovery.
+jbzhu1029-creator/qnx-devkit-helper | 2026-11-04 | Host-side developer tooling for QNX SDP 8.0 projects (QNX Global Hackathon 2026)
+mimimoneydev/qnx-chronoscope | 2026-11-08 | Prove exactly when your code runs — a host-based determinism workbench for QNX Neutrino 8.0 (QNX Global Hackathon 2026, Developer Tooling & Host Tools)
+Qidianyan/relmw-qnx | 2026-11-11 | relmw-qnx — Real-time runtime assurance, 1 kHz Simplex physical safety shield & reliability supervisor for Physical AI on QNX SDP 8.0
+tapaderuza/vigil-qnx | 2026-11-19 | Vigil: a bedside patient-monitor alarm engine for QNX 8.0 (NEWS2, IEC 60601-1-8 style alarms, message passing, resource managers)
+satyarthshukla500/qnx-cbom | 2026-11-24 | Crypto bill of materials and readiness checker for QNX 8.0 images and live targets
+Mizzen-Studios/qnx-hostshare | 2026-11-12 | Read-only virtio-9p host-folder driver for QNX 8.0 in QEMU, as a resource manager
+poowa-gg/aurapulse-qnx | 2026-11-13 | Deterministic mixed-criticality safety sentinel on QNX SDP 8.0. Isolates stochastic Edge AI from surgical & cobot actuators using a custom user-space POSIX Reso
+luongs3/qnx-jitterscope | 2026-11-04 | 
+jakethehoffer/qnx-ipc | 2026-11-12 | Safe Rust for QNX 8.0 native message passing, pulses and resource managers
+SRKRZ23/kuksa-qnx | 2026-11-19 | Eclipse Kuksa Databroker on QNX 8.0 (x86_64 + aarch64): reproducible Rust porting layer, native QNX CAN feeder, gRPC tests
+vijay-v-bhoyar/qnx-faultlab | 2026-11-03 | QNX service-failure drills with native QEMU validation and an offline evidence report.
+NikhilGogu/qnx-mcp | 2026-11-03 | MCP server that gives a coding agent 21 typed tools to build, run and debug on QNX OS 8.0 targets. No shell on the target. Stale cores are refused.
+efimov-agent/qnx-portscan | 2026-11-11 | Static scanner for Linux-only APIs in C/C++ code with QNX Neutrino 8.0 replacements + headless QEMU ctest runner
+Srishanth6/sentinelnode-qnx | 2026-11-14 | QNX 8.0 real-time capacitor health monitor (SentinelNode port) for the QNX Boundless Builder Hackathon 2026
+LeDenti/antitout-qnx | 2026-11-20 | Post-quantum immune black box for QNX 8.0: SHA3 chain, ML-DSA-65 seals, SLH-DSA roots, and an immune supervisor guarding a real-time dispensing loop
+Tradoooo/qnx-dossier | 2026-11-11 | Dossier QNX Global Hackathon 2026 : inventaire documenté des manques de QNX SDP 8.0, classement noté de 140 idées, trois cahiers des charges (Tamis, Glane, Écla
+kbns2000/qnx-ipcbench | 2026-11-08 | QNX 8.0 message passing & timer latency profiler wit host-side report (QNX Global Hackathon)
+real0xSI/qnx-sensorhub | 2026-11-16 | QNX-native virtual-sensor resource manager (/dev/sensor0 + /dev/sensor1) with sensorctl client and threshold pulse alerts — QNX Hackathon 2026, Low-level Softwa
+satsxrands/whisper-qnx | 2026-11-22 | Offline voice commands on QNX 8.0: whisper.cpp cross-built for QNX, VAD + fixed in-car grammar, QEMU demo
+pogg-ux/interceptor-qnx | 2026-11-22 | Passthrough, read-and-log Interceptor for legacy PLC and relay machine control, running on QNX 8.0. Includes a simulated machine and a virtual PLC.
+KDS142/QNX_qprobe | 2026-11-21 | 
+arxhww/qnx-portcheck | 2026-11-03 | Host-side scanner for Linux-only APIs when porting C/C++ to QNX 8.0
+Krelativ/qnx-os | 2026-11-06 | 
+dropjoin/sentinel-qnx | 2026-11-06 | Security auditor that catches production-unsafe QNX 8.0 images before they ship. QNX Global Hackathon entry.
+Marc-Dvci/rmw_qnx | 2026-11-16 | A ROS 2 middleware for QNX 8.0 that carries messages through the kernel's own message passing, so a robot's high-priority node stays high-priority when it calls
+sidsri14/qnx-guard | 2026-11-21 | 
+Harishrawal2/qnx-pulseguard | 2026-11-22 | 
+ToniAdreal/qnx-teleop | 2026-11-07 | Real-time telemetry responder on QNX SDP 8.0 (QNX Global Hackathon, Robotics & Medical track) — TwinTeleop binary frame protocol, SCHED_FIFO + ClockCycles servi
+ByungwoongYoo/bootwave-qnx | 2026-11-12 | BootWave is a Windows/Python host tool that turns one explicit service configuration into a QNX 8.0 BSP fragment, an SLM configuration and a small readiness hel

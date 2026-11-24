@@ -55,6 +55,7 @@ CANDIDATES_NOTE = ("Candidate files for the Stage 7 tournament are mounted read-
 UNATTENDED_NUDGE = ("This is an unattended run and nobody will reply. Continue the protocol with defaults, "
                     "state the assumption at the top of the dossier, and finish the deliverables.")
 MAX_NUDGES = 3
+GM_API_BASE_URL = "https://api.anthropic.com"
 
 
 # ============================================================================ configuration
@@ -103,8 +104,14 @@ def make_client():
         import anthropic
     except ImportError:
         raise SystemExit("The anthropic package is not installed. Install it with: pip install -r client/requirements.txt")
-    # Credentials: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+    # Credentials: GM_ANTHROPIC_API_KEY, else ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+    # GM_ANTHROPIC_API_KEY exists for Claude Code cloud containers: there ANTHROPIC_* variables belong to Claude Code
+    # itself, so the grandmaster key gets its own name and the client pins the public API host instead of inheriting
+    # ANTHROPIC_BASE_URL.
     # The SDK retries 408/409/429/5xx itself; the event loop reconnects if those retries run out.
+    key = os.environ.get("GM_ANTHROPIC_API_KEY")
+    if key:
+        return anthropic.Anthropic(api_key=key, base_url=GM_API_BASE_URL, max_retries=4)
     return anthropic.Anthropic(max_retries=4)
 
 
