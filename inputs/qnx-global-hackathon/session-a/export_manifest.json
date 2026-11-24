@@ -1,16 +1,43 @@
 {
   "session": "sesn_01URhNys9ke1LgALWYmxs9hZ",
-  "threads": 28,
-  "events": 3541,
+  "threads": 39,
+  "events": 6412,
   "files_rebuilt": [
     "/workspace/candidates/audit/L1_screen_S7.json",
     "/workspace/candidates/audit/L1_screen_S7.md",
+    "/workspace/candidates/audit/L2_unblock.json",
+    "/workspace/candidates/audit/cand_0_01_stage4.md",
+    "/workspace/candidates/audit/cand_0_02_stage4.md",
+    "/workspace/candidates/audit/cand_0_03_stage4.md",
+    "/workspace/candidates/audit/cand_0_04_stage4.md",
+    "/workspace/candidates/audit/cand_0_05_stage4.md",
+    "/workspace/candidates/audit/cand_0_06_stage4.md",
+    "/workspace/candidates/audit/cand_0_07_stage4.md",
+    "/workspace/candidates/audit/cand_0_08_stage4.md",
+    "/workspace/candidates/audit/cand_0_09_stage4.md",
+    "/workspace/candidates/audit/cand_1_02_stage4.md",
+    "/workspace/candidates/audit/cand_1_03_L2_unblock.md",
+    "/workspace/candidates/audit/cand_1_03_stage4.md",
+    "/workspace/candidates/audit/cand_1_04_stage4.md",
+    "/workspace/candidates/audit/cand_1_05_stage4.md",
+    "/workspace/candidates/audit/cand_1_06_L2_unblock.md",
+    "/workspace/candidates/audit/cand_1_06_stage4.md",
+    "/workspace/candidates/audit/cand_1_07_stage4.md",
+    "/workspace/candidates/audit/cand_1_08_stage4.md",
+    "/workspace/candidates/audit/cand_1_09_stage4.md",
+    "/workspace/candidates/audit/cand_1_10_L2_unblock.md",
+    "/workspace/candidates/audit/cand_1_10_stage4.md",
+    "/workspace/candidates/audit/cand_1_11_stage4.md",
+    "/workspace/candidates/audit/cand_1_13_L2_unblock.md",
+    "/workspace/candidates/audit/cand_1_13_stage4.md",
+    "/workspace/candidates/audit/cand_1_15_stage4.md",
     "/workspace/candidates/distance/cand_0_01.json",
     "/workspace/candidates/distance/cand_0_02.json",
     "/workspace/candidates/distance/cand_0_03.json",
     "/workspace/candidates/distance/cand_0_04.json",
     "/workspace/candidates/distance/cand_0_05.json",
     "/workspace/candidates/distance/cand_0_06.json",
+    "/workspace/candidates/distance/cand_0_07.json",
     "/workspace/candidates/distance/cand_0_08.json",
     "/workspace/candidates/distance/cand_1_02.json",
     "/workspace/candidates/distance/cand_1_03.json",
@@ -19,9 +46,11 @@
     "/workspace/candidates/distance/cand_1_06.json",
     "/workspace/candidates/distance/cand_1_07.json",
     "/workspace/candidates/distance/cand_1_08.json",
+    "/workspace/candidates/distance/cand_1_09.json",
     "/workspace/candidates/distance/cand_1_10.json",
     "/workspace/candidates/distance/cand_1_11.json",
     "/workspace/candidates/distance/cand_1_13.json",
+    "/workspace/candidates/distance/cand_1_15.json",
     "/workspace/candidates/gen1/S3/claims.jsonl",
     "/workspace/candidates/gen1/S3/s3-aps-driver-pair.json",
     "/workspace/candidates/gen1/S3/s3-bit-fmeda-uart.json",
@@ -32,6 +61,8 @@
     "/workspace/candidates/gen1/S4/fmeda-measured-dc.json",
     "/workspace/candidates/gen1/S4/hostile-device-audit.json",
     "/workspace/candidates/gen1/S4/tpm-measured-boot-broker.json",
+    "/workspace/candidates/spikes/cand_1_10/qemu_demo/demo.py",
+    "/workspace/candidates/spikes/cand_1_10/qemu_demo/qmp.py",
     "/workspace/corpus/staging/stage4_cand_0_01.claims.jsonl",
     "/workspace/corpus/staging/stage4_cand_0_02.claims.jsonl",
     "/workspace/corpus/staging/stage4_cand_0_03.claims.jsonl",
@@ -255,18 +286,145 @@
     ],
     "/workspace/candidates/distance/cand_0_05.json": [
       "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_07.json": [
+      "Prior-Art Hunter"
+    ],
+    "/tmp/note.txt": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_15.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_09.json": [
+      "Prior-Art Hunter"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s6_stage4_cand_1_09.md": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/audit/cand_1_07_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_11_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_tpm_batch.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_cand_1_07_1_11.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_02_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_02_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_06_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_01_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_03_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_09_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_cand_0_01_0_03_0_09.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_05_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_13_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_06_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_15_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_04_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_batch_0_04_0_06_1_06_1_15.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_07_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_08_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_batchA.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_10_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_03_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_stage4_audit_batch_0_07_0_08_1_10_1_03.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_0_05_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_09_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_04_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_08_stage4.md": [
+      "Evidence Auditor"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s13_L2_unblock_wip.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_06_L2_unblock.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_10_L2_unblock.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_13_L2_unblock.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/cand_1_03_L2_unblock.md": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/audit/L2_unblock.json": [
+      "Evidence Auditor"
+    ],
+    "/workspace/candidates/spikes/cand_1_10/qemu_demo/qmp.py": [
+      "Glue Master"
+    ],
+    "/workspace/candidates/spikes/cand_1_10/qemu_demo/demo.py": [
+      "Glue Master"
     ]
   },
-  "edits_not_replayed": [],
+  "edits_not_replayed": [
+    "/workspace/candidates/audit/L2_unblock.json: an edit could not be replayed (file written by bash, or text not found)"
+  ],
   "paths_touched_by_bash_not_rebuilt": [
+    "/mnt/session/outputs/dossier.md",
     "/mnt/session/outputs/session_a_state.tar.gz.",
+    "/mnt/session/outputs/session_state.tar.gz.",
     "/workspace/candidates",
     "/workspace/candidates/",
     "/workspace/candidates/*.json,",
     "/workspace/candidates/,",
     "/workspace/candidates/0*.md",
     "/workspace/candidates/audit",
+    "/workspace/candidates/audit/*",
     "/workspace/candidates/cand_0_05.json",
+    "/workspace/candidates/cand_1_03.json",
+    "/workspace/candidates/distance/*.json",
     "/workspace/candidates/gen1",
     "/workspace/candidates/gen1/",
     "/workspace/candidates/gen1/*/",
@@ -281,8 +439,46 @@
     "/workspace/candidates/genomes",
     "/workspace/candidates/genomes/*.json",
     "/workspace/candidates/genomes/gn_cand_*.json",
+    "/workspace/candidates/genomes/gn_cand_1_03.json",
     "/workspace/candidates/genomes/gn_{cid}.json",
+    "/workspace/candidates/spikes",
+    "/workspace/candidates/spikes/",
+    "/workspace/candidates/spikes/cand_1_03",
+    "/workspace/candidates/spikes/cand_1_03/cansim.py",
+    "/workspace/candidates/spikes/cand_1_03/qemu_patch",
+    "/workspace/candidates/spikes/cand_1_03/qemu_patch/*.patch",
+    "/workspace/candidates/spikes/cand_1_03/qemu_patch/0001-can-timed-bus-sja1000-abort.patch",
+    "/workspace/candidates/spikes/cand_1_03/{cansim.py,run.py}.",
+    "/workspace/candidates/spikes/cand_1_06",
+    "/workspace/candidates/spikes/cand_1_06.json",
+    "/workspace/candidates/spikes/cand_1_06/",
+    "/workspace/candidates/spikes/cand_1_06/claims.jsonl",
+    "/workspace/candidates/spikes/cand_1_06/guest",
+    "/workspace/candidates/spikes/cand_1_06/guest/guest.c",
+    "/workspace/candidates/spikes/cand_1_06/results.json",
+    "/workspace/candidates/spikes/cand_1_06/verify.sh",
+    "/workspace/candidates/spikes/cand_1_10",
+    "/workspace/candidates/spikes/cand_1_10/",
+    "/workspace/candidates/spikes/cand_1_10/guest",
+    "/workspace/candidates/spikes/cand_1_10/guest/probe.S",
+    "/workspace/candidates/spikes/cand_1_10/guest/probe_irq.S",
+    "/workspace/candidates/spikes/cand_1_10/model",
+    "/workspace/candidates/spikes/cand_1_10/model/bit_core.c",
+    "/workspace/candidates/spikes/cand_1_10/model/bit_core.h",
+    "/workspace/candidates/spikes/cand_1_10/qemu_16550_fi.patch",
+    "/workspace/candidates/spikes/cand_1_10/qemu_demo",
+    "/workspace/candidates/spikes/cand_1_10/verify_out.txt",
+    "/workspace/candidates/spikes/cand_1_13",
+    "/workspace/candidates/spikes/cand_1_13.json",
+    "/workspace/candidates/spikes/cand_1_13.json,",
+    "/workspace/candidates/spikes/cand_1_13/",
+    "/workspace/candidates/spikes/cand_1_13/PREDICTION.md",
+    "/workspace/candidates/spikes/cand_1_13/baremetal",
+    "/workspace/candidates/spikes/cand_1_13/claims.jsonl",
+    "/workspace/candidates/spikes/cand_1_13/out/*.jsonl",
+    "/workspace/candidates/spikes/cand_1_13/verify.sh",
     "/workspace/candidates/{cid}.json",
+    "/workspace/candidates/{c}.json",
     "/workspace/certification",
     "/workspace/corpus/",
     "/workspace/corpus/*",
@@ -299,6 +495,11 @@
     "/workspace/corpus/staging/s1_ht6_field.claims.jsonl",
     "/workspace/corpus/staging/stage0_s5.claims.jsonl",
     "/workspace/corpus/staging/stage3_",
+    "/workspace/corpus/staging/stage4_*.claims.jsonl",
+    "/workspace/evidence/fetch",
+    "/workspace/evidence/fetch/*.txt",
+    "/workspace/evidence/fetch/.",
+    "/workspace/evidence/fetch/qemu_hw_net_can_can_sja1000.c",
     "/workspace/inputs/event.json",
     "/workspace/inputs/snapshots",
     "/workspace/inputs/snapshots/devpost_overview.txt",
@@ -316,7 +517,9 @@
     "/workspace/skills/schemas/event.schema.json",
     "/workspace/skills/schemas/gates.schema.json",
     "/workspace/skills/schemas/genome.schema.json",
+    "/workspace/skills/schemas/spike_result.schema.json",
     "/workspace/state",
+    "/workspace/state/",
     "/workspace/state/*.md",
     "/workspace/state/audit_stage0_seed.json",
     "/workspace/state/budget.json",

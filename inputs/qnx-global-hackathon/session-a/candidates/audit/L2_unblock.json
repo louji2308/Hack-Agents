@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "candidate": "cand_1_06",
+      "L2": "pass",
+      "nearest_distance": 2,
+      "verified": [
+        "clm_s4_1_06_001", "clm_s4_1_06_002", "clm_s4_1_06_005", "clm_s4_1_06_006", "clm_s4_1_06_008",
+        "clm_s4_1_06_009", "clm_s4_1_06_010", "clm_s4_1_06_011", "clm_s4_1_06_012", "clm_s4_1_06_013",
+        "clm_s4_1_06_014", "clm_s4_1_06_015", "clm_s4_1_06_016", "clm_s4_1_06_017", "clm_s4_1_06_018",
+        "clm_s4_1_06_019", "clm_s4_1_06_020"
+      ],
+      "failed": [
+        {
+          "id": "clm_s4_1_06_004",
+          "replacement_wording": "io-hid 8.0 documents only the devh-usb.so and devh-ps2ser.so DLLs; QNX's commercial QAVF/hypervisor frameworks already share input through a virtio-input vdev on the host side (SDP 7.1 release notes); we did not find a QNX 8.0 guest driver for QEMU's virtio-input. Drop 'the first virtio-input driver for QNX' and 'QNX ships none'."
+        }
+      ],
+      "unchecked": ["clm_s4_1_06_003", "clm_s4_1_06_007"],
+      "blocking": [],
+      "note": "PASS only if the reworded pitch is adopted (no 'first', no 'QNX has none', no 'no one has applied DMARacer/NQC2 to a microkernel'; say 'HID driver registered with io-hid via the HID DDK / libhiddi', not 'devh-virtio.so DLL'). If those three absence claims stay, L2 = blocked on _003/_004/_007. kodebooth/qnx-virtio src/ was not in any snapshot (contingency: distance 3, still <=4). Toile lists virtio-input as a 3-month 'C' tier item with an empty guest/input/ dir: rival risk. Thin-corpus pass, not proof of novelty. clm_s4_1_06_011: only the Intel TDX half re-read; VIA/LWN not fetched (not needed in pitch). clm_s4_1_06_014: second clause (cputlb slow path) unsupported, drop it."
+    },
+    {
+      "candidate": "cand_1_10",
+      "L2": "pass",
+      "nearest_distance": 3,
+      "verified": [
+        "clm_s4_1_10_003", "clm_s4_1_10_004", "clm_s4_1_10_005", "clm_s4_1_10_006", "clm_s4_1_10_007",
+        "clm_s4_1_10_008", "clm_s4_1_10_009", "clm_s4_1_10_010", "clm_s4_1_10_011", "clm_s4_1_10_013",
+        "clm_s4_1_10_015", "clm_s4_1_10_016", "clm_s4_1_10_017"
+      ],
+      "failed": [
+        {
+          "id": "clm_s4_1_10_012",
+          "replacement_wording": "Delete 'driver-level diagnostics are ad hoc and DC numbers are expert-estimated' as fact. Say: in published FMEDA practice DC is typically assigned from tables/expert judgement and fault simulation is described as desirable validation (arXiv 2603.21770, ASIC scope); we have no source on how QNX integrators handle driver-level DC."
+        }
+      ],
+      "unchecked": ["clm_s4_1_10_001", "clm_s4_1_10_002", "clm_s4_1_10_014", "clm_s4_1_10_018", "clm_s4_1_10_019"],
+      "blocking": [],
+      "note": "PASS only with rewording: (1) hero 'DC measured, not guessed' -> 'per-failure-mode detection coverage measured over a declared fault list with Clopper-Pearson intervals, exported as validated-coverage evidence into an FMEDA whose failure rates/DC inputs stay assumptions; no SPFM/PMHF compliance claim' (MKamel7 README, verified exact quote: a campaign cannot produce a DC number); (2) G1 stake sentence deleted/reworded (see failed); (3) G4 'few teams pair a device model and a driver' removed (qnx-ctucanfd ships its own injector, TwinBench models devices); (4) G5 'Serial DDK published Jan 2026' -> 'free DDK guide lists a Character I/O and UART DDK (page updated 2026-09-24)'. BitVaSim/Bekele/UART-FI papers (_001/_002/_014) could not be read (Semantic Scholar 202/empty): do not cite them. _018 is an absence claim: say 'we did not find'. _019: DDK Char/UART class and QEMU serial.c 16550 FIFO/timers verified; QNX-guest 16550 binding and QMP patch are spike items. qshim/TwinBench read by tagline only (not in snapshot set); no route to distance 5 without them having a DC table. Telltale + qshim + TwinBench mean the injected/detected-per-class receipt is already in the field. Thin-corpus pass."
+    },
+    {
+      "candidate": "cand_1_13",
+      "L2": "pass",
+      "nearest_distance": 4,
+      "verified": [
+        "clm_s4_1_13_001", "clm_s4_1_13_002", "clm_s4_1_13_003", "clm_s4_1_13_004", "clm_s4_1_13_005",
+        "clm_s4_1_13_006", "clm_s4_1_13_007", "clm_s4_1_13_008", "clm_s4_1_13_009", "clm_s4_1_13_010",
+        "clm_s4_1_13_013"
+      ],
+      "failed": [
+        {
+          "id": "clm_s4_1_13_012",
+          "replacement_wording": "A QNX-native TPM 2.0 resource-manager broker with startup-time measurement and secpol command gating, proven with a host-verified attestation quote. (No 'only'; wolfTPM lists QNX as a platform and tpm2-tss-engine has QNX build fixes.)"
+        }
+      ],
+      "unchecked": ["clm_s4_1_13_011", "clm_s4_1_13_014", "clm_s4_1_13_015"],
+      "blocking": [],
+      "note": "PASS only with rewording: delete G1 'no QNX-shipped equivalent (unverified)' (_011 cannot be checked from snapshots: needs QNX Software Center/BSP docs); G4 must not assert wolfTPM's QNX port has 'no multiplexing, no policy' (README lists QNX only; support level unread); drop exact CRA dates (_014) or source them to Regulation (EU) 2024/2847; present layer 3 as the QSplintNX pattern applied to TPM command codes (QSplintNX verified: secpol-closed interposing broker, generic). nearest_distance 4 is the internal sibling cand_0_02 (G6,G7 same; G1,G2,G3,G8 adjacent); strict G2+G3 'same' coding would give 5, so the orchestrator should rule on the 0_02/1_02/1_05/1_13 dedup. Public nearest = wolfTPM 2. L1 (no DDK class) is a separate gate and still at-risk. Thin-corpus pass."
+    },
+    {
+      "candidate": "cand_1_03",
+      "L2": "pass",
+      "nearest_distance": 4,
+      "verified": [
+        "clm_s4_1_03_001", "clm_s4_1_03_012", "clm_s4_1_03_002", "clm_s4_1_03_004", "clm_s4_1_03_005", "clm_s4_1_03_006", "clm_s4_1_03_007",
+        "clm_s4_1_03_009", "clm_s4_1_03_010", "clm_s4_1_03_011", "clm_s4_1_03_013", "clm_s4_1_03_014"
+      ],
+      "failed": [
+        {
+          "id": "clm_s3s1_006",
+          "replacement_wording": "The free QNX Everywhere DDK guide lists a Controller Area Network (CAN) DDK alongside Character I/O and UART, I2C, SPI, HID, Touch and Network (page updated 2026-09-24). Do not say 'the DDK guide updated 2026-01 documents CAN'; the cited January page did not list CAN."
+        }
+      ],
+      "unchecked": ["clm_s4_1_03_003", "clm_s4_1_03_008"],
+      "blocking": [],
+      "note": "RE-CHECK DONE against QEMU master sources curled by orchestrator: _012 VERIFIED (SJA_CMR PeliCAN and BasicCAN handle only 0x01 tx request, 0x04 release rx, 0x08 clear overrun; no 0x02 abort branch; TX is synchronous in the register write via can_bus_client_send, no timer/QEMU_CLOCK/bitrate anywhere in sja1000.c/can_core.c/kvaser_pci.c; BTR0/1 read 0 'not supported'; no loopback; kvaser_pci 10e8:8406 uses I/O BARs). _001 verified for QEMU master only: unmerged qemu-devel patches were not searched, so word as 'master has no bus timing', never 'no public patch exists'. PASS only with the rewording (G1 'not in QEMU as far as found (Renode has it)'; G4 'two communities' removed; Tindell credited as driver-design source; G5 DDK citation fixed; derived numbers labelled; pitch silent on whether an SJA1000 QNX driver exists, _008). Design consequence: TX is never pending after a write, so the patch must add a TX-pending state, virtual-time completion and the CMR 0x02 abort. Earlier S13 findings retained: Verified: IFS_vHIL PR #178 (timed arbitrated CAN bus in Renode, merged 2026-10-07) and Tindell 2020 (the abort-and-swap priority-queue driver is a published fix); both READMEs only cover QEMU 6.2 and the CTU model. puranikyashaswin/qnx-ctucanfd is a GitHub fork of NikhilGogu/qnx-ctucanfd, so it is one codebase, not two entries. NikhilGogu has a TX-order test (311,040 sequences, FIFO-style negative control) so my recode gives distance 4 (hunter 3). Reword: G1 'Nobody can catch it in emulation' -> 'not in QEMU as far as found (Renode has it)'; G4 'two communities that rarely meet' removed; present Tindell as the driver design source; 135-bit/4 ms numbers are derived, not measured."
+    }
+  ]
+}

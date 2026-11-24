@@ -1,0 +1,129 @@
+{
+  "candidate": "cand_1_15",
+  "verdict": "adjacent",
+  "nearest_neighbor": "resfuzz (itulo) - coverage-guided fuzzer for QNX 8.0 resource managers, this hackathon",
+  "nearest_clone_distance": 3,
+  "neighbors": [
+    {
+      "name": "resfuzz (itulo) - coverage-guided fuzzer for QNX 8.0 resource managers",
+      "link": "https://github.com/itulo/resfuzz",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "adjacent", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "Same bug class (trusted length field, missing bounds check, unbounded loop in a QNX driver/resmgr) and same receipt shape: every finding replayed on a freshly restarted server, history minimised 271 cases to 2 ops and replayed 3/3, crash/hang oracles, backtraces from cores (clm_s4_1_15_004). Differs: attacks the client message side (open/devctl/read/write), coverage-guided, host-driven, Developer Tooling category; no device model, no IRQ/DMA/double-fetch, no containment ledger or post-fix clean rerun shown."
+    },
+    {
+      "name": "CANopy - QNX 8.0 incident recorder for SLM-supervised CAN driver crashes",
+      "link": "https://github.com/Mizzen-Studios/canopy-qnx",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Shares the containment half: SLM-managed driver, kill/restart with new PID, traffic continues, QEMU only, Low-level/DDK-style entry (clm_s4_1_15_007; saturation_map SUB-restart, clm_s4_1_15_016). No hostile device, no seeds, no replay of inputs; the fault is a plain kill -9."
+    },
+    {
+      "name": "PeriScope / PeriFuzz (NDSS 2019)",
+      "link": "https://www.ndss-symposium.org/ndss-paper/periscope-an-effective-probing-and-fuzzing-framework-for-the-hardware-os-boundary/",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "same", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "Core mechanism same: mutate values a driver reads over MMIO/DMA to model a compromised peripheral, double-fetch detection, fuzz input = serialized sequence of memory accesses, deterministic per-access trapping (clm_s4_1_15_002, _003). Threat model (compromised peripheral crashes the driver) is the candidate's product-security stake. Differs: Linux kernel hook on real Android hardware, driver-side not device-side, AFL coverage, no containment oracle, no logical-time device model, no QNX. Exists as PeriScope on Linux; the candidate itself cites it."
+    },
+    {
+      "name": "qshim (Class-now) - fault injection, record and replay in front of an unmodified QNX 8 driver (tagline-only coding)",
+      "link": "https://github.com/Class-now/qshim",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Only the field_scan tagline was readable (clm_s4_1_15_006); repo and Devpost page could not be fetched, so coding is provisional and the true distance could be higher. Same arena (QNX 8 driver, QEMU, fault injection plus record/replay) at the resmgr interposition layer rather than a device model."
+    },
+    {
+      "name": "TwinBench (Wertyk) - virtual peripheral bench for QNX 8.0 (tagline-only coding)",
+      "link": "https://github.com/Wertyk/twinbench",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Field_scan tagline: official QNX 8.0 hardware samples run unchanged in QEMU against modeled sensors, faults injected at the target (clm_s4_1_15_012). Closest in-field 'device model in QEMU plus fault injection' entry; repo not readable by S6, so whether it models misbehaving device registers is unknown. Provisional."
+    },
+    {
+      "name": "Permute - deterministic simulation testing for QNX 8.0 services",
+      "link": "https://github.com/Divyanshu-kumar14/Permute",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Seed sweeps under a virtual clock, seed-controlled fault injection, invariant oracles, ddmin shrinker, replay (clm_s4_1_15_005): the 'logical time + seed + minimise + replay' G2/G3 idea already exists on QNX in this field, but for IPC/scheduling on a host simulator, not for device registers/IRQ/DMA of a DDK driver."
+    },
+    {
+      "name": "USBFuzz (USENIX Security 2020) - fuzzing USB drivers by device emulation",
+      "link": "https://www.usenix.org/system/files/sec20-peng_0.pdf",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "A QEMU-emulated device feeds fuzz data to drivers across OSes (FreeBSD, macOS, Windows, Linux), the closest prior art to 'custom QEMU device model as the hostile device' (clm_s4_1_15_008). No logical-time replay, no containment oracle, no QNX; USB only."
+    },
+    {
+      "name": "Jolt (mukeshkbj) - resilience fault injector for QNX 8.0 servers",
+      "link": "https://github.com/mukeshkbj/QNX",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Seeded deterministic fault plan (seed 1), kill/freeze/starve/slow reply, before-and-after-fix runs on QEMU, also run against QNX code the authors did not write (clm_s4_1_15_009). Demo structure (find failures, apply fix, rerun clean) matches the candidate's G6; faults are process-level not device-level."
+    },
+    {
+      "name": "Fuzzware / P2IM / uEmu MMIO-modelling firmware fuzzers (USENIX Security 2022 and earlier)",
+      "link": "https://www.usenix.org/conference/usenixsecurity22/presentation/scharnowski",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Rehosting fuzzers supply fuzzer-chosen values to peripheral MMIO reads for RTOS/bare-metal firmware (77 images, 19 platforms), bugs and CVEs found (clm_s4_1_15_010). Weakens the candidate's 'RTOS targets under-served' framing (clm_s4_1_15_015) but none targets QNX or a user-space DDK driver."
+    },
+    {
+      "name": "QSplintNX (Mariana-Codebase) - virtual patching for QNX 8 drivers",
+      "link": "https://github.com/Mariana-Codebase/qsplintnx",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Defensive counterpart on the same bug class (declared vs real length confusion in QNX drivers) at the message layer (clm_s4_1_15_011); attacker harness absent."
+    }
+  ],
+  "delta_statement": "Nearest neighbor resfuzz fuzzes QNX resource managers from the client-message side and already ships seed/history replay 3/3 with minimisation; PeriScope and USBFuzz already do device-side hostile-peripheral mutation (double-fetch, access-sequence input) on Linux. What cand_1_15 adds that no neighbor found shows is the combination of a QEMU device model on the driver's MMIO/IRQ/DMA side for a QNX DDK driver, access-count logical time, and a per-seed containment ledger (0 kernel panics, 0 collateral deaths, canary intact) with a clean post-fix rerun; the replay-and-minimise receipt itself is not new.",
+  "contamination_flag": false,
+  "contamination_note": "Candidate was generated blind and I found it by search, not from memory alone; the mechanism is a recognised literature pattern (PeriScope), so it did come easily from background knowledge, which is typical of known-class ideas. Flag kept false because neighbors were found by independent search rather than assumed.",
+  "queries_run": [
+    "2026-11-24 web_search: QNX driver fuzzing hostile device QEMU replay seed hackathon -> resfuzz, qsplintnx, Drifuzz, ReUSB, BSOD, Jolt, GUARD",
+    "2026-11-24 web_search: PeriScope hostile peripheral fuzzing device driver double-fetch MMIO -> PeriScope NDSS19 paper/repo, USBFuzz",
+    "2026-11-24 web_search: qshim fault injection record replay unmodified QNX 8 driver -> CANopy, qnx-ctucanfd, Jolt, qnx-faultlab, Permute, shadowlap, Faultline (qshim itself not returned)",
+    "2026-11-24 web_search: TwinBench virtual peripheral bench QNX 8.0 fault injection modeled devices -> PeripheralLab, Faultline, Relais (TwinBench repo not returned)",
+    "2026-11-24 web_search: Class-now qshim github QNX driver interposition fault injection record replay -> no qshim page; same set as above",
+    "2026-11-24 web_search: Wertyk twinbench github QNX 8.0 virtual peripheral bench -> unrelated TwinBench repos, Passerelle, qnx-rt-probe",
+    "2026-11-24 web_search: QNX hackathon QEMU PCI device model malicious device driver robustness lying length field interrupt storm -> VIA (device interface fuzzing), qsplintnx, edu-kit, schrodingers-toctou",
+    "2026-11-24 web_search: QNX 8.0 driver QEMU device-side fault injection register corruption interrupt storm hackathon Devpost -> qnx-ctucanfd (device-side fault injector in its own driver), Faultline, qsentry",
+    "2026-11-24 web_search: Fuzzware P2IM MMIO fuzzing RTOS firmware drivers deterministic replay input -> Fuzzware, ES-Fuzz, SystemC VP fuzzing, AeroHarness",
+    "2026-11-24 web_search: qshim devpost QNX Global Hackathon fault injection record replay driver -> no qshim page (3rd attempt)",
+    "2026-11-24 web_search: TwinBench virtual peripheral bench for QNX 8.0 devpost official samples unchanged -> no TwinBench page (3rd attempt)",
+    "2026-11-24 web_fetch attempts: github.com/Class-now/qshim and github.com/itulo/resfuzz rejected by tool (url_not_in_prior_context); resfuzz then read via search result",
+    "2026-11-24 corpus grep: /workspace/corpus/field_scan.md for fuzz|hostile|adversar|fault.inject|chaos|replay|containment -> qshim, resfuzz, ChaosPulse, siege-qnx, resmgrcheck, recovery-lab, ChaosBrake, TwinBench, edu-kit, Permute not listed there",
+    "2026-11-24 corpus read: saturation_map.json (top-5 S3,S1,S2,S5,S4; S7 rank 8; SUB-restart), corpus/incumbents/thunderclap.md, agamotto.md, grep fuzz|hostile in corpus/genomes (0 matches)",
+    "2026-11-24 claims read: /workspace/state/claims.jsonl clm_s3s4_003,004,005,006,031-040,051-059 (candidate's own cited claims)"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T20:00:00Z",
+  "queries_count": 15,
+  "fast_answer": false,
+  "recode": {
+    "diff_genes": 1,
+    "note": "Recoded G1-G8 from one_liner and G2 text. Only G4 differs in substance: the generator frames the delta as 'QNX/RTOS driver target + logical-time replay + containment oracle', but in this field the same-shaped position (QNX driver robustness harness with replay/minimise, microkernel isolation as the reason) is already taken by resfuzz at the resmgr layer, and PeriScope/USBFuzz/Fuzzware occupy the device-side hostile-peripheral position. G1-G3 and G5-G8 match the generator's coding. 1 < 2, so the generator's coding is kept for the distance computation."
+  },
+  "saturation": {
+    "hit": false,
+    "note": "G2 (device-side logical-time adversary model, seeded mutation, containment oracle) and G3 (replay-seed line + containment ledger + clean post-fix rerun) do not both match the example G2/G3 of any top-5 cluster (S3, S1, S2, S5, S4). Closest clusters are S7 fault-injection (rank 8) and SUB-restart, neither in the top-5. Advisory; cluster counts are unchecked S5 inference (clm_s4_1_15_013)."
+  },
+  "neighbors_count": 10,
+  "neighbor_mix": {"past_winners": 0, "current_field": 7, "papers_products_repos_outside_field": 3, "note": "7 current-field entries (resfuzz, CANopy, qshim, TwinBench, Permute, Jolt, QSplintNX; qshim and TwinBench coded from taglines only) + 3 papers (PeriScope, USBFuzz, Fuzzware). Zero past-winner neighbors in a thin corpus (QNX India 2026, Hack the 6ix 2025), so 'distance <= 4' is weak evidence of novelty."},
+  "load_bearing_claims": ["clm_s4_1_15_001", "clm_s4_1_15_002", "clm_s4_1_15_003", "clm_s4_1_15_012", "clm_s4_1_15_015"],
+  "caveats": [
+    "qshim and TwinBench could not be opened (fetch tool refused unseen URLs; searches never returned their pages). If either models device-side misbehaviour with replay seeds, the nearest distance could rise; S13 should fetch both before trusting the <=4 result.",
+    "The candidate's own claim 'nothing in the QNX tool set makes a device hostile on purpose' is unchecked and my search could not establish the absence; stock QNX drivers being attackable black-box is an unverified assumption (clm_s3s4_058).",
+    "Clone distance stays <= 4, but the mechanism and the receipt shape each exist publicly (PeriScope on Linux; resfuzz on QNX). The remaining differentiator is the platform pairing plus the containment ledger, which is thin as a novelty argument."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "candidate": "cand_0_07",
+ "neighbors": [
+  {
+   "name": "SymDrive: Testing Drivers without Devices (Wisconsin, OSDI 2012) - execution-tracing tool compares two drivers' device I/O (Linux vs FreeBSD)",
+   "link": "https://www.usenix.org/conference/osdi12/technical-sessions/presentation/renzelmann",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "G1 adjacent: driver testing without the device vs prove new driver = reference. G2 adjacent: I/O-trace comparison of two OS drivers exists, but inside S2E symbolic execution, not one QEMU model with two real guests and scenario scripts. G3 adjacent: 39 bugs, 2 found by Linux-vs-FreeBSD comparison vs 07's 'equivalence per scenario + bugs-in-either list'. G8 adjacent: software/QEMU-based, no device. A stricter reader could code G1 and G2 'same' -> distance 3; still < 5. clm_s4_0_07_001"
+  },
+  {
+   "name": "TwinBench: virtual peripheral bench for QNX 8.0 (Wertyk) - official QNX hardware samples vs modeled sensors in QEMU",
+   "link": "https://github.com/Wertyk/twinbench",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "Second-hand (field_scan tagline; repo not fetchable by S6). G5 same (same hackathon window), G8 same (QEMU-only modeled device); G1, G7 adjacent. No Linux reference, no MMIO trace diff. clm_s4_0_07_005"
+  },
+  {
+   "name": "Patchbay: virtio I2C and SPI drivers for QNX (Marc-Dvci) - DDK drivers plus simulated sensor back end",
+   "link": "https://github.com/Marc-Dvci/Patchbay",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "Second-hand (field_scan). Same hackathon, DDK Low-level, QEMU; the device-model back end is adjacent to 07's shared device model; no Linux guest or trace diff stated. clm_s4_0_07_011"
+  },
+  {
+   "name": "edu-kit: learn QNX 8.0 drivers via a convincing wrong edit (Mizzen-Studios) - QEMU edu PCI codelab with device read-back oracle",
+   "link": "https://github.com/Mizzen-Studios/qnx-edu-kit",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "Stake 'exit 0 is not proof, observe the device' is adjacent to 07's 'works is not enough'; mechanism is device read-back, not reference-driver trace. QEMU + same hackathon. Also occupies the QEMU edu device 07 might pick. clm_s4_0_07_007"
+  },
+  {
+   "name": "qshim (Class-now) - fault injection, record and replay in front of an unmodified QNX 8 driver",
+   "link": "https://github.com/Class-now/qshim",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "Second-hand (field_scan). Record/replay at the resmgr message layer (not MMIO) on an unmodified driver; no reference driver. clm_s4_0_07_006"
+  },
+  {
+   "name": "qnx-ctucanfd: CAN FD driver for QEMU ctucan_pci (NikhilGogu / puranikyashaswin)",
+   "link": "https://github.com/NikhilGogu/qnx-ctucanfd",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "Device-collision neighbor rather than an idea-neighbor: ctucan_pci is taken; its README documents QEMU-model gaps (no filters, bit timing, error counters) relevant to 07's model-fidelity caveat. clm_s4_0_07_008"
+  },
+  {
+   "name": "PeripheralLab: QNX 8.0 SPI peripheral simulation and driver verification lab (u19725505-star)",
+   "link": "https://github.com/u19725505-star/PeripheralLab",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "same", "G8": "same"},
+   "clone_distance": 2,
+   "evidence": "New find, not in field_scan; unknown whether it is a Devpost entry (G5 coded different). QNX SPI-framework software stub + client, 'driver verification' evidence in QEMU; no Linux reference or trace diff. clm_s4_0_07_012"
+  },
+  {
+   "name": "Shadow Lap: shadow-mode testing of brake-controller updates on QNX (lk-nyoka)",
+   "link": "https://github.com/lk-nyoka/shadowlap",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "App-level 'new vs trusted reference, log every disagreement' on QNX in this hackathon (Automotive category). Same idea shape, different layer (controller outputs, not driver registers). Contradicts the broad form of 07's 'no QNX entry checks behavior against a reference'. clm_s4_0_07_013"
+  },
+  {
+   "name": "mmiotrace / QEMU memory_region_ops and vfio_region_* tracing (Linux kernel, QEMU)",
+   "link": "https://lwn.net/Articles/270939/",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Tooling prior art for 07's capture step (QEMU -trace vfio_region_* variant: https://github.com/devfrp/Linux-motu-pci-424/issues/1). Captures register traces; normalise/diff left to the user; incumbents/mmiotrace.md calls normalise+diff 'commoditized'. clm_s4_0_07_002, _015, _017"
+  },
+  {
+   "name": "RevNIC: Reverse Engineering of Binary Device Drivers (Chipounov & Candea, EuroSys 2010)",
+   "link": "https://en.wikipedia.org/wiki/Device_driver_synthesis_and_verification",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Wiretaps driver I/O to synthesize ports across OSes (generation, not equivalence checking). Secondary source only. clm_s4_0_07_014"
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "The technique is not new: SymDrive published a tracing-based comparison of Linux and FreeBSD drivers, mmiotrace/QEMU -trace capture register traces, and the incumbent teardown calls normalise+diff commoditized. What no neighbor does is run the same QEMU device model under a Linux guest with the upstream driver and a QNX DDK driver and diff normalised MMIO/DMA traces with classified divergences and a bug list; that delta exists only if the team finds a device QNX lacks and QEMU models (ctucan_pci is taken, kvaser_pci already has dev-can-linux, QNX ships virtio block/console/net drivers).",
+ "contamination_flag": false,
+ "queries_run": [
+  "[2026-11-24] web: compare register access trace Linux driver vs ported driver QEMU MMIO trace diff -> mmiotrace LWN, vfio_region_* trace issue (Linux-motu-pci-424); no tool that diffs two-OS traces on one model",
+  "[2026-11-24] web: device driver equivalence checking I/O trace two operating systems RevNIC SymDrive differential -> SymDrive (USENIX, Wisconsin), RevNIC (Wikipedia), MoIO / co-monitoring references",
+  "[2026-11-24] web: QNX Global Hackathon driver register trace Linux reference QEMU equivalence devpost -> qnx.devpost.com rules, qnx-ctucanfd, canopy-qnx; no register-diff entry",
+  "[2026-11-24] web_fetch github.com/Wertyk/twinbench -> refused (url not in context); fell back to field_scan row",
+  "[2026-11-24] web: TwinBench virtual peripheral bench QNX 8.0 QEMU modeled sensors github Wertyk -> found PeripheralLab, Telltale, qsplintnx; TwinBench repo itself not returned",
+  "[2026-11-24] web: QNX 8.0 driver 'register trace' OR 'MMIO trace' Linux driver comparison hackathon 2026 github -> no results",
+  "[2026-11-24] web: porting Linux driver to another OS verify by comparing hardware register write sequence QEMU trace-events diff FreeBSD NetBSD Zephyr -> only generic QEMU trace-events and FreeBSD-on-Firecracker anecdote; no register-diff porting tool",
+  "[2026-11-24] web: qshim Class-now record replay fault injection unmodified QNX driver -> qnx-ctucanfd, canopy-qnx (dev-can-linux prior art incl. kvaser_pci), shadowlap, Permute",
+  "[2026-11-24] web: Patchbay virtio I2C SPI drivers QNX Driver Development Kit Marc-Dvci github -> kodebooth/qnx-virtio, devb-virtio doc; Patchbay itself not returned",
+  "[2026-11-24] web: edu-kit QNX 8.0 PCI driver codelab device readback Mizzen-Studios -> edu-kit, canopy-qnx, hostshare pages",
+  "[2026-11-24] web_fetch github.com/kodebooth/qnx-virtio -> README only: 'VirtIO drivers and utilities for QNX', tests/gpio, x86_64 and aarch64 presets",
+  "[2026-11-24] web: QNX virtio-input driver HID DDK QEMU virtio keyboard tablet QNX 8.0 -> QEMU virtio-input source, QNX HID DDK page, devc-virtio doc; no QNX virtio-input driver found (absence only)",
+  "[2026-11-24] corpus: /workspace/corpus/field_scan.md (171 Devpost rows + section 4 repos) read; rows for TwinBench, qshim, edu-kit, Patchbay, Shadow Lap checked",
+  "[2026-11-24] corpus: /workspace/corpus/genomes and benchmarks grep driver|register|MMIO|reference -> no past winner (HT6 2025, QNX India 2026) with a driver or trace-equivalence mechanism; all Raspberry Pi student projects",
+  "[2026-11-24] corpus: incumbents symdrive.md, mmiotrace.md, qemu-emulated-devices.md, asahi-gpu.md, ixy.md read; saturation_map.json top-5 example genes compared on G2+G3"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T22:00:00Z",
+ "max_clone_distance": 3,
+ "nearest_neighbor": "SymDrive (paper) at 2 by the stricter-neutral reading; TwinBench, Patchbay, edu-kit, qshim, qnx-ctucanfd and Shadow Lap at 3 (maximum 3 under the fixed formula)",
+ "past_winner_neighbors": 0,
+ "current_field_neighbors": 6,
+ "paper_product_repo_neighbors": 4,
+ "saturation": {
+  "hit": false,
+  "note": "G2 (two-guest MMIO trace diff) and G3 (equivalence + classified divergences) do not both match the example genes of any top-5 cluster (S3, S1, S2, S5, S4). S1 and S5 are theme-adjacent only (kernel traces; build-boot-run). Advisory; cluster counts unaudited. clm_s4_0_07_018"
+ },
+ "claims_path": "/workspace/corpus/staging/stage4_cand_0_07.claims.jsonl",
+ "fast_answer": false,
+ "load_bearing_claims": ["clm_s4_0_07_001", "clm_s4_0_07_003", "clm_s4_0_07_004", "clm_s4_0_07_008", "clm_s4_0_07_009", "clm_s4_0_07_010", "clm_s4_0_07_015", "clm_s4_0_07_018"],
+ "variant_note": "gn_cand_1_12 (Smith-Waterman 'BLAST for drivers' alignment, tracelogger user events mapping each divergence to a QNX source line, CI gate, seeded-bug precision/recall vs a naive-diff baseline, HID virtio-input or Network DDK) does not move the verdict. Its G2 is still two-guest QEMU memory_region_ops capture + normalise + diff (alignment is a diff algorithm), so against SymDrive it stays adjacent (2-3). Its seeded-bug benchmark (G3) and source-line mapping (G6) are different from every neighbor found, but that cannot raise the nearest distance and lowers it by at most 1 on nothing above 3. Its device options are weaker: QNX 8.0 documents devb-virtio and devc-virtio, kodebooth/qnx-virtio exists, and QEMU NICs already have QNX drivers; no QNX virtio-input driver was found, but that is absence only. Its own epistasis note (no device -> pure tooling -> drifts out of Low-level) is the real risk, not prior art.",
+ "kill_reason": null
+}

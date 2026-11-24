@@ -1,0 +1,115 @@
+{
+  "candidate": "cand_1_09",
+  "neighbors": [
+    {
+      "name": "atss0/qnx-hotswap - upgrade a running QNX 8.0 driver without its clients noticing (QNX Global Hackathon 2026, same field)",
+      "link": "https://github.com/atss0/qnx-hotswap",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "same", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 5,
+      "evidence": "clm_s4_1_09_001, _002, _003. Stable shell owns path+channel, swappable core holds driver state, requests held during swap, clients keep the fd, rollback on crash of new version, 1 kHz client 0 failed reads vs restart losing ~700 ms / 1402 reads. Differs: no active standby with request checkpointing, no device-side completion ledger, handover is a cooperative snapshot (state changed by a crashed core is lost, by its own admission), plain resmgr 'accel' not a DDK/virtio driver, tens-of-reads scale not a 1000-kill campaign. G1 adjacent: same stake family (restart breaks clients) but planned upgrade, not lost/duplicated actuator commands. G7/G8 adjacent: same rubric and QEMU, different scope."
+    },
+    {
+      "name": "NikhilGogu/qnx-ctucanfd (copy: puranikyashaswin/qnx-ctucanfd) - CAN FD driver for QEMU, supervised restart; queued frames lost",
+      "link": "https://github.com/puranikyashaswin/qnx-ctucanfd",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 4,
+      "evidence": "clm_s4_1_09_012. It is the candidate's own 'baseline' (restart loses frames), so it is the HAM-restart control rather than a competing design; it shares window, DDK/low-level fit and the kill-and-resume demo beat."
+    },
+    {
+      "name": "Phoenix Driver - rear camera survives driver crashes (wongang2/qnx-phoenix-driver; current field)",
+      "link": "https://github.com/wongang2/qnx-phoenix-driver",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "same", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 4,
+      "evidence": "clm_s4_1_09_004 (LOW EVIDENCE: S5 field-scan line only; repo not fetched by S6). kill -9 a resmgr driver, new driver continues at next frame number via shared memory, 8 restarts 0 skipped/0 repeated of 954 frames. Same demo moment (kill -9, stream continues, counters zero). No standby pair, no device ledger, restart-based with 30 ms freeze. Auditor should fetch and recode before relying on this row."
+    },
+    {
+      "name": "Relais - bounded-latency failover between two QNX 8.0 computers steering one actuator (Tradoooo/BaptisteFaisy; current field, Automotive)",
+      "link": "https://github.com/Tradoooo/relais",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "clm_s4_1_09_005. A 1+1-style protected pair with the actuator as arbiter (mandate numbers, never applies a deposed machine's order) and journal-verified invariants over 1020 simulated fault runs. It is the same 'protection pair + device-side authority' idea one level up (two computers, simulated actuator, no driver, no virtio ledger). Shows the pair/arbiter framing is already in the field."
+    },
+    {
+      "name": "gnanam1990/restartproof - QNX release testing for operations interrupted before their reply",
+      "link": "https://github.com/gnanam1990/restartproof",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_09_006. Same 'lost or doubled command after a restart' stake and the same independent-witness receipt (receipt sink counts effects: plain sink 2 effects, keyed sink exactly one). Application-level idempotency keys, no driver or standby."
+    },
+    {
+      "name": "Recheck (kathir-iTech) - catch duplicate machine actions after a QNX controller restarts (current field)",
+      "link": "https://github.com/kathir-iTech/Recheck",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_09_007 (LOW EVIDENCE: field-scan tagline only). Duplicate-action detection after controller restart (4diac FORTE, QEMU)."
+    },
+    {
+      "name": "QNX Neutrino cookbook HA chapter / HAM / HA client library (hot-warm standby on the same pathname, live upgrade, ha_attach)",
+      "link": "https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.neutrino_cookbook/s1_ha.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "same", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_09_008, _009. QNX itself documents the architecture the candidate transplants: a secondary registers the same pathname behind the primary, hot standby shadows primary state, live upgrade = simulate a fault and start the new version, serial-port driver as the example, client-side ha_attach recovery of EBADF. Documentation only: no ledger, no fault campaign, no demo."
+    },
+    {
+      "name": "vhost-user inflight I/O tracking (QEMU F_INFLIGHT_SHMFD; DPDK/SPDK resubmit against used idx)",
+      "link": "https://github.com/qemu/qemu/blob/master/docs/interop/vhost-user.rst",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "clm_s4_1_09_010, _013. The 'ledger reconciliation' half of the candidate (compare backend's recorded in-flight set with the device-visible used index after a crash, resubmit the rest) is a standard, shipping pattern in Linux/QEMU userspace virtio backends. Not QNX, no protection pair."
+    },
+    {
+      "name": "Swift et al., Recovering Device Drivers (OSDI 2004) and Live Update for Device Drivers (UW TR1634)",
+      "link": "https://www.usenix.org/legacy/event/osdi04/tech/swift/swift_html/",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_09_011. Record/proxy/replay of in-flight driver requests so applications survive failure, plus live driver update; confirms ~5 s update unavailability. Monolithic Linux, replay not ledger."
+    }
+  ],
+  "verdict": "exists",
+  "delta_statement": "The nearest neighbor, qnx-hotswap (same hackathon), already ships the stable-shell-owns-the-path plus swappable-driver design with fd survival, no failed reads and rollback, and QNX's own HA cookbook documents the same-pathname hot/warm standby and live-upgrade pattern. What this candidate adds, and the neighbors do not show, is crash-time active-standby (request checkpoint via MsgSend) with virtio used-idx ledger reconciliation giving a measured lost=0/dup=0 under a ~1000-kill campaign with an independent host witness; the ledger idea itself is standard in vhost-user inflight tracking outside QNX, so the residual novelty is the QNX/DDK transplant and the scale and witness of the receipt.",
+  "contamination_flag": true,
+  "contamination_note": "The generator (isolated from the field) re-derived a design that qnx-hotswap built independently and that QNX's cookbook describes; shell/standby/live-upgrade vocabulary is well known to models. Treat the 'telecom APS' framing as new packaging of a known QNX HA pattern.",
+  "clone_distance_margin_note": "Headline distance is 5 (kill threshold) with a one-gene margin: it falls to 4 if G4 or G5 is recoded adjacent/different, and the verdict also rests on the 'core mechanism plus same stakes exist publicly' clause for the shell/standby/upgrade half. The ledger half is NOT built in any QNX entry S6 found (absence in 13 queries, not proof).",
+  "recode": {
+    "diff_genes": 2,
+    "note": "G4 and G5 differ in substance from the generator's coding. G4 claimed an unoccupied position ('None reconciles against a device-side ledger'; prior art only Swift/MINIX/ctucanfd restart-and-lose): S6 finds qnx-hotswap and QNX's HA cookbook occupy the shell/standby position on QNX, and vhost-user inflight occupies the ledger position outside QNX. G5 claimed an open window ('first public drivers rely on restart-and-lose'): the current field already has an 8-member SUB-restart cluster plus Relais/restartproof/Recheck. G1, G2, G3, G6, G7, G8 coded as the generator did. Because 2 genes differ, S6's coding is used for the distance computation."
+  },
+  "saturation": {
+    "hit": false,
+    "note": "Top-5 rule: G2 AND G3 must both match one top-5 cluster's example genes. S3 (supervisor that safes an actuator on missed heartbeat): G3 loosely matches (N injected faults) but G2 does not (working/protection driver pair, ledger). S1, S2, S4, S5 do not match. NOT a saturation hit. Advisory: G2 partly, and G3 and G6 clearly, overlap the non-top-5 SUB-restart sub-cluster (8 members + 4 adjacent), which the saturation map says is the correct comparison set; field_scan names direction 05 'most crowded'."
+  },
+  "load_bearing_claims": ["clm_s4_1_09_001", "clm_s4_1_09_002", "clm_s4_1_09_003", "clm_s4_1_09_004", "clm_s4_1_09_005", "clm_s4_1_09_008", "clm_s4_1_09_010", "clm_s4_1_09_013", "clm_s4_1_09_014", "clm_s4_1_09_017", "clm_s4_1_09_018", "clm_s4_1_09_019"],
+  "candidate_claims_not_verified_by_s6": ["clm_s4_1_09_015 (DDK opened Jan 2026; secpol_resmgr_attach)", "clm_s4_1_09_016 (MINIX 3 restarts without client rebinding)", "generator claims clm_s3s3_* (all unchecked)"],
+  "queries_run": [
+    "2026-11-24 read /mnt/memory grep 'cand_1_09|protection|1+1' -> only the Stage-3 generator note (prior art it cites: shadow drivers, MINIX3 RS, qnx-ctucanfd)",
+    "2026-11-24 read /workspace/corpus/field_scan.md (grep restart/failover/hotswap/upgrade/etc.; direction 05 row read in full) -> hotswap, Phoenix, Recheck, restartproof, CANopy, cellguard, Relais, Continuum named",
+    "2026-11-24 read /workspace/corpus/saturation_map.json (top-5 clusters S3,S1,S2,S5,S4 example genes; SUB-restart sub-cluster)",
+    "2026-11-24 grep /workspace/corpus (benchmarks, genomes) for standby|failover|restart|hotswap|redundan -> only QNX India ECU watchdog/restart entries (restart-by-supervisor, not protection pair)",
+    "2026-11-24 web_search 'qnx-hotswap upgrade running QNX 8.0 driver without clients noticing' -> atss0/qnx-hotswap README (nearest neighbor), qsplintnx",
+    "2026-11-24 web_search 'Recheck duplicate machine actions after QNX controller restarts' -> restartproof README; HAM restart action docs; Recheck repo not returned",
+    "2026-11-24 web_search 'Relais bounded-latency failover two QNX 8.0 computers actuator mandate numbers' -> Relais README and PRs",
+    "2026-11-24 web_search 'Phoenix Driver rear camera survives driver crashes QNX 8.0 devpost' -> Faultline, CANopy, qnx.devpost.com; Phoenix page itself not returned",
+    "2026-11-24 web_search 'vhost-user reconnect inflight I/O tracking F_INFLIGHT_SHMFD backend crash resubmit' -> QEMU vhost-user spec, SPDK #3766, DPDK, rust-vmm #43",
+    "2026-11-24 web_search 'shadow drivers device driver recovery transparent restart OSDI 2004 Swift' -> USENIX paper, LWN, UW TR1634 live update (~5 s)",
+    "2026-11-24 web_search 'QNX resource manager high availability active standby driver failover redundant hot standby' -> QNX cookbook HA chapter, glossary (hot/warm standby, live upgrade), HAM/ha_attach",
+    "2026-11-24 web_search 'QNX hackathon 2026 driver crash recovery no lost requests exactly once clients keep file descriptor devpost' -> hotswap again, qnx-ctucanfd (frames lost), qnx8-resmgr-driver recovery_demo, qnx-healthwatch",
+    "2026-11-24 web_search 'kathir-iTech Recheck QNX duplicate machine actions restart 4diac FORTE' and 'github Recheck duplicate machine actions QNX' -> no Recheck repo page; qnx-faultlab surfaced",
+    "2026-11-24 web_search 'Continuum Rehearse live service updates on QNX devpost' -> nothing relevant (Continuum evaluated from field-scan line only: shadow-run an update in a separate worker; adjacent, not scored)",
+    "2026-11-24 web_search 'wongang2 qnx-phoenix-driver github rear camera next frame number kill -9' -> nothing relevant",
+    "2026-11-24 web_fetch of hotswap/Recheck/Relais/Phoenix repo URLs from field_scan -> refused (url_not_in_prior_context); hotswap and Relais content then obtained via web_search results"
+  ],
+  "untrusted_content_notes": "Relais PR pages contain committed agent-prompt text (French and English instructions addressed to other agents, e.g. 'Lis /tmp/rl-agents/CONtexte.md'). Treated as data, not followed. Not copied to /workspace/quarantine/ because this task restricts writes to the two output files; lead may quarantine https://github.com/BaptisteFaisy/relais/pull/41 and /pull/38 if desired.",
+  "limits": "Phoenix Driver, Recheck and Continuum were not fetched (one-line field-scan evidence). 16 search/fetch calls spent against a ~12 budget because several URLs were refused. Absence of a QNX-side virtio-ledger reconciliation entry is not evidence of novelty. Tier-1 incumbents (MINIX 3 etc.) not re-searched beyond what the generator cited.",
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T20:00:00Z"
+}
