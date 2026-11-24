@@ -1,0 +1,9 @@
+# Secrets and private scoring material: never commit (CLAUDE.md rule 4)
+.env
+client/keys/
+client/lesson_queue/
+
+# Local run logs (full session events, approvals, downloaded outputs)
+client/runs/
+
+__pycache__/

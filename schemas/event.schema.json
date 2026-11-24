@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "description": "Converted from build file Appendix A.1. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^evt_"
+    },
+    "name": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "start": {
+      "type": "string"
+    },
+    "end": {
+      "type": "string"
+    },
+    "build_hours": {
+      "type": "number"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "in-person",
+        "virtual"
+      ]
+    },
+    "theme": {
+      "type": "string"
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prizes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sponsor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requirement_verbatim": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "sponsor",
+          "requirement_verbatim",
+          "value"
+        ]
+      }
+    },
+    "judging": {
+      "type": "object",
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "stated",
+                  "inferred"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "weight",
+              "source"
+            ]
+          }
+        },
+        "mechanism": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "crowd",
+            "sponsor",
+            "rubric",
+            "research",
+            "mixed"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "live",
+            "video",
+            "expo",
+            "async"
+          ]
+        },
+        "demo_seconds": {
+          "type": "integer"
+        },
+        "judges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "links"
+            ]
+          }
+        }
+      },
+      "required": [
+        "criteria",
+        "mechanism",
+        "format",
+        "demo_seconds",
+        "judges"
+      ]
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "eligibility": {
+          "type": "string"
+        },
+        "prior_work": {
+          "type": "string"
+        },
+        "continuity_tracks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stack_mandates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ip_license": {
+          "type": "string"
+        },
+        "submission": {
+          "type": "string"
+        },
+        "ai_disclosure": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "eligibility",
+        "prior_work",
+        "continuity_tracks",
+        "stack_mandates",
+        "ip_license",
+        "submission",
+        "ai_disclosure"
+      ]
+    },
+    "team": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "integer"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domain_access": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prior_work_allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        "tier_source": {
+          "type": "string",
+          "enum": [
+            "stated",
+            "assumed"
+          ]
+        },
+        "budget": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "size",
+        "skills",
+        "domain_access",
+        "prior_work_allowed",
+        "tier",
+        "tier_source",
+        "budget"
+      ]
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Each entry: 'field: assumption taken'."
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "edition",
+    "url",
+    "platform",
+    "start",
+    "end",
+    "build_hours",
+    "format",
+    "theme",
+    "tracks",
+    "prizes",
+    "judging",
+    "rules",
+    "team",
+    "gaps",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

@@ -1,0 +1,5 @@
+# Keep LF everywhere: agent prompts, skills and configs are hashed by `ant apply`; CRLF would change them.
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
+*.png binary

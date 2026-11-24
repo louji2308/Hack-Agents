@@ -1,0 +1,86 @@
+{
+ "id": "gn_bm_qnxindia26_nw_poojith_ecu",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "Same as organizer ECU statement",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.3,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "CAN-carried heartbeats, four fault classes incl. progress-counter deadlock, restart limit, mlockall, kernel trace events",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.8,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Measured crash 36 ms, hang 255 ms, overrun 272 ms, worst recovery 104 ms, 0.05% CPU",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.8,
+   "decay": "aging",
+   "type": "benchmark"
+  },
+  "G4_position": {
+   "value": "None",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "stats command and scripted 'auto' demo",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "memory_token": "unknown"
+  },
+  "G7_fit": {
+   "value": "Matches organizer spec including CAN",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "rubric_lines": [],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "Software + CAN loopback; no GPIO LED mention in README read",
+   "evidence": [
+    "clm_qi26_050"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "not_build": [
+    "unknown"
+   ]
+  }
+ },
+ "epistasis": [
+  "Strong receipts but placement unverified: cannot be used as evidence of what fails to win"
+ ],
+ "team_transfer_note": "Contrast only; placement unverified.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

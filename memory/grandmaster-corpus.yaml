@@ -1,0 +1,5 @@
+# memory/grandmaster-corpus.yaml
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/memory_store.json
+type: memory_store   # lets ant apply infer the kind outside a memory_stores/ directory (BUILD_REPORT X2)
+name: Grandmaster Corpus
+description: Curated cross-event hackathon corpus - genomes, teardowns, principles, window ledger history, gauntlet questions, certification status. Reference only.

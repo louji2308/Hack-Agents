@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DistanceReport",
+  "description": "Converted from build file Appendix A.8. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "candidate": {
+      "type": "string",
+      "pattern": "^cand_"
+    },
+    "neighbors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "winner",
+              "gallery",
+              "repo",
+              "paper",
+              "product"
+            ]
+          },
+          "gene_match": {
+            "type": "object",
+            "properties": {
+              "G1": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G2": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G3": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G4": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G5": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G6": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G7": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              },
+              "G8": {
+                "type": "string",
+                "enum": [
+                  "same",
+                  "adjacent",
+                  "different"
+                ]
+              }
+            },
+            "required": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6",
+              "G7",
+              "G8"
+            ]
+          },
+          "clone_distance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "name",
+          "link",
+          "kind",
+          "gene_match",
+          "clone_distance"
+        ]
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "exists",
+        "adjacent",
+        "distinct"
+      ]
+    },
+    "delta_statement": {
+      "type": "string"
+    },
+    "contamination_flag": {
+      "type": "boolean"
+    },
+    "queries_run": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "candidate",
+    "neighbors",
+    "verdict",
+    "delta_statement",
+    "contamination_flag",
+    "queries_run",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

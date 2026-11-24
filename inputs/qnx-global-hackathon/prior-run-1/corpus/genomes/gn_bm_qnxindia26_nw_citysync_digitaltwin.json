@@ -1,0 +1,87 @@
+{
+ "id": "gn_bm_qnxindia26_nw_citysync_digitaltwin",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "City sensing (fire, water, energy, traffic, temperature)",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.3,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "Two-process acquisition->twin-sync pipeline with freshness states",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.5,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Diagram/flowchart only; checklist unticked; README disclaims validation",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.2,
+   "decay": "aging",
+   "type": "live"
+  },
+  "G4_position": {
+   "value": "Pi 4 + discrete sensors",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "Three LED alerts",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "memory_token": "unknown"
+  },
+  "G7_fit": {
+   "value": "Matches the organizer digital-twin statement",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "rubric_lines": [],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "Five sensors, three LEDs",
+   "evidence": [
+    "clm_qi26_045"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "not_build": [
+    "measured latency",
+    "profiler evidence"
+   ]
+  }
+ },
+ "epistasis": [
+  "Unknown whether this team is Brave"
+ ],
+ "team_transfer_note": "Contrast only; placement unverified.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "bm_qnxindia26_brave_digitaltwin",
+ "event": "QNX India Hackathon 2026 — NGP iTech (Coimbatore/Bengaluru clusters)",
+ "year": 2026,
+ "track": "Organizer-supplied problem: City Digital Twin Real-Time Synchronization Engine",
+ "placement": "finalist",
+ "links": {
+  "gallery": "",
+  "repo": "not found (candidate same-problem repos from other teams are listed in the series teardown; none confirmed as Team Brave)",
+  "video": "",
+  "writeup": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "claim": "City Digital Twin Real-Time Synchronization Engine (title only).",
+ "mechanism": "unknown — no artifact found. Same-problem repos (not confirmed as Brave) use QNX message passing between sensor-acquisition and twin-sync processes with staleness detection.",
+ "proof": "unknown — no artifact found.",
+ "stakes": "unknown",
+ "demo_moment": "unknown",
+ "team_background": "Sri Ramakrishna Engineering College, Coimbatore (host-city cluster). Placement = first runner-up (stated explicitly by the article; mapped to 'finalist' in the schema enum).",
+ "why_it_won": {
+  "text": "No project-level evidence exists; only the generic press criteria. Any reason is unknowable from public artifacts.",
+  "source_type": "organizer",
+  "source": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "confidence": "low",
+ "current_level": "L2",
+ "rerating_note": "Placement confirmed (medium-high); project unobservable. >=5 independent public repos implement the identical problem title, so the idea is saturated in the series.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": true,
+ "claim_refs": [
+  "clm_qi26_005",
+  "clm_qi26_044",
+  "clm_qi26_045",
+  "clm_qi26_046",
+  "clm_qi26_047"
+ ]
+}

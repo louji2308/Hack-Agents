@@ -1,0 +1,35 @@
+{
+ "id": "bm_qnxindia26_nw_autoguard_ecu",
+ "event": "QNX India Hackathon 2026 — round UNSTATED",
+ "year": 2026,
+ "track": "Automotive ECU Watchdog & Recovery",
+ "placement": "none",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/ChaithanyaKumarReddy534/automotive_ecu_watchdog_recovery",
+  "video": "",
+  "writeup": ""
+ },
+ "claim": "AutoGuardECU: heartbeat watchdog restarting one simulated ECU worker.",
+ "mechanism": "Pipe-based heartbeat to supervisor; restart with recovery limit; VMware x86_64 target.",
+ "proof": "None ('Record actual test results after running the application').",
+ "stakes": "generic",
+ "demo_moment": "unknown",
+ "team_background": "unknown",
+ "why_it_won": {
+  "text": "NOT a verified non-winner: no source states this team's placement, and its regional round is unstated. Recorded as 'none' only because it is absent from the four placed teams IF it entered the NGP event. Floor example: one ECU, no results, VMware.",
+  "source_type": "inference",
+  "source": "https://github.com/ChaithanyaKumarReddy534/automotive_ecu_watchdog_recovery"
+ },
+ "confidence": "low",
+ "current_level": "L1",
+ "rerating_note": "Placement unverified.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": false,
+ "claim_refs": [
+  "clm_qi26_052",
+  "clm_qi26_054"
+ ]
+}

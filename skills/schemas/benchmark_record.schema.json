@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BenchmarkRecord",
+  "description": "Converted from build file Appendix A.2. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^bm_"
+    },
+    "event": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "track": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "1st",
+        "finalist",
+        "sponsor",
+        "hm",
+        "none"
+      ]
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "gallery": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "video": {
+          "type": "string"
+        },
+        "writeup": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gallery",
+        "repo",
+        "video",
+        "writeup"
+      ]
+    },
+    "claim": {
+      "type": "string"
+    },
+    "mechanism": {
+      "type": "string"
+    },
+    "proof": {
+      "type": "string"
+    },
+    "stakes": {
+      "type": "string"
+    },
+    "demo_moment": {
+      "type": "string"
+    },
+    "team_background": {
+      "type": "string"
+    },
+    "why_it_won": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "judge",
+            "organizer",
+            "inference"
+          ]
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source_type",
+        "source"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "current_level": {
+      "type": "string",
+      "pattern": "^L[1-6]$"
+    },
+    "rerating_note": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "id",
+    "event",
+    "year",
+    "track",
+    "placement",
+    "links",
+    "claim",
+    "mechanism",
+    "proof",
+    "stakes",
+    "demo_moment",
+    "team_background",
+    "why_it_won",
+    "confidence",
+    "current_level",
+    "rerating_note",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

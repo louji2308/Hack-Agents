@@ -1,0 +1,35 @@
+{
+ "id": "bm_qnxindia26_nw_codetitans_ecu",
+ "event": "QNX India Hackathon 2026 — round UNSTATED",
+ "year": 2026,
+ "track": "Automotive ECU Watchdog & Recovery",
+ "placement": "none",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/Mahes248/Automative_ECU_Watchdog",
+  "video": "",
+  "writeup": ""
+ },
+ "claim": "Software-only watchdog restarting Battery/Motor/BMS services.",
+ "mechanism": "MsgSend heartbeats, 4 s timeout, SIGSTOP injection, SIGKILL + restart, waitpid.",
+ "proof": "None: validation cases are 'planned' ('Record actual results ... before marking each test as passed').",
+ "stakes": "Same as organizer statement.",
+ "demo_moment": "unknown",
+ "team_background": "Team Code Titans; VMware-only (no board).",
+ "why_it_won": {
+  "text": "NOT a verified non-winner: no source states this team's placement, and its regional round is unstated. Recorded as 'none' only because it is absent from the four placed teams IF it entered the NGP event. Weak-receipt end of the same-problem distribution.",
+  "source_type": "inference",
+  "source": "https://github.com/Mahes248/Automative_ECU_Watchdog"
+ },
+ "confidence": "low",
+ "current_level": "L2",
+ "rerating_note": "Placement unverified.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": false,
+ "claim_refs": [
+  "clm_qi26_051",
+  "clm_qi26_049"
+ ]
+}

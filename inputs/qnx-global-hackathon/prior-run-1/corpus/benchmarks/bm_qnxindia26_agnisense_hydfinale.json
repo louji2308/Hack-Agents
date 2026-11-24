@@ -1,0 +1,41 @@
+{
+ "id": "bm_qnxindia26_agnisense_hydfinale",
+ "event": "QNX India eHack grand finale (Hyderabad, QNX office) — NOT the NGP iTech event",
+ "year": 2026,
+ "track": "Software-Defined Vehicle (SDV) & Cockpit Safety (per QNX catalog)",
+ "placement": "1st",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/AKau123/AgniSense_",
+  "video": "",
+  "writeup": "https://qnx.software/en/blog/2026/judging-the-first-qnx-everywhere-hackathon-in-india"
+ },
+ "claim": "QNX SDV + Ambulance V2V system: a vehicle that changes behaviour and messages by distance in SDV mode vs Ambulance emergency mode, over Bluetooth V2V.",
+ "mechanism": "7 SCHED_FIFO threads (supervisor 40 ... communication 10), QNX channel/pulse IPC from ultrasonic and hall-sensor threads, mutex-protected shared state, HC-05 Bluetooth messaging, distance-banded motor control.",
+ "proof": "Physical vehicle with ultrasonic, hall sensor, motor driver, LEDs, two Bluetooth modules; README has only illustrative console output, no measurements.",
+ "stakes": "Emergency vehicles being blocked / collisions (README applications list); not quantified.",
+ "demo_moment": "Unknown (no video found). Inference: two vehicles reacting to each other's Bluetooth messages in ambulance mode.",
+ "team_background": "Anurag University, Hyderabad; 3 students (G V S K Akhil, E Deepsika Reddy, Shaik Sarah per README authors). Qualified by winning an earlier regional/school hackathon (QNX statement); 3 months of QNX workshops beforehand.",
+ "why_it_won": {
+  "text": "QNX's post does not say why Agnisense won. It says everything was excellent, the choice was tough, and QNX valued the 'scope and depth' that QNX-trained students brought. Anything beyond that is inference.",
+  "source_type": "organizer",
+  "source": "https://qnx.software/en/blog/2026/judging-the-first-qnx-everywhere-hackathon-in-india"
+ },
+ "confidence": "medium",
+ "current_level": "L3",
+ "rerating_note": "Different event from the NGP iTech thread but same organiser family (QNX Everywhere India) and the only winner with a QNX-authored write-up. The README shows a small-scope project (one source file) winning a ~10-team finale; scope ceiling for student winners is low. QNX post says Raspberry Pi 5, README says Raspberry Pi 4 (unresolved discrepancy).",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": true,
+ "claim_refs": [
+  "clm_qi26_013",
+  "clm_qi26_021",
+  "clm_qi26_020",
+  "clm_qi26_022",
+  "clm_qi26_025",
+  "clm_qi26_028",
+  "clm_qi26_029",
+  "clm_qi26_016"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "bm_qnxindia26_nw_poojith_ecu",
+ "event": "QNX India Hackathon 2026 — regional round UNSTATED (repo created 2026-10-31, same day as NGP day 2)",
+ "year": 2026,
+ "track": "Automotive ECU Watchdog & Recovery",
+ "placement": "none",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/poojith142/QNX_ECU",
+  "video": "",
+  "writeup": ""
+ },
+ "claim": "Fault-tolerant supervisor for 3 simulated ECUs over CAN with four fault classes and measured latencies.",
+ "mechanism": "CAN-based heartbeats (/dev/can0, /dev/can1), per-class detection (crash via waitpid, hang via 3 missed beats, deadlock via frozen progress counter, overrun), restart limit 3/30 s, mlockall, kernel trace user events, stats command.",
+ "proof": "README table: jitter 0.016 ms max, crash 36 ms, hang 255 ms, overrun 272 ms, worst recovery 104 ms, supervisor CPU 0.05%.",
+ "stakes": "Same as organizer statement.",
+ "demo_moment": "unknown",
+ "team_background": "unknown (owner poojith142)",
+ "why_it_won": {
+  "text": "NOT a verified non-winner: no source states this team's placement, and its regional round is unstated. Recorded as 'none' only because it is absent from the four placed teams IF it entered the NGP event. If it did compete at NGP and not place, it shows measurement-rich READMEs with real CAN do not guarantee placement.",
+  "source_type": "inference",
+  "source": "https://github.com/poojith142/QNX_ECU"
+ },
+ "confidence": "low",
+ "current_level": "L2",
+ "rerating_note": "Placement unverified; useful as a same-problem contrast only.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": false,
+ "claim_refs": [
+  "clm_qi26_050",
+  "clm_qi26_049",
+  "clm_qi26_048"
+ ]
+}

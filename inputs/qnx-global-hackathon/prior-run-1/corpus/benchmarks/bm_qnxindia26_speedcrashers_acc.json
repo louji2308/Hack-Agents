@@ -1,0 +1,43 @@
+{
+ "id": "bm_qnxindia26_speedcrashers_acc",
+ "event": "QNX India Hackathon 2026 — NGP iTech (Coimbatore/Bengaluru clusters)",
+ "year": 2026,
+ "track": "Organizer-supplied problem: Intelligent Adaptive Cruise Control (track label not published)",
+ "placement": "1st",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/dsvs5618-lgtm/Speed-Crashers (code on branch 'Code')",
+  "video": "",
+  "writeup": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "claim": "Intelligent Adaptive Cruise Control on QNX (the only team-stated claim is the project title; no pitch text found).",
+ "mechanism": "7-thread rate-monotonic C program on Raspberry Pi 4B: 3-state Kalman fusion of front LiDAR + side ultrasonics, longitudinal ACC controller, P255 safety supervisor with per-thread watchdog kicks and a fault/AEB state machine; runtime switch between simulated-physics and live-sensor modes; MQTT dashboard.",
+ "proof": "Code references a physical rover (TB6612 motor driver, hall encoders, OLED); interactive fault injection and dashboard 'judge commands'. No published measurements; the 'jitter proof' variable is a last-sample value that drops outliers >=2 ms. No video/results found.",
+ "stakes": "Not stated by the team. Domain stake (inference): rear-end collisions, cut-in and sensor-failure hazards in following traffic.",
+ "demo_moment": "Unknown (no video). Code suggests judges could trigger cut-in, sudden brake and sensor kills live; inference only.",
+ "team_background": "New Horizon College of Engineering, Bengaluru (Bengaluru cluster). Same college as Bit Flippers (2nd runner-up).",
+ "why_it_won": {
+  "text": "Press report gives only generic criteria (innovation, technical expertise, problem-solving, real-world relevance). Project-level reason is INFERENCE: a live physical rover with judge-triggerable faults plus a safety-supervisor architecture maps to 'real-world relevance' and 'problem-solving'. Not evidence of what the jury actually weighed.",
+  "source_type": "inference",
+  "source": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "confidence": "low",
+ "current_level": "L3",
+ "rerating_note": "Age ~3 weeks (event 2026-10-30/31). Problem statement is organizer-supplied and shared: >=2 other public ACC-on-QNX repos exist (Vijay3762 2026-11-04, Keys-Unlimited 2026-11-18), so L2-saturated inside the India series, but L3 for a global Devpost field where few entries have a physical rover. Hardware position is not reproducible by a QEMU-only team.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": true,
+ "claim_refs": [
+  "clm_qi26_004",
+  "clm_qi26_030",
+  "clm_qi26_031",
+  "clm_qi26_032",
+  "clm_qi26_033",
+  "clm_qi26_034",
+  "clm_qi26_035",
+  "clm_qi26_036",
+  "clm_qi26_037",
+  "clm_qi26_003"
+ ]
+}

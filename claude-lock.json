@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "origin": {
+    "base_url": "https://api.anthropic.com",
+    "organization_id": "4cbc7065-a591-4cdd-bdc5-118add8b6d96",
+    "workspace_id": "wrkspc_014bS2bQ23DzVbrLVgFQa9qv"
+  },
+  "resources": {
+    "./agents/orchestrator-mvp.md": {
+      "kind": "agent",
+      "id": "agent_01CVohLvLx9eQLwvaAJofPLn",
+      "version": "1",
+      "hash": "0ebded5dfddd2b0e95a1515d6246d37c",
+      "remote_hash": "977e4b9195fddffde6f78959220f81c1",
+      "stamp": "1"
+    },
+    "./agents/seats/cold-reader.md": {
+      "kind": "agent",
+      "id": "agent_01AQ3su1qEPEFekKqXyZjmgS",
+      "version": "1",
+      "hash": "0059b43d532f16cca574f174829895ed",
+      "remote_hash": "e3d5b3cafd2d118b75fda5eee06e67f1",
+      "stamp": "1"
+    },
+    "./agents/seats/evidence-auditor.md": {
+      "kind": "agent",
+      "id": "agent_01MkxmxjiRB7tFzo37UVsxAe",
+      "version": "1",
+      "hash": "aea19d6dd3449edecd9b62d5d3645ad9",
+      "remote_hash": "42844673906a1fe59adfa59655802bc5",
+      "stamp": "1"
+    },
+    "./agents/seats/judge-simulator.md": {
+      "kind": "agent",
+      "id": "agent_01CFUtpaWgRKyzKfKHYEmmyH",
+      "version": "1",
+      "hash": "b1aa117684cb10f8398f21357edce767",
+      "remote_hash": "4622cdcc64068fc6a6964038fc7605c7",
+      "stamp": "1"
+    },
+    "./agents/seats/meta-reviewer.md": {
+      "kind": "agent",
+      "id": "agent_0165Nqk2vjsrFW6qtCH2ow7D",
+      "version": "1",
+      "hash": "58f05d23930f886469401ac64a60d3c7",
+      "remote_hash": "0539168b0b5a6bef84422207a19f2db1",
+      "stamp": "1"
+    },
+    "./agents/seats/prior-art-hunter.md": {
+      "kind": "agent",
+      "id": "agent_01LH1xpgnDBe11jaQayNR3m7",
+      "version": "1",
+      "hash": "0681b2479b370b1b9021238c289db873",
+      "remote_hash": "dc3b79e4b9695874a2190f2128f87ca9",
+      "stamp": "1"
+    },
+    "./agents/seats/reverse-engineer.md": {
+      "kind": "agent",
+      "id": "agent_01BkqHmtsXoWTkpbfNXX9c2J",
+      "version": "1",
+      "hash": "22de9bf1b06a345e61ec607bb78a6b1f",
+      "remote_hash": "5f973b49ef3f6a47ec733052a3f20180",
+      "stamp": "1"
+    },
+    "./environment.yaml": {
+      "kind": "environment",
+      "id": "env_01CxwBQkSUJN2Hfy6QcbbyUY",
+      "hash": "f7a8ca1ff6a2a107bc23ef6697a3b203",
+      "remote_hash": "24c92558105493339ba1ca60e04b98ca",
+      "stamp": "2026-11-24T07:49:51.915159Z"
+    },
+    "./memory/grandmaster-corpus.yaml": {
+      "kind": "memory_store",
+      "id": "memstore_01BGBgjDD82vLJgooEfjGdsu",
+      "hash": "c2b5d4b2fa2d2b2e9e263ee8b73c6043",
+      "remote_hash": "c2b5d4b2fa2d2b2e9e263ee8b73c6043",
+      "stamp": "2026-11-24T06:31:35.900446Z"
+    },
+    "./memory/grandmaster-lessons.yaml": {
+      "kind": "memory_store",
+      "id": "memstore_01GSzXiPWJK6Qd8G4jqmdycp",
+      "hash": "2966cdf67d17f32c8262c38e1867e0aa",
+      "remote_hash": "2966cdf67d17f32c8262c38e1867e0aa",
+      "stamp": "2026-11-24T06:31:36.427650Z"
+    },
+    "./skills/certification": {
+      "kind": "skill",
+      "id": "skill_01Ti8bHQbo8ztmbUPEbwRtAS",
+      "version": "skver_01Fg515K88xv6G1sDqPUi5PH",
+      "hash": "7cdb4e22a07875b4b5d5e1889d02f8f3",
+      "stamp": "skver_01Fg515K88xv6G1sDqPUi5PH"
+    },
+    "./skills/dossier-template": {
+      "kind": "skill",
+      "id": "skill_01HLT1YLg67vEpruJdFquE6T",
+      "version": "skver_01XNF9k9uNQT6LDjKAT26ZyL",
+      "hash": "0c24994032ed6bda55754fb24856f435",
+      "stamp": "skver_01XNF9k9uNQT6LDjKAT26ZyL"
+    },
+    "./skills/funnel-protocol": {
+      "kind": "skill",
+      "id": "skill_01ETmioq5K4YRLS7M6qQf3gt",
+      "version": "skver_01Eqb9yJrAF5fcnSLsXsYPuy",
+      "hash": "84c286c39411459a5d905bfbb4417438",
+      "stamp": "skver_01Eqb9yJrAF5fcnSLsXsYPuy"
+    },
+    "./skills/long-running-ops": {
+      "kind": "skill",
+      "id": "skill_01Qf4UY3jk3LrjXrcu5RbaQK",
+      "version": "skver_01Vz3uTWugSnkt4je7YCcZMw",
+      "hash": "f8c00fb8ea5f8cc0c3663e2edb54c47f",
+      "stamp": "skver_01Vz3uTWugSnkt4je7YCcZMw"
+    },
+    "./skills/reverse-engineering": {
+      "kind": "skill",
+      "id": "skill_011DxfaSqER4nZvHoCdX4jVL",
+      "version": "skver_01QvC3wJC8E3JbvW5NwaAy2L",
+      "hash": "9e2a8259987403fa0be1c6d62008d6a9",
+      "stamp": "skver_01QvC3wJC8E3JbvW5NwaAy2L"
+    },
+    "./skills/schemas": {
+      "kind": "skill",
+      "id": "skill_01XnnZxeJKocNuu9EKCV6YS3",
+      "version": "skver_01J8Jhm7VYfRux8GbbxLQ5h1",
+      "hash": "a33f0ca66a8495e31122ba00037ee513",
+      "stamp": "skver_01J8Jhm7VYfRux8GbbxLQ5h1"
+    }
+  }
+}

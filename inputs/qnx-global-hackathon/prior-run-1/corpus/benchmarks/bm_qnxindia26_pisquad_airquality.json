@@ -1,0 +1,35 @@
+{
+ "id": "bm_qnxindia26_pisquad_airquality",
+ "event": "QNX India Hackathon 2026 — NGP iTech (Coimbatore/Bengaluru clusters)",
+ "year": 2026,
+ "track": "Organizer-supplied problem: Urban Air Quality Distributed Monitoring Network",
+ "placement": "hm",
+ "links": {
+  "gallery": "",
+  "repo": "not found",
+  "video": "",
+  "writeup": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "claim": "Urban Air Quality Distributed Monitoring Network (title only).",
+ "mechanism": "unknown — no artifact found.",
+ "proof": "unknown — no artifact found.",
+ "stakes": "unknown",
+ "demo_moment": "unknown",
+ "team_background": "Dhirajlal Gandhi College of Technology, Salem (outside the Coimbatore/Bengaluru cities but in the Coimbatore cluster). Special Jury Recognition (mapped to 'hm').",
+ "why_it_won": {
+  "text": "Unknowable: no artifact; generic press criteria only. A 'special jury' award implies a discretionary, non-rubric recognition (inference).",
+  "source_type": "organizer",
+  "source": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "confidence": "low",
+ "current_level": "L2",
+ "rerating_note": "Placement confirmed; project unobservable; no look-alike repos found by search, so saturation unknown.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": true,
+ "claim_refs": [
+  "clm_qi26_007",
+  "clm_qi26_043"
+ ]
+}

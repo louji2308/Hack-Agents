@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genome",
+  "description": "Converted from build file Appendix A.3. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gn_"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "benchmark",
+        "candidate"
+      ]
+    },
+    "genes": {
+      "type": "object",
+      "properties": {
+        "G1_stakes": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G2_mechanism": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "class": {
+              "type": "string",
+              "enum": [
+                "algorithmic",
+                "systems",
+                "data",
+                "interaction",
+                "hardware",
+                "ml"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "class",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G3_receipt": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "benchmark",
+                "users",
+                "deployment",
+                "independent_data",
+                "money"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "type",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G4_position": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G5_window": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "date",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G6_demo": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "memory_token": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "memory_token",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G7_fit": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "rubric_lines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sponsor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "rubric_lines",
+            "sponsor",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        },
+        "G8_scope": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "not_build": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "transferability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "decay": {
+              "type": "string",
+              "enum": [
+                "fresh",
+                "aging",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "not_build",
+            "evidence",
+            "transferability",
+            "decay"
+          ]
+        }
+      },
+      "required": [
+        "G1_stakes",
+        "G2_mechanism",
+        "G3_receipt",
+        "G4_position",
+        "G5_window",
+        "G6_demo",
+        "G7_fit",
+        "G8_scope"
+      ]
+    },
+    "epistasis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "genes",
+    "epistasis",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

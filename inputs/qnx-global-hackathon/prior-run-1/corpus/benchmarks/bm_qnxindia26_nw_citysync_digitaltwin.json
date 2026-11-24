@@ -1,0 +1,35 @@
+{
+ "id": "bm_qnxindia26_nw_citysync_digitaltwin",
+ "event": "QNX India Hackathon 2026 — round UNSTATED (kannan-desgin repo created 2026-10-30, NGP day 1)",
+ "year": 2026,
+ "track": "City Digital Twin Real-Time Synchronization Engine",
+ "placement": "none",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/kannan-desgin/citysync",
+  "video": "",
+  "writeup": ""
+ },
+ "claim": "CitySync RT+: five-sensor city monitor feeding a synchronized twin state with staleness detection and LED alerts.",
+ "mechanism": "DataAcquisition (5 sensor threads, GPIO/I2C) -> QNX named channel -> TwinSync (validate, order, STALE/UNAVAILABLE/ACTIVE), SCHED_FIFO priorities 40-63.",
+ "proof": "Wiring diagram + flowchart only; README disclaims build/hardware validation and the validation checklist is unticked.",
+ "stakes": "unstated",
+ "demo_moment": "unknown",
+ "team_background": "unknown",
+ "why_it_won": {
+  "text": "NOT a verified non-winner: no source states this team's placement, and its regional round is unstated. Recorded as 'none' only because it is absent from the four placed teams IF it entered the NGP event. Cannot be told apart from Brave (same problem, possibly same event); not claimed to be Brave.",
+  "source_type": "inference",
+  "source": "https://github.com/kannan-desgin/citysync"
+ },
+ "confidence": "low",
+ "current_level": "L2",
+ "rerating_note": "Placement unverified; honest README but unproven build.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": false,
+ "claim_refs": [
+  "clm_qi26_045",
+  "clm_qi26_044"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "gn_bm_qnxindia26_nw_acckeys",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "Same as ACC statement",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.3,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "7-process ACC with scripted scenarios, heartbeats and AEB backstop; hardware-free",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.8,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Logging designed (jitter, deadline misses, collisions, jerk); no table read",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.5,
+   "decay": "aging",
+   "type": "benchmark"
+  },
+  "G4_position": {
+   "value": "None",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "Scripted scenarios incl. sensor drop and controller hang; CPU-hog stress option",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "memory_token": "controller frozen, AEB takes over (from README)"
+  },
+  "G7_fit": {
+   "value": "Matches ACC statement",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "rubric_lines": [],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "Pure simulation",
+   "evidence": [
+    "clm_qi26_055"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "not_build": [
+    "physical rover"
+   ]
+  }
+ },
+ "epistasis": [],
+ "team_transfer_note": "Shows a hardware-free ACC is possible; placement unverified.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

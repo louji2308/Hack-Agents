@@ -1,0 +1,527 @@
+{
+  "session": "sesn_013yd2JWKhk4tT8hXJtuuRgw",
+  "threads": 12,
+  "events": 3760,
+  "files_rebuilt": [
+    "/workspace/corpus/baseline_ledger_test_learn_numbers.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_agnisense_hydfinale.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_bitflippers_ecu.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_brave_digitaltwin.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_acckeys.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_autoguard_ecu.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_citysync_digitaltwin.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_codetitans_ecu.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_poojith_ecu.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_pisquad_airquality.json",
+    "/workspace/corpus/benchmarks/bm_qnxindia26_speedcrashers_acc.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_agnisense_hydfinale.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_bitflippers_ecu.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_brave_digitaltwin.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_acckeys.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_autoguard_ecu.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_citysync_digitaltwin.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_codetitans_ecu.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_poojith_ecu.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_pisquad_airquality.json",
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_speedcrashers_acc.json",
+    "/workspace/corpus/incumbents/agamotto.md",
+    "/workspace/corpus/incumbents/asahi-gpu.md",
+    "/workspace/corpus/incumbents/difuze.md",
+    "/workspace/corpus/incumbents/ethercat-masters.md",
+    "/workspace/corpus/incumbents/ixy.md",
+    "/workspace/corpus/incumbents/lionsos.md",
+    "/workspace/corpus/incumbents/mmiotrace.md",
+    "/workspace/corpus/incumbents/oa-tc6-lan865x.md",
+    "/workspace/corpus/incumbents/osadl-qa-farm.md",
+    "/workspace/corpus/incumbents/qemu-emulated-devices.md",
+    "/workspace/corpus/incumbents/qnx-144mb-demo-disk.md",
+    "/workspace/corpus/incumbents/qnx-instant-device-activation.md",
+    "/workspace/corpus/incumbents/qnx-smmuman.md",
+    "/workspace/corpus/incumbents/rust-null-blk-nvme.md",
+    "/workspace/corpus/incumbents/symdrive.md",
+    "/workspace/corpus/incumbents/syzkaller.md",
+    "/workspace/corpus/incumbents/thunderclap.md",
+    "/workspace/corpus/staging/s1_qnx_india_2026.claims.jsonl",
+    "/workspace/corpus/staging/s1_refs_lineage_frontier.claims.jsonl",
+    "/workspace/corpus/staging/s1_refs_test_learn_numbers.claims.jsonl",
+    "/workspace/corpus/staging/stage0_s5.claims.jsonl",
+    "/workspace/inputs/gaps.md",
+    "/workspace/state/audit_stage0_seed.json",
+    "/workspace/state/contract_acceptance.md",
+    "/workspace/state/contracts/stage_0.md",
+    "/workspace/state/contracts/stage_1.md",
+    "/workspace/state/contracts/stage_4.md",
+    "/workspace/state/contracts/stage_7.md",
+    "/workspace/state/fit_brief.md",
+    "/workspace/state/progress.md",
+    "/workspace/state/revealed_objectives.md",
+    "/workspace/state/stage0_feasibility_facts.md",
+    "/workspace/state/world_model.md",
+    "/workspace/state/zero_floor_audit.md",
+    "/workspace/state/zero_floor_audit_s5.md"
+  ],
+  "authors": {
+    "/tmp/init_state.py": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/inputs/gaps.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/contracts/stage_0.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/contracts/stage_1.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/contracts/stage_4.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/contracts/stage_7.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/fit_brief.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/zero_floor_audit.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/progress.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/workspace/state/world_model.md": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/state_snapshot.md": [
+      "Evidence Auditor",
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/tmp/s5/https___qnx_devpost_com_rules.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/https___qnx_devpost_com_.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/https___qnx_devpost_com_resources.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/https___qnx_devpost_com_updates.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w0.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w1.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w2.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w3.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w4.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w5.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w6.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w7.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w8.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w9.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w10.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w11.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w12.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w13.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w14.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w15.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/w16.txt": [
+      "Reverse Engineer"
+    ],
+    "/workspace/state/audit_stage0_seed.json": [
+      "Evidence Auditor"
+    ],
+    "/workspace/state/contract_acceptance.md": [
+      "Evidence Auditor"
+    ],
+    "/tmp/s5/x0.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/x1.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/x2.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/x3.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/x4.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y0.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y1.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y2.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y4.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y6.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y7.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y8.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y9.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y10.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/y12.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c2.py": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/tmp/s5/medium.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/z0.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/z1.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/z2.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/z4.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/m.py": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/tmp/conv.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/ents.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/s5/eula.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/fetch.sh": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/ext.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/list.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/dps.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/gh.sh": [
+      "Reverse Engineer"
+    ],
+    "/tmp/list2.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/gh2.sh": [
+      "Reverse Engineer"
+    ],
+    "/tmp/gal.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/gp.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/gp2.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/main.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/pre.txt": [
+      "Reverse Engineer"
+    ],
+    "/tmp/h2t.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/galscrape.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/an.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/more.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/staging/stage0_s5.claims.jsonl": [
+      "Reverse Engineer"
+    ],
+    "/tmp/an2.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/an3.py": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s5_embedded_expansion_notes.md": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s5_field_scan_notes.md": [
+      "Reverse Engineer"
+    ],
+    "/tmp/projscrape.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/state/zero_floor_audit_s5.md": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/tab.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/ghs.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/state/revealed_objectives.md": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s5_refs_lineage_frontier_notes.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/staging/s1_refs_test_learn_numbers.claims.jsonl": [
+      "Reverse Engineer"
+    ],
+    "/workspace/state/stage0_feasibility_facts.md": [
+      "Reverse Engineer"
+    ],
+    "/tmp/m2.py": [
+      "Grandmaster Orchestrator (MVP)"
+    ],
+    "/tmp/c6/build_claims.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/symdrive.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/difuze.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/agamotto.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/syzkaller.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/asahi-gpu.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/mmiotrace.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/ixy.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/lionsos.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/osadl-qa-farm.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/rust-null-blk-nvme.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/staging/s1_qnx_india_2026.claims.jsonl": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/build_bm.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/baseline_ledger_test_learn_numbers.json": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s5_refs_test_learn_numbers.md": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/build_contrast.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/staging/s1_refs_lineage_frontier.claims.jsonl": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/build_gn.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/wl_raw.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/c6/val.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/fin.py": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_speedcrashers_acc.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_brave_digitaltwin.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_bitflippers_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_pisquad_airquality.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_agnisense_hydfinale.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_poojith_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_codetitans_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_citysync_digitaltwin.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_autoguard_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/benchmarks/bm_qnxindia26_nw_acckeys.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_speedcrashers_acc.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_brave_digitaltwin.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_bitflippers_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_pisquad_airquality.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_agnisense_hydfinale.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_poojith_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_codetitans_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_citysync_digitaltwin.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_autoguard_ecu.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/genomes/gn_bm_qnxindia26_nw_acckeys.json": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/qnx-instant-device-activation.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/qnx-144mb-demo-disk.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/oa-tc6-lan865x.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/ethercat-masters.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/thunderclap.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/qemu-emulated-devices.md": [
+      "Reverse Engineer"
+    ],
+    "/workspace/corpus/incumbents/qnx-smmuman.md": [
+      "Reverse Engineer"
+    ],
+    "/tmp/P.json": [
+      "Reverse Engineer"
+    ],
+    "/tmp/claims_base.json": [
+      "Reverse Engineer"
+    ]
+  },
+  "edits_not_replayed": [],
+  "paths_touched_by_bash_not_rebuilt": [
+    "/workspace/candidates",
+    "/workspace/candidates/",
+    "/workspace/candidates/0*.md",
+    "/workspace/candidates/{distance,spikes,attacks,dissent,plans,audit}",
+    "/workspace/certification/heldout",
+    "/workspace/corpus",
+    "/workspace/corpus/*",
+    "/workspace/corpus/*/",
+    "/workspace/corpus/baseline_ledger*",
+    "/workspace/corpus/benchmarks",
+    "/workspace/corpus/contrast/cuhacking6.md",
+    "/workspace/corpus/incumbents",
+    "/workspace/corpus/staging",
+    "/workspace/corpus/{benchmarks,genomes,teardowns,contrast,incumbents,staging}",
+    "/workspace/corpus/{benchmarks,teardowns,genomes,contrast}/",
+    "/workspace/corpus/{benchmarks,teardowns,genomes}/*qnxindia26*",
+    "/workspace/inputs",
+    "/workspace/inputs/*",
+    "/workspace/inputs/event.json",
+    "/workspace/inputs/snapshots",
+    "/workspace/inputs/snapshots/*.txt",
+    "/workspace/inputs/snapshots/devpost_overview.txt",
+    "/workspace/inputs/snapshots/devpost_rules.txt",
+    "/workspace/inputs/snapshots/devpost_updates.txt",
+    "/workspace/inputs/snapshots/devpost_{n}.html",
+    "/workspace/inputs/snapshots/devpost_{n}.txt",
+    "/workspace/quarantine",
+    "/workspace/schemas",
+    "/workspace/skills/*/SKILL.md",
+    "/workspace/skills/reverse-engineering/SKILL.md",
+    "/workspace/skills/schemas",
+    "/workspace/skills/schemas/",
+    "/workspace/skills/schemas/SKILL.md",
+    "/workspace/skills/schemas/benchmark_record.schema.json",
+    "/workspace/skills/schemas/claim.schema.json",
+    "/workspace/skills/schemas/genome.schema.json",
+    "/workspace/state",
+    "/workspace/state/claims.jsonl",
+    "/workspace/state/contracts",
+    "/workspace/state/{zero_floor_audit_s5,revealed_objectives,stage0_feasibility_facts}.md",
+    "/workspace/tournament"
+  ]
+}

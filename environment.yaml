@@ -1,0 +1,83 @@
+# environment.yaml
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/environment.json
+name: grandmaster-research
+config:
+  type: cloud
+  packages:
+    pip: [pandas, numpy, scipy, pyyaml, jsonschema]
+  networking:
+    type: limited
+    allow_package_managers: true      # required whenever `packages` is set
+    allow_mcp_servers: false          # only if an agent declares an MCP server (none does: BUILD_REPORT D15)
+    allowed_hosts:
+      # hackathon galleries and organizers
+      - devpost.com
+      - "*.devpost.com"
+      - ethglobal.com
+      - "*.ethglobal.com"
+      - mlh.io
+      - "*.mlh.io"
+      - itch.io
+      - "*.itch.io"
+      # code, papers, discussion, launches
+      - github.com
+      - gist.github.com
+      - "*.github.io"
+      - arxiv.org
+      - "*.arxiv.org"
+      - openreview.net
+      - huggingface.co
+      - www.semanticscholar.org
+      - api.semanticscholar.org
+      - news.ycombinator.com
+      - hn.algolia.com
+      - www.producthunt.com
+      # write-ups and demo videos
+      - medium.com
+      - "*.medium.com"
+      - "*.substack.com"
+      - dev.to
+      - www.youtube.com
+      # PER EVENT: add the organizer site, sponsor docs, and any API hosts spikes will call
+      # ======================== PER EVENT — START ========================
+      # Add this hackathon's hosts below, then re-run `ant apply environment.yaml`.
+      # A bare host matches only itself; "*.host" matches subdomains only, so list both.
+      # Current event: QNX Global Hackathon 2026 (qnx.devpost.com is already covered by "*.devpost.com").
+      # Sponsor, docs, samples and support sites:
+      - qnx.com
+      - "*.qnx.com"                 # www, devblog, blackberry, oss, learning, community
+      - qnx.software
+      - "*.qnx.software"
+      - blogs.blackberry.com
+      - gitlab.com                  # QNX sample projects (gitlab.com/qnx); qnx-ports is on github.com
+      # Sources cited in the team's report (press, results, background):
+      - www.newswire.com
+      - covaimail.com
+      - www.theregister.com
+      - autotechinsight.spglobal.com
+      - finviz.com
+      - en.wikipedia.org
+      # Sources cited in the team's benchmarks study (research systems and proof methods):
+      - download.vusec.net
+      - www.usenix.org
+      - trustworthy.systems
+      - research.cs.wisc.edu
+      - sites.cs.ucsb.edu
+      - cs.uwaterloo.ca
+      - www.ndss-symposium.org
+      - www.microsoft.com
+      - aws.amazon.com
+      - oxide.computer
+      - asahilinux.org
+      - docs.kernel.org
+      - lkml.iu.edu
+      - lwn.net
+      - www.osadl.org
+      - rust-for-linux.com
+      - eci.intel.com
+      - ferrous-systems.com
+      - www.law.cornell.edu
+      - www.osnews.com
+      - man.archlinux.org
+      - qemu.googlesource.com
+      # ======================== PER EVENT — END ==========================

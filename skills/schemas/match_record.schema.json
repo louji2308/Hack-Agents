@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MatchRecord",
+  "description": "Converted from build file Appendix A.6 (one line of matches.jsonl). Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^m_"
+    },
+    "a": {
+      "type": "string",
+      "pattern": "^cand_"
+    },
+    "b": {
+      "type": "string",
+      "pattern": "^cand_"
+    },
+    "order": {
+      "type": "string",
+      "enum": [
+        "ab",
+        "ba"
+      ]
+    },
+    "judge": {
+      "type": "string",
+      "pattern": "^(S8|lens:.+|foreign)$"
+    },
+    "winner": {
+      "type": "string",
+      "enum": [
+        "a",
+        "b",
+        "tie"
+      ]
+    },
+    "margin": {
+      "type": "string",
+      "enum": [
+        "slight",
+        "clear",
+        "decisive"
+      ]
+    },
+    "deciding_lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "persona": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "elo_after": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ]
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "id",
+    "a",
+    "b",
+    "order",
+    "judge",
+    "winner",
+    "margin",
+    "deciding_lines",
+    "persona",
+    "weight",
+    "elo_after",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

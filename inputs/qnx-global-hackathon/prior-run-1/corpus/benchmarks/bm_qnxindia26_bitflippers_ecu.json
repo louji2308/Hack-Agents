@@ -1,0 +1,42 @@
+{
+ "id": "bm_qnxindia26_bitflippers_ecu",
+ "event": "QNX India Hackathon 2026 — NGP iTech (Coimbatore/Bengaluru clusters)",
+ "year": 2026,
+ "track": "Organizer-supplied problem: Automotive ECU Watchdog & Recovery Framework",
+ "placement": "finalist",
+ "links": {
+  "gallery": "",
+  "repo": "https://github.com/MANYA-M005/Automotive-ECU-Watchdog-Recovery-Framework-using-QNX-RTOS-BIT_FLIPPERS",
+  "video": "",
+  "writeup": "https://covaimail.com/ngp-itech-hosts-qnx-india-hackathon-2026-sri-ramakrishna-engg-college-secures-1st-runner-up-position/"
+ },
+ "claim": "Real-time fault detection and priority-based recovery for simulated automotive ECUs on QNX: restart only the failed ECU, safety-critical ones first.",
+ "mechanism": "Supervisor with 100 ms pulse heartbeats from 3 ECU processes; 3 missed beats (300 ms) or 3 overruns of a 30 ms budget = fault; Recovery Manager restarts in priority order Brakes>Engine>Infotainment after a 200 ms settling window; recovery confirmed by first heartbeat of the NEW process instance; SCHED_FIFO 50 for watchdog.",
+ "proof": "README results: detection 300-400 ms, restart 1-3 ms, ~99% CPU idle; QNX System Profiler + thread-timeline + console screenshots (dated 2026-10-30/31); keyboard fault injection (crash/deadlock/overrun). Full RESULTS.md not retrievable.",
+ "stakes": "One crashed/hung ECU should not force a whole-system restart; brakes must recover before infotainment (README framing).",
+ "demo_moment": "Inference: live keyboard-injected crash/deadlock/overrun with an on-screen dashboard showing detect/restart/downtime and priority order on a triple fault.",
+ "team_background": "New Horizon College of Engineering, Bengaluru; repo owner MANYA-M005. Repo says 'Event: QNX-eHACK 2026' and screenshots date to the NGP event days (link to NGP event is inference, medium).",
+ "why_it_won": {
+  "text": "INFERENCE: complete coverage of the organizer's spec (heartbeat, deadlock, overrun, targeted restart) plus measured numbers and profiler evidence plus honest limitations. Counter-evidence: a likely non-placed same-problem repo (poojith142) has stronger numbers and real CAN, so measurement alone did not separate (placement of that repo at NGP unverified).",
+  "source_type": "inference",
+  "source": "https://github.com/MANYA-M005/Automotive-ECU-Watchdog-Recovery-Framework-using-QNX-RTOS-BIT_FLIPPERS"
+ },
+ "confidence": "medium",
+ "current_level": "L2",
+ "rerating_note": "Saturated: >=7 public repos for this exact statement. Hardware-free replication is plausible (other teams used VMware). Mechanism is textbook supervisor/heartbeat, not novel.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z",
+ "placement_verified": true,
+ "claim_refs": [
+  "clm_qi26_006",
+  "clm_qi26_038",
+  "clm_qi26_039",
+  "clm_qi26_040",
+  "clm_qi26_041",
+  "clm_qi26_042",
+  "clm_qi26_048",
+  "clm_qi26_049",
+  "clm_qi26_050"
+ ]
+}

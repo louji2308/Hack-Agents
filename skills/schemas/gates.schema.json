@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gates (gates.json)",
+  "description": "Converted from build file Appendix A.10. A map from candidate id to per-level gate flags; only the named graders may set pass to true/false. A map, so it carries no created_by/stage/ts.",
+  "type": "object",
+  "propertyNames": {
+    "pattern": "^cand_"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "propertyNames": {
+      "pattern": "^L[1-6]$"
+    },
+    "additionalProperties": {
+      "type": "object",
+      "properties": {
+        "pass": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "pass",
+        "by",
+        "evidence"
+      ]
+    }
+  }
+}

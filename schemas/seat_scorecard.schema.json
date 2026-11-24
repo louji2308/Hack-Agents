@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SeatScorecard",
+  "description": "Converted from build file Appendix A.7. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "seat": {
+      "type": "string",
+      "pattern": "^(S([1-9]|1[0-4])|P[12]|U1)$"
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^(default|bench-\\d+)$"
+    },
+    "gauntlet": {
+      "type": "object",
+      "properties": {
+        "test_id": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "pass": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "test_id",
+        "score",
+        "pass"
+      ]
+    },
+    "brier": {
+      "type": "number"
+    },
+    "contribution": {
+      "type": "number"
+    },
+    "uniqueness": {
+      "type": "number"
+    },
+    "evidence_hygiene": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "certified",
+        "provisional",
+        "uncertified",
+        "relegated"
+      ]
+    },
+    "history": {
+      "type": "array"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "seat",
+    "variant",
+    "gauntlet",
+    "brier",
+    "contribution",
+    "uniqueness",
+    "evidence_hygiene",
+    "status",
+    "history",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

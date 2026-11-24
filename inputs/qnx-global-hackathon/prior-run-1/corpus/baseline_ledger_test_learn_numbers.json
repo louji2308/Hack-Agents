@@ -1,0 +1,171 @@
+[
+  {
+    "system": "SymDrive",
+    "figure": "39 bugs in 26 drivers",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_sym01",
+    "commoditized_vs_still_fails": "Commoditized: scripted fault-injecting device model and harness. Still fails: symbolic path exploration inside a QNX guest.",
+    "note": "21 Linux + 5 FreeBSD (sym02); 17 seen as crash/warning, 22 only by checkers (sym04)"
+  },
+  {
+    "system": "SymDrive",
+    "figure": "two security holes",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_sym01",
+    "commoditized_vs_still_fails": "Same as above."
+  },
+  {
+    "system": "SymDrive",
+    "figure": "two interface violations from comparing Linux and FreeBSD drivers",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_sym03",
+    "commoditized_vs_still_fails": "Commoditized: diffing two drivers' device I/O once traces exist. Still fails: needs a device both OSes support under QEMU."
+  },
+  {
+    "system": "DIFUZE",
+    "figure": "32 unknown bugs on 7 phones",
+    "verified": "verified_with_context",
+    "claim_id": "clm_s1rtln_dif01",
+    "commoditized_vs_still_fails": "Commoditized: header-driven devctl dictionary plus fuzz harness (itulo/resfuzz already in this event, evt01). Still fails: coverage in QNX driver binaries.",
+    "note": "36 found; 4 patched during experiments (dif02); ablation 0/3/22/34 bugs (dif03)",
+    "corrected_figure": "36 found, 32 previously unknown"
+  },
+  {
+    "system": "Agamotto",
+    "figure": "Syzkaller 66.6% faster on 8 USB drivers",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_aga01",
+    "commoditized_vs_still_fails": "Commoditized: QEMU snapshot reset loop. Still fails: dirty-page checkpoints and prefix matching; patched KVM host required (aga03)."
+  },
+  {
+    "system": "Agamotto",
+    "figure": "AFL-based PCI fuzzer 21.6% faster on 4 PCI drivers",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_aga01",
+    "commoditized_vs_still_fails": "Same as above."
+  },
+  {
+    "system": "syzkaller",
+    "figure": "Public bug lists for Linux, FreeBSD, NetBSD, OpenBSD, Windows, Darwin",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_syz02",
+    "commoditized_vs_still_fails": "Commoditized: coverage-guided fuzzing on Linux/QEMU. Still fails: a QNX target does not exist in the supported list (syz01)."
+  },
+  {
+    "system": "syzkaller",
+    "figure": "Continuous coverage-guided kernel fuzzing",
+    "verified": "partly_verified_wording",
+    "claim_id": "clm_s1rtln_syz03",
+    "commoditized_vs_still_fails": "'Continuous' is syzbot, linked from the README but not the README's own claim."
+  },
+  {
+    "system": "Asahi Linux GPU driver",
+    "figure": "m1n1 hypervisor tracer, Python prototype, then Rust",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_ash02",
+    "commoditized_vs_still_fails": "Commoditized: structure-definition prototyping. Still fails: ground truth for undocumented hardware."
+  },
+  {
+    "system": "Asahi Linux GPU driver",
+    "figure": "first triangles within a month of reverse engineering (Jan 2021)",
+    "verified": "partly_verified_date_unfindable",
+    "claim_id": "clm_s1rtln_ash03",
+    "commoditized_vs_still_fails": "The month is not on the cited page (ash04); the triangle was the user-space driver on macOS, not the kernel driver.",
+    "note": "rosenzweig.io unreachable; 'Jan 2021' unverified",
+    "corrected_figure": "Alyssa's first triangle <1 month in, 2021, user space on macOS"
+  },
+  {
+    "system": "Asahi Linux GPU driver",
+    "figure": "alpha driver running desktops and games by late 2022",
+    "verified": "verified_other_page",
+    "claim_id": "clm_s1rtln_ash06",
+    "commoditized_vs_still_fails": "'Alpha' is on the 7 Dec 2022 announcement (ash06); the cited Nov 2022 article shows kmscube 24 Sept and GNOME days later (ash05)."
+  },
+  {
+    "system": "mmiotrace",
+    "figure": "logs every MMIO read and write of a driver as text",
+    "verified": "partly_verified_overstated",
+    "claim_id": "clm_s1rtln_mmi02",
+    "commoditized_vs_still_fails": "Text log verified (mmi02). 'Every' is too strong: only ioremapped areas while active, x86 only, SMP loses events (mmi01, mmi03). On QEMU the host-side trace events cover device-model register accesses (mmi05; untested)."
+  },
+  {
+    "system": "mmiotrace",
+    "figure": "built to reverse engineer devices that only had binary drivers",
+    "verified": "wording_not_on_cited_page",
+    "claim_id": "clm_s1rtln_mmi04",
+    "commoditized_vs_still_fails": "Page says 'any memory-mapped IO device' with Nouveau first."
+  },
+  {
+    "system": "ixy",
+    "figure": "about 1,000 lines of code",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_ixy01",
+    "commoditized_vs_still_fails": "Commoditized: small driver plus harness."
+  },
+  {
+    "system": "ixy",
+    "figure": "rewritten in 10 languages",
+    "verified": "verified_if_C_is_baseline",
+    "claim_id": "clm_s1rtln_ixy02",
+    "commoditized_vs_still_fails": "11 implementations including C."
+  },
+  {
+    "system": "ixy",
+    "figure": "throughput by batch size on one core; Rust against C",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_ixy05",
+    "commoditized_vs_still_fails": "Commoditized: harness. Still fails: hardware timestamping and all-packet tap capture (ixy04) cannot be done on QEMU.",
+    "note": "Rust: 65% more instructions, only 6% (batch 32) to 11% (batch 8) more cycles"
+  },
+  {
+    "system": "LionsOS",
+    "figure": "about 20% CPU to spare on 10 Gb/s x86 while Linux maxed out the CPU at 4 Gb/s",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_lio01",
+    "commoditized_vs_still_fails": "Commoditized: UDP echo plus idle-thread CPU accounting. Still fails: real-hardware numbers; unicore only (lio06); commercial baseline anonymised (lio07).",
+    "note": "Arm 1 Gb/s: one third CPU spare, RTT 3-10x lower (lio02)"
+  },
+  {
+    "system": "OSADL QA Farm",
+    "figure": "histograms at 1 us resolution",
+    "verified": "verified",
+    "claim_id": "clm_s1rtln_osa01",
+    "commoditized_vs_still_fails": "Commoditized: histogram script. Still fails: years of real-hardware data, external timestamping."
+  },
+  {
+    "system": "OSADL QA Farm",
+    "figure": "continuous monitoring since May 2011",
+    "verified": "verified_with_caveat",
+    "claim_id": "clm_s1rtln_osa02",
+    "commoditized_vs_still_fails": "Full history is gated to logged-in users; public page shows the latest plot twice daily."
+  },
+  {
+    "system": "OSADL QA Farm",
+    "figure": "a 200 us cycle plus memory, filesystem and network bursts",
+    "verified": "verified_other_page",
+    "claim_id": "clm_s1rtln_osa04",
+    "commoditized_vs_still_fails": "200 us is on the 2023 latency-optimization page; the cited latency-plots page describes a different load (osa03)."
+  },
+  {
+    "system": "OSADL QA Farm",
+    "figure": "worst case under a described load for days",
+    "verified": "imprecise",
+    "claim_id": "clm_s1rtln_osa05",
+    "commoditized_vs_still_fails": "Each run is 5 h 33 min; accumulated monitoring spans years."
+  },
+  {
+    "system": "Rust null_blk and NVMe drivers",
+    "figure": "null_blk read IOPS between +6.8% and -11.8% of C, averaging +0.2%",
+    "verified": "verified_other_source",
+    "claim_id": "clm_s1rtln_rus01",
+    "commoditized_vs_still_fails": "Commoditized: second-language stub driver and fio harness. Still fails: parity on real devices; the range is a 2023 RFC result (rus04, rus06) from a QEMU/KVM VM with PSYNC (rus03).",
+    "note": "Not at the cited URL; writes +16.8% to -4.5% avg +0.9% (rus02); current page warns of non-normal results (rus05)"
+  },
+  {
+    "system": "Rust null_blk and NVMe drivers",
+    "figure": "measured against C twins on every kernel release",
+    "verified": "partly_verified",
+    "claim_id": "clm_s1rtln_rus05",
+    "commoditized_vs_still_fails": "Per-rebase plots exist; the headline range is one-off."
+  }
+]

@@ -1,0 +1,74 @@
+{
+ "clm_000001": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6 snapshot has the sentence 'Entries will be judged on the following equally weighted criteria…' followed by the four named criteria."
+ },
+ "clm_000002": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6 'Tie Breaking' confirms first-applicable-criterion then next, judges vote if tied on all. Caveat: quote_or_value is a paraphrase, not verbatim; clm_000018 holds the verbatim quote and should be cited instead. 'Technological Implementation' is first only because it is listed first."
+ },
+ "clm_000003": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §4 'Testing' (judges not required to test; may judge on description, images, video) and 'Judges are not required to watch beyond three minutes' both present verbatim."
+ },
+ "clm_000004": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §4 Project Requirements: 'on any target hardware QNX supports, including QEMU' verbatim. Supersedes the earlier WEAK flag."
+ },
+ "clm_000005": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §4 and overview: 'board support components or device drivers built with the QNX Driver Development Kit.' Exact."
+ },
+ "clm_000006": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §1: Dec 15, 2026, 2:00 pm Eastern Time; banner says 2:00pm EST. 'No edits' per rules §5: no changes after the Submission Period, BUT the Sponsor/Devpost may permit modification to remove infringing/PII/inappropriate material. quote_or_value supports only the deadline half; consider citing §5 for the edit half."
+ },
+ "clm_000007": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6 bonus text matches including all six capabilities; $3,500 per rules §8 table. quote_or_value covers only the first phrase."
+ },
+ "clm_000008": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §8 note: one Overall, one Bonus, one Community Choice prize. The figure $13,500 does NOT appear in the rules; it is arithmetic (Grand $10,000 + bonus $3,500), correct. Recommend type=inference and source = rules §8 snapshot, not the brief."
+ },
+ "clm_000009": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §4 Submission Requirements verbatim match."
+ },
+ "clm_000010": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §4: 'should be less than three (3) minutes' (note 'should', not 'must'), 'should include footage … functioning on the device for which it was built', and 'must be … publicly visible on YouTube'. Claim text is stronger than the rules for the first two; wording is 'should'."
+ },
+ "clm_000011": {
+  "status": "verified",
+  "note": "team decision recorded in hackathon_brief.md line 120; an assumption/decision, correctly typed. No official source applies."
+ },
+ "clm_000012": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6: 'expert panels, peer review, automated AI-driven analysis, or any combination thereof' verbatim."
+ },
+ "clm_000013": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): overview page lists the same 9 judges and roles as the brief (Ethier … Hanam). Rules §6: judges may change before or during judging. quote_or_value is still not a quote; replace with the snapshot text."
+ },
+ "clm_000014": {
+  "status": "failed",
+  "note": "snapshot overview/rules header shows 2461 participants, not 2457 (brief figure from an earlier read the same day). Claim as stated is wrong or stale. Restate as 'about 2,460 registered on 2026-11-24 (2461 at snapshot)' or drop; a volatile count must never be load-bearing."
+ },
+ "clm_000015": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): resources snapshot HTML line 795 links 'Driver Development Kit guide' (qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.ddk/topic/about.html) 'For the Low-level Software category'. Proves a DDK guide is linked; does NOT prove the DDK works for a QEMU target (open gap, correctly labelled)."
+ },
+ "clm_000016": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): overview snapshot: 'No target hardware required; QEMU works, and so does a Raspberry Pi 5.' verbatim."
+ },
+ "clm_000017": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6 Stage One sentence verbatim."
+ },
+ "clm_000018": {
+  "status": "verified",
+  "note": "verified (primary, snapshot): rules §6 Tie Breaking verbatim; the 'repeated down the criteria; judges vote if tied on all' part is in the following sentences of the snapshot. Quote covers only the first sentence."
+ }
+}

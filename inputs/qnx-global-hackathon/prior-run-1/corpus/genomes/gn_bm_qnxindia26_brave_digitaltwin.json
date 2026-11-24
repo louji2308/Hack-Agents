@@ -1,0 +1,90 @@
+{
+ "id": "gn_bm_qnxindia26_brave_digitaltwin",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "unknown — no artifact",
+   "evidence": [
+    "clm_qi26_005"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "unknown (title implies real-time state synchronization between city sensors and a twin)",
+   "evidence": [
+    "clm_qi26_005",
+    "clm_qi26_044"
+   ],
+   "transferability": 0.2,
+   "decay": "aging",
+   "class": "data"
+  },
+  "G3_receipt": {
+   "value": "unknown",
+   "evidence": [
+    "clm_qi26_043"
+   ],
+   "transferability": 0.1,
+   "decay": "aging",
+   "type": "live"
+  },
+  "G4_position": {
+   "value": "Home-cluster team (Coimbatore); no known advantage",
+   "evidence": [
+    "clm_qi26_005"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "unknown",
+   "evidence": [
+    "clm_qi26_043"
+   ],
+   "transferability": 0.1,
+   "decay": "aging",
+   "memory_token": "unknown"
+  },
+  "G7_fit": {
+   "value": "Organizer-supplied problem; generic criteria",
+   "evidence": [
+    "clm_qi26_003"
+   ],
+   "transferability": 0.2,
+   "decay": "aging",
+   "rubric_lines": [
+    "innovation",
+    "technical expertise",
+    "problem-solving",
+    "real-world relevance"
+   ],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "unknown",
+   "evidence": [
+    "clm_qi26_043"
+   ],
+   "transferability": 0.1,
+   "decay": "aging",
+   "not_build": []
+  }
+ },
+ "epistasis": [
+  "Genome is mostly empty: use only for placement, never as a source of separating genes"
+ ],
+ "team_transfer_note": "Nothing transferable can be claimed.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

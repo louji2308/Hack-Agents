@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate",
+  "description": "Converted from build file Appendix A.4. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cand_"
+    },
+    "genome_id": {
+      "type": "string",
+      "pattern": "^gn_"
+    },
+    "one_liner": {
+      "type": "string"
+    },
+    "arena": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "seat": {
+          "type": "string",
+          "pattern": "^(S([1-9]|1[0-4])|P[12]|U1)$"
+        },
+        "thread": {
+          "type": "string"
+        },
+        "diet": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "blind",
+            "mutate",
+            "crossover",
+            "bridge",
+            "transplant",
+            "invert",
+            "simplify",
+            "escalate",
+            "fresh"
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "seat",
+        "thread",
+        "diet",
+        "seed",
+        "operator",
+        "parents"
+      ]
+    },
+    "probe_flags": {
+      "type": "object",
+      "properties": {
+        "prior_violation": {
+          "type": "boolean"
+        },
+        "bridge": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prior_violation",
+        "bridge"
+      ]
+    },
+    "level": {
+      "type": "string",
+      "pattern": "^L[0-6]$"
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "L1": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "L2": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "L3": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "L4": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "L5": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "L6": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ]
+    },
+    "elo": {
+      "type": "number"
+    },
+    "niche": {
+      "type": "object",
+      "properties": {
+        "arena": {
+          "type": "string"
+        },
+        "mechanism_class": {
+          "type": "string"
+        },
+        "proof_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "arena",
+        "mechanism_class",
+        "proof_type"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "alive",
+        "killed",
+        "stepping_stone",
+        "finalist",
+        "winner"
+      ]
+    },
+    "kill_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "id",
+    "genome_id",
+    "one_liner",
+    "arena",
+    "origin",
+    "probe_flags",
+    "level",
+    "gates",
+    "elo",
+    "niche",
+    "status",
+    "kill_reason",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

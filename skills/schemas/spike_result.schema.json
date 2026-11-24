@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpikeResult",
+  "description": "Converted from build file Appendix A.9. Required keys are the keys shown in the example, plus created_by/stage/ts from the Appendix A intro. Extra keys are allowed.",
+  "type": "object",
+  "properties": {
+    "candidate": {
+      "type": "string",
+      "pattern": "^cand_"
+    },
+    "assumption": {
+      "type": "string"
+    },
+    "code_path": {
+      "type": "string"
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "metric": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "interval": {
+      "type": "string"
+    },
+    "baseline": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "ran_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Seat that wrote the record, e.g. S6 or P1."
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Funnel stage (Part 7.1)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp."
+    }
+  },
+  "required": [
+    "candidate",
+    "assumption",
+    "code_path",
+    "n",
+    "metric",
+    "result",
+    "interval",
+    "baseline",
+    "verdict",
+    "ran_at",
+    "created_by",
+    "stage",
+    "ts"
+  ]
+}

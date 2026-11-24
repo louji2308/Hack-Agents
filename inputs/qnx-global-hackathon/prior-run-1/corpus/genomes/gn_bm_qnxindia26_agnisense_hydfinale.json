@@ -1,0 +1,94 @@
+{
+ "id": "gn_bm_qnxindia26_agnisense_hydfinale",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "Emergency vehicles blocked / collisions; vehicle-to-vehicle awareness (not quantified)",
+   "evidence": [
+    "clm_qi26_028"
+   ],
+   "transferability": 0.5,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "Two behaviour modes (SDV vs Ambulance) driven by ultrasonic distance + hall-sensor speed; 7 SCHED_FIFO threads, pulses, mutexes, Bluetooth V2V",
+   "evidence": [
+    "clm_qi26_028"
+   ],
+   "transferability": 0.5,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Physical vehicle demo; README has no measurements",
+   "evidence": [
+    "clm_qi26_029"
+   ],
+   "transferability": 0.4,
+   "decay": "aging",
+   "type": "live"
+  },
+  "G4_position": {
+   "value": "Finale qualifiers with 3 months of QNX workshops, QNX engineers on site, Pi hardware",
+   "evidence": [
+    "clm_qi26_015",
+    "clm_qi26_014",
+    "clm_qi26_018"
+   ],
+   "transferability": 0.2,
+   "decay": "fresh"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060",
+    "clm_qi26_027"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "Two-vehicle interaction over Bluetooth (inferred; no video found)",
+   "evidence": [
+    "clm_qi26_028"
+   ],
+   "transferability": 0.5,
+   "decay": "fresh",
+   "memory_token": "ambulance mode makes traffic give way (inferred)"
+  },
+  "G7_fit": {
+   "value": "QNX valued 'scope and depth' from QNX-trained students; SDV and cockpit-safety theme matches QNX automotive focus",
+   "evidence": [
+    "clm_qi26_022",
+    "clm_qi26_025"
+   ],
+   "transferability": 0.5,
+   "decay": "fresh",
+   "rubric_lines": [
+    "scope and depth (QNX statement)"
+   ],
+   "sponsor": "QNX"
+  },
+  "G8_scope": {
+   "value": "Small, single-source-file build; wide feature story (two modes, V2V) rather than deep verification",
+   "evidence": [
+    "clm_qi26_029"
+   ],
+   "transferability": 0.5,
+   "decay": "fresh",
+   "not_build": [
+    "measurements",
+    "CAN",
+    "tests"
+   ]
+  }
+ },
+ "epistasis": [
+  "G6 two-mode story carries G3-less receipt: demo breadth substitutes for numbers at this level"
+ ],
+ "team_transfer_note": "Shows QNX staff rewarding visible, narratively clear scope from QNX-trained teams; a small physical project won a ~10-team finale. Different event/panel from NGP; do not merge into NGP separating-gene analysis.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

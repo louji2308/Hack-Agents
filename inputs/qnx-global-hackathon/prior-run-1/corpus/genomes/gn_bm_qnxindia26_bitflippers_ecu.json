@@ -1,0 +1,96 @@
+{
+ "id": "gn_bm_qnxindia26_bitflippers_ecu",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "A single failed ECU should not force whole-vehicle restart; safety-critical (brakes) must recover first",
+   "evidence": [
+    "clm_qi26_038"
+   ],
+   "transferability": 0.6,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "Pulse-heartbeat supervisor: crash/deadlock via missed beats, overrun via 30 ms budget x3, settling window then priority-ordered targeted restart, recovery verified by first heartbeat of the NEW instance (stale-instance filtering)",
+   "evidence": [
+    "clm_qi26_038"
+   ],
+   "transferability": 0.8,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Measured detection 300-400 ms, restart 1-3 ms, ~99% idle; System Profiler and thread-timeline screenshots; honest limitations",
+   "evidence": [
+    "clm_qi26_040",
+    "clm_qi26_042"
+   ],
+   "transferability": 0.8,
+   "decay": "aging",
+   "type": "benchmark"
+  },
+  "G4_position": {
+   "value": "None beyond a Pi 4; same-problem clones >=7",
+   "evidence": [
+    "clm_qi26_048"
+   ],
+   "transferability": 0.2,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "Keyboard fault injection (crash, deadlock, overrun, triple-fault) with live dashboard of detect/restart/downtime",
+   "evidence": [
+    "clm_qi26_039"
+   ],
+   "transferability": 0.8,
+   "decay": "fresh",
+   "memory_token": "kill Brakes ECU, it is back in milliseconds while the others never blink (inferred)"
+  },
+  "G7_fit": {
+   "value": "Matches the organizer ECU spec point-by-point (heartbeat, deadlock, overrun, targeted restart); automotive relevance",
+   "evidence": [
+    "clm_qi26_049",
+    "clm_qi26_003"
+   ],
+   "transferability": 0.5,
+   "decay": "aging",
+   "rubric_lines": [
+    "technical expertise",
+    "problem-solving",
+    "real-world relevance"
+   ],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "Software-only simulated ECUs; GPIO LEDs/real hardware explicitly deferred to future scope although the organizer spec (as quoted from another team) asked for CAN/UART + GPIO LEDs",
+   "evidence": [
+    "clm_qi26_042",
+    "clm_qi26_049"
+   ],
+   "transferability": 0.7,
+   "decay": "fresh",
+   "not_build": [
+    "CAN/UART health messages",
+    "GPIO status LEDs",
+    "hardware watchdog"
+   ]
+  }
+ },
+ "epistasis": [
+  "G3 measurements are only credible because G6 injection is built into the product",
+  "G2 new-instance verification is what makes G3 recovery-time numbers meaningful"
+ ],
+ "team_transfer_note": "Most transferable placed entry: build the fault-injection surface into the product and publish measured detect/recover times with profiler evidence. Remember that a probable non-winner (poojith142) matched or beat it on numbers, so this is table stakes, not a separating gene.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

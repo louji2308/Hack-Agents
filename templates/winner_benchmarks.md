@@ -1,0 +1,12 @@
+## <Project name>
+- Event / year / track:
+- Placement: (1st / finalist / sponsor prize / honorable mention / no placement)
+- Links: (gallery page, repo, demo video, write-up)
+- One-line claim (as the team stated it):
+- Core mechanism (what actually does the work):
+- Proof shown (live demo, benchmark, users, deployment, data):
+- Stakes (who loses what without it):
+- Demo moment (the thing judges remember):
+- Team background / advantage:
+- Why it won (cite source: judge quote, organizer post, your inference — label which):
+- Your confidence in this entry: high / medium / low

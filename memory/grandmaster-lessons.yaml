@@ -1,0 +1,5 @@
+# memory/grandmaster-lessons.yaml  (created "the same way" as the corpus store, Part 12.8; contents per Part 9.4)
+# yaml-language-server: $schema=https://platform.claude.com/schemas/ant/beta/memory_store.json
+type: memory_store   # lets ant apply infer the kind outside a memory_stores/ directory (BUILD_REPORT X2)
+name: Grandmaster Lessons
+description: Lessons on what predicted survival and winning; seat calibration history. Written only by the client after human review of propose_lesson proposals. Reference only.

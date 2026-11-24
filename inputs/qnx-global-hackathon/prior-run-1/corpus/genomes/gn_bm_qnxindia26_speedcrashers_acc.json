@@ -1,0 +1,102 @@
+{
+ "id": "gn_bm_qnxindia26_speedcrashers_acc",
+ "source": "benchmark",
+ "genes": {
+  "G1_stakes": {
+   "value": "Collision/cut-in/sensor-failure hazards in following traffic (INFERRED; team's stated stakes not found)",
+   "evidence": [
+    "clm_qi26_004",
+    "clm_qi26_034"
+   ],
+   "transferability": 0.5,
+   "decay": "aging"
+  },
+  "G2_mechanism": {
+   "value": "7-thread rate-monotonic ACC: Kalman fusion, controller, P255 safety supervisor with per-thread watchdog kicks, fault/AEB state machine, simulated-physics fallback mode",
+   "evidence": [
+    "clm_qi26_032",
+    "clm_qi26_034"
+   ],
+   "transferability": 0.6,
+   "decay": "aging",
+   "class": "systems"
+  },
+  "G3_receipt": {
+   "value": "Live physical rover + judge-triggerable faults; no published numbers; headline jitter metric is a last-sample, outlier-dropping variable",
+   "evidence": [
+    "clm_qi26_033",
+    "clm_qi26_036",
+    "clm_qi26_030"
+   ],
+   "transferability": 0.5,
+   "decay": "aging",
+   "type": "live"
+  },
+  "G4_position": {
+   "value": "Owns a physical rover with LiDAR/ultrasonics/motor driver; unavailable to a QEMU-only team",
+   "evidence": [
+    "clm_qi26_033"
+   ],
+   "transferability": 0.1,
+   "decay": "aging"
+  },
+  "G5_window": {
+   "value": "QNX Everywhere free non-commercial platform + QNX training of ~4,000 Indian students",
+   "evidence": [
+    "clm_qi26_060",
+    "clm_qi26_027"
+   ],
+   "transferability": 0.3,
+   "decay": "aging",
+   "date": "2025-03"
+  },
+  "G6_demo": {
+   "value": "Cut-in / sudden-brake / sensor-kill toggles on a moving platform; mode switch simulated<->live",
+   "evidence": [
+    "clm_qi26_034"
+   ],
+   "transferability": 0.7,
+   "decay": "fresh",
+   "memory_token": "car brakes when another cuts in (inferred; no video seen)"
+  },
+  "G7_fit": {
+   "value": "Hits 'problem-solving' and 'real-world relevance' (automotive safety) in the press criteria; organizer-supplied statement",
+   "evidence": [
+    "clm_qi26_003",
+    "clm_qi26_001"
+   ],
+   "transferability": 0.4,
+   "decay": "aging",
+   "rubric_lines": [
+    "innovation",
+    "technical expertise",
+    "problem-solving",
+    "real-world relevance"
+   ],
+   "sponsor": "QNX / Pi-Square Technologies"
+  },
+  "G8_scope": {
+   "value": "One function end-to-end in a single ~600-line file, sim mode so demo survives missing hardware; docs deliberately absent (136-byte README)",
+   "evidence": [
+    "clm_qi26_031",
+    "clm_qi26_030"
+   ],
+   "transferability": 0.6,
+   "decay": "fresh",
+   "not_build": [
+    "README documentation",
+    "results table",
+    "architecture diagram",
+    "CI/tests"
+   ]
+  }
+ },
+ "epistasis": [
+  "G3 live receipt only convincing together with G4 hardware; G2 sim mode is the part that survives without hardware",
+  "G6 judge-triggered faults only works if G2 has an explicit fault/safe-state machine"
+ ],
+ "team_transfer_note": "Transferable for a QEMU-only driver team: a fault-injection control surface the viewer can trigger (G6) and a sim fallback mode (G2). Not transferable: physical rover (G4). Do NOT copy the 136-byte README or the unverified ASIL-D labels: this team won despite them, under an unknown (likely student-level) panel, which is not the Devpost panel.",
+ "created_by": "S5",
+ "stage": 1,
+ "ts": "2026-11-24T09:30:00Z"
+}

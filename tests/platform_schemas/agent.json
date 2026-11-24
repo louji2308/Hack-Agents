@@ -1,0 +1,2397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform.claude.com/schemas/ant/beta/agent.json",
+  "description": "Request parameters for creating an `agent`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model"
+  ],
+  "properties": {
+    "name": {
+      "description": "Human-readable name for the agent.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "examples": [
+        "My First Agent"
+      ]
+    },
+    "model": {
+      "description": "Model identifier. Accepts the [model string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison), e.g. `claude-opus-5-5`, or a `model_config` object for additional configuration control",
+      "allOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsModelParams"
+        }
+      ],
+      "examples": [
+        "claude-opus-5-5"
+      ]
+    },
+    "description": {
+      "description": "Description of what the agent does.",
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2048
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "examples": [
+        "A general-purpose starter agent."
+      ]
+    },
+    "system": {
+      "description": "System prompt for the agent.",
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100000
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "examples": [
+        "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end."
+      ]
+    },
+    "tools": {
+      "description": "Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BetaManagedAgentsAgentToolParams"
+          },
+          {
+            "type": "string",
+            "description": "A path or glob, relative to this file."
+          }
+        ]
+      },
+      "examples": [
+        [
+          {
+            "type": "agent_toolset_20260401"
+          }
+        ]
+      ]
+    },
+    "mcp_servers": {
+      "description": "MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. See the [MCP connector guide](https://platform.claude.com/docs/en/managed-agents/mcp-connector).",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BetaManagedAgentsMCPServerParams"
+          },
+          {
+            "type": "string",
+            "description": "A path or glob, relative to this file."
+          }
+        ]
+      }
+    },
+    "skills": {
+      "description": "Skills available to the agent.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BetaManagedAgentsSkillParams"
+          },
+          {
+            "type": "string",
+            "description": "A path or glob relative to this file, a URL, or a resource ID."
+          },
+          {
+            "title": "File reference",
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "A path or glob relative to this file, a URL, or a resource ID."
+              },
+              "version": {
+                "const": "latest"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "description": "Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "examples": [
+        {
+          "foo": "bar"
+        }
+      ]
+    },
+    "multiagent": {
+      "description": "Multiagent orchestration configuration.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentParams"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "examples": [
+        {
+          "type": "multiagent_20261001",
+          "workflows": {
+            "type": "enabled"
+          }
+        }
+      ]
+    },
+    "execution_identity": {
+      "description": "Execution principal for runs of this agent. Omitting it, sending null, or sending `{\"type\": \"service_account\"}` stores the default.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsExecutionIdentityParams"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "type": {
+      "const": "agent"
+    }
+  },
+  "example": {
+    "name": "My First Agent",
+    "model": "claude-opus-5-5",
+    "description": "A general-purpose starter agent.",
+    "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+    "tools": [
+      {
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "multiagent": {
+      "type": "multiagent_20261001",
+      "workflows": {
+        "type": "enabled"
+      }
+    },
+    "metadata": {
+      "foo": "bar"
+    }
+  },
+  "title": "ant apply agent file",
+  "$defs": {
+    "BetaManagedAgentsModelParams": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsModel"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsModelConfigParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsAgentToolParams": {
+      "description": "Union type for tool configurations in the tools array.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "agent_toolset_20260401": "#/$defs/BetaManagedAgentsAgentToolset20260401Params",
+          "mcp_toolset": "#/$defs/BetaManagedAgentsMCPToolsetParams",
+          "custom": "#/$defs/BetaManagedAgentsCustomToolParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAgentToolset20260401Params"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMCPToolsetParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsCustomToolParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMCPServerParams": {
+      "description": "Union type for MCP server connection definitions.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "url": "#/$defs/BetaManagedAgentsURLMCPServerParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsURLMCPServerParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsSkillParams": {
+      "description": "Skill to load in the session container.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "anthropic": "#/$defs/BetaManagedAgentsAnthropicSkillParams",
+          "custom": "#/$defs/BetaManagedAgentsCustomSkillParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAnthropicSkillParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsCustomSkillParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentParams": {
+      "description": "Multiagent orchestration configuration.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "coordinator": "#/$defs/BetaManagedAgentsMultiagentCoordinatorParams",
+          "multiagent_20261001": "#/$defs/BetaManagedAgentsMultiagent20261001Params"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentCoordinatorParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagent20261001Params"
+        }
+      ]
+    },
+    "BetaManagedAgentsExecutionIdentityParams": {
+      "description": "Execution principal for runs of this agent: `service_account` (the default) or `aws_role`.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "aws_role": "#/$defs/BetaManagedAgentsAwsRoleExecutionIdentityParams",
+          "service_account": "#/$defs/BetaManagedAgentsServiceAccountExecutionIdentityParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAwsRoleExecutionIdentityParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsServiceAccountExecutionIdentityParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsModel": {
+      "title": "BetaManagedAgentsModel",
+      "description": "The model that will power your agent.\n\nSee [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.",
+      "anyOf": [
+        {
+          "const": "claude-fable-5-2",
+          "description": "Built for the most ambitious work in coding, enterprise workflows, and the sciences"
+        },
+        {
+          "const": "claude-haiku-5-5",
+          "description": "Fastest model for high-volume, real-time tasks"
+        },
+        {
+          "const": "claude-sonnet-5-5",
+          "description": "Efficient model for coding and agents"
+        },
+        {
+          "const": "claude-opus-5-5",
+          "description": "Powerful intelligence for coding, knowledge work, and long-running agents"
+        },
+        {
+          "const": "claude-fable-5-1",
+          "description": "Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows"
+        },
+        {
+          "const": "claude-sonnet-5",
+          "description": "Efficient model for coding and agents"
+        },
+        {
+          "const": "claude-fable-5",
+          "description": "Next generation of intelligence for the hardest knowledge work and coding problems"
+        },
+        {
+          "const": "claude-opus-5",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-opus-4-8",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-opus-4-7",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-opus-4-6",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-sonnet-4-6",
+          "description": "Best combination of speed and intelligence"
+        },
+        {
+          "const": "claude-haiku-4-5"
+        },
+        {
+          "const": "claude-haiku-4-5-20251001"
+        },
+        {
+          "const": "claude-opus-4-5",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-opus-4-5-20251101",
+          "description": "Powerful intelligence for long-running agents and coding"
+        },
+        {
+          "const": "claude-sonnet-4-5",
+          "description": "High-performance model for agents and coding",
+          "deprecated": true
+        },
+        {
+          "const": "claude-sonnet-4-5-20250929",
+          "description": "High-performance model for agents and coding",
+          "deprecated": true
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "BetaManagedAgentsModelConfigParams": {
+      "description": "An object that defines additional configuration control over model use",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsModel"
+            }
+          ],
+          "examples": [
+            "claude-opus-5-5"
+          ]
+        },
+        "speed": {
+          "description": "Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsSpeed"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effort": {
+          "description": "How hard Claude works on each inference call. Accepts a bare level string (`\"high\"`) or `{\"type\": \"high\"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsEffortParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inference_geo": {
+          "description": "Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo clears it.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "example": {
+        "id": "claude-opus-5-5"
+      }
+    },
+    "BetaManagedAgentsAgentToolset20260401Params": {
+      "description": "Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "agent_toolset_20260401"
+        },
+        "default_config": {
+          "description": "Default configuration applied to all tools in this set.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsAgentToolsetDefaultConfigParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configs": {
+          "description": "Per-tool configuration overrides.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BetaManagedAgentsAgentToolConfigUnionParams"
+          }
+        }
+      }
+    },
+    "BetaManagedAgentsMCPToolsetParams": {
+      "description": "Configuration for tools from an MCP server defined in `mcp_servers`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "mcp_server_name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "mcp_toolset"
+        },
+        "mcp_server_name": {
+          "description": "Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "default_config": {
+          "description": "Default configuration for all tools from this server.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMCPToolsetDefaultConfigParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configs": {
+          "description": "Per-tool configuration overrides.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BetaManagedAgentsMCPToolConfigParams"
+          }
+        }
+      }
+    },
+    "BetaManagedAgentsCustomToolParams": {
+      "description": "A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name",
+        "description",
+        "input_schema"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "custom"
+        },
+        "name": {
+          "description": "Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "description": {
+          "description": "Description of what the tool does, shown to the agent to help it decide when to use the tool.",
+          "type": "string",
+          "minLength": 1
+        },
+        "input_schema": {
+          "description": "JSON Schema defining the expected input parameters for the tool.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsCustomToolInputSchema"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsURLMCPServerParams": {
+      "description": "URL-based MCP server connection.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name",
+        "url"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "url",
+          "examples": [
+            "url"
+          ]
+        },
+        "name": {
+          "description": "Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "examples": [
+            "example-mcp"
+          ]
+        },
+        "url": {
+          "description": "Endpoint URL for the MCP server.",
+          "type": "string",
+          "maxLength": 2048,
+          "examples": [
+            "https://example-server.modelcontextprotocol.io/sse"
+          ]
+        }
+      },
+      "example": {
+        "type": "url",
+        "name": "example-mcp",
+        "url": "https://example-server.modelcontextprotocol.io/sse"
+      }
+    },
+    "BetaManagedAgentsAnthropicSkillParams": {
+      "description": "An Anthropic-managed skill.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "skill_id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "anthropic",
+          "examples": [
+            "anthropic"
+          ]
+        },
+        "skill_id": {
+          "description": "Identifier of the Anthropic skill (e.g., \"xlsx\").",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "examples": [
+            "xlsx"
+          ]
+        },
+        "version": {
+          "description": "Version to pin. Defaults to latest if omitted.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            "1"
+          ]
+        }
+      },
+      "example": {
+        "type": "anthropic",
+        "skill_id": "xlsx",
+        "version": "1"
+      }
+    },
+    "BetaManagedAgentsCustomSkillParams": {
+      "description": "A user-created custom skill.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "skill_id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "custom",
+          "examples": [
+            "custom"
+          ]
+        },
+        "skill_id": {
+          "description": "Tagged ID of the custom skill (e.g., \"skill_01XJ5...\").",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "examples": [
+            "skill_011CZkZFNu9hAbo3jZPRgTmx"
+          ]
+        },
+        "version": {
+          "description": "Version to pin. Defaults to latest if omitted.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            "2"
+          ]
+        }
+      },
+      "example": {
+        "type": "custom",
+        "skill_id": "skill_011CZkZFNu9hAbo3jZPRgTmx",
+        "version": "2"
+      }
+    },
+    "BetaManagedAgentsMultiagentCoordinatorParams": {
+      "description": "Recommendation: use `multiagent_20261001` instead of `coordinator`. A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "agents"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "coordinator",
+          "examples": [
+            "coordinator"
+          ]
+        },
+        "agents": {
+          "description": "Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID string, a versioned `{\"type\":\"agent\",\"id\",\"version\"}` reference, or `{\"type\":\"self\"}` to allow recursive self-invocation. Entries must reference distinct agents (after resolving `self` and string forms); at most one `self`. Referenced agents must exist, must not be archived, and must not themselves have `multiagent` set (depth limit 1).",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/BetaManagedAgentsMultiagentRosterEntryParams"
+              },
+              {
+                "type": "string",
+                "description": "A path or glob relative to this file, a URL, or a resource ID."
+              },
+              {
+                "title": "File reference",
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "A path or glob relative to this file, a URL, or a resource ID."
+                  },
+                  "version": {
+                    "const": "latest"
+                  }
+                }
+              }
+            ]
+          },
+          "examples": [
+            [
+              "agent_011CZkYqphY8vELVzwCUpqiQ",
+              {
+                "type": "self"
+              }
+            ]
+          ]
+        }
+      },
+      "example": {
+        "type": "coordinator",
+        "agents": [
+          "agent_011CZkYqphY8vELVzwCUpqiQ",
+          {
+            "type": "self"
+          }
+        ]
+      }
+    },
+    "BetaManagedAgentsMultiagent20261001Params": {
+      "description": "Multiagent configuration with three members, each enabled or disabled on its own. On an update, if the agent's stored `multiagent` also has type `multiagent_20261001`, this configuration is merged into the stored one, level by level, instead of replacing it. A key that the update omits keeps its stored value. A key sent as null takes its default, on create as well, so `\"workflows\": null` enables workflows. An object sent with a `type` other than the stored one replaces the stored object, and the keys that it omits take their defaults. A `predefined_agents` list that is sent replaces the stored list. Every object that is sent needs its `type`, and an enabled `advisor` needs its `model`. Other validation applies to the merged result.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "multiagent_20261001",
+          "examples": [
+            "multiagent_20261001"
+          ]
+        },
+        "workflows": {
+          "description": "Whether the agent can start workflow runs. Defaults to enabled.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentWorkflowsParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            {
+              "type": "enabled"
+            }
+          ]
+        },
+        "subagents": {
+          "description": "Whether the agent can spawn session threads. Defaults to enabled.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentSubagentsParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            {
+              "type": "enabled",
+              "predefined_agents": [
+                "agent_011CZkYqphY8vELVzwCUpqiQ"
+              ]
+            }
+          ]
+        },
+        "advisor": {
+          "description": "Whether the session's primary thread can consult an advisor model. Defaults to disabled.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentAdvisorParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            {
+              "type": "disabled"
+            }
+          ]
+        }
+      },
+      "example": {
+        "type": "multiagent_20261001",
+        "workflows": {
+          "type": "enabled"
+        },
+        "subagents": {
+          "type": "enabled",
+          "predefined_agents": [
+            "agent_011CZkYqphY8vELVzwCUpqiQ"
+          ]
+        },
+        "advisor": {
+          "type": "disabled"
+        }
+      }
+    },
+    "BetaManagedAgentsAwsRoleExecutionIdentityParams": {
+      "description": "An AWS IAM role principal.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "role_arn"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "aws_role"
+        },
+        "role_arn": {
+          "description": "The IAM role's ARN, e.g. \"arn:aws:iam::123456789012:role/my-agent-runner\". Maximum 2048 characters.",
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^arn:aws(-[a-z]+)*:iam::[0-9]{12}:role/[\\w+=,.@/-]+$"
+        }
+      }
+    },
+    "BetaManagedAgentsServiceAccountExecutionIdentityParams": {
+      "description": "The Anthropic-managed service account — the default execution principal. Carries no identifier.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "service_account"
+        }
+      }
+    },
+    "BetaManagedAgentsSpeed": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "fast"
+      ]
+    },
+    "BetaManagedAgentsEffortParams": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortLevel"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffort"
+        }
+      ]
+    },
+    "BetaManagedAgentsAgentToolsetDefaultConfigParams": {
+      "description": "Default configuration for all tools in a toolset.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "description": "Whether tools are enabled and available to Claude by default. Defaults to true if not specified.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsAgentToolConfigUnionParams": {
+      "description": "Configuration override for a specific tool within a toolset.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "bash": "#/$defs/BetaManagedAgentsBashToolConfigParams",
+          "edit": "#/$defs/BetaManagedAgentsEditToolConfigParams",
+          "read": "#/$defs/BetaManagedAgentsReadToolConfigParams",
+          "write": "#/$defs/BetaManagedAgentsWriteToolConfigParams",
+          "glob": "#/$defs/BetaManagedAgentsGlobToolConfigParams",
+          "grep": "#/$defs/BetaManagedAgentsGrepToolConfigParams",
+          "web_fetch": "#/$defs/BetaManagedAgentsWebFetchToolConfigParams",
+          "web_search": "#/$defs/BetaManagedAgentsWebSearchToolConfigParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsBashToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEditToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsReadToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWriteToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsGlobToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsGrepToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchToolConfigParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebSearchToolConfigParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMCPToolsetDefaultConfigParams": {
+      "description": "Default configuration for all tools from an MCP server.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "description": "Whether tools are enabled by default. Defaults to true if not specified.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Default permission policy for tools from this server.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsMCPToolConfigParams": {
+      "description": "Configuration override for a specific MCP tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "Name of the MCP tool to configure. 1-128 characters.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled. Overrides the `default_config` setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Overrides the `default_config` setting.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsCustomToolInputSchema": {
+      "additionalProperties": true,
+      "description": "JSON Schema for custom tool input parameters.",
+      "properties": {
+        "properties": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Properties"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Required"
+        },
+        "type": {
+          "const": "object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "BetaManagedAgentsMultiagentRosterEntryParams": {
+      "description": "An entry in a multiagent roster: an agent ID string, a versioned agent reference, or `self`.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsAgentParams"
+            },
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentSelfParams"
+            },
+            {
+              "$ref": "#/$defs/BetaManagedAgentsAdvisorParams"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "agent": "#/$defs/BetaManagedAgentsAgentParams",
+              "self": "#/$defs/BetaManagedAgentsMultiagentSelfParams",
+              "advisor": "#/$defs/BetaManagedAgentsAdvisorParams"
+            }
+          }
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentWorkflowsParams": {
+      "description": "Whether the agent can start workflow runs.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "enabled": "#/$defs/BetaManagedAgentsMultiagentWorkflowsEnabledParams",
+          "disabled": "#/$defs/BetaManagedAgentsMultiagentWorkflowsDisabledParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentWorkflowsEnabledParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentWorkflowsDisabledParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentSubagentsParams": {
+      "description": "Whether the agent can spawn session threads.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "enabled": "#/$defs/BetaManagedAgentsMultiagentSubagentsEnabledParams",
+          "disabled": "#/$defs/BetaManagedAgentsMultiagentSubagentsDisabledParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentSubagentsEnabledParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentSubagentsDisabledParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentAdvisorParams": {
+      "description": "Whether the session's primary thread can consult an advisor model.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "enabled": "#/$defs/BetaManagedAgentsMultiagentAdvisorEnabledParams",
+          "disabled": "#/$defs/BetaManagedAgentsMultiagentAdvisorDisabledParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentAdvisorEnabledParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentAdvisorDisabledParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsEffortLevel": {
+      "type": "string",
+      "description": "How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time.",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "BetaManagedAgentsEffort": {
+      "description": "How hard Claude works on each turn. Sets `output_config.effort` on every Messages call the session makes.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "low": "#/$defs/BetaManagedAgentsEffortLow",
+          "medium": "#/$defs/BetaManagedAgentsEffortMedium",
+          "high": "#/$defs/BetaManagedAgentsEffortHigh",
+          "xhigh": "#/$defs/BetaManagedAgentsEffortXhigh",
+          "max": "#/$defs/BetaManagedAgentsEffortMax"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortLow"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortMedium"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortHigh"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortXhigh"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsEffortMax"
+        }
+      ]
+    },
+    "BetaManagedAgentsPermissionPolicy": {
+      "description": "Permission policy for tool execution.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "always_allow": "#/$defs/BetaManagedAgentsAlwaysAllowPolicy",
+          "always_ask": "#/$defs/BetaManagedAgentsAlwaysAskPolicy",
+          "auto": "#/$defs/BetaManagedAgentsAutoPolicy"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAlwaysAllowPolicy"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAlwaysAskPolicy"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsAutoPolicy"
+        }
+      ]
+    },
+    "BetaManagedAgentsBashToolConfigParams": {
+      "description": "Configuration override for the bash tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "bash"
+        },
+        "name": {
+          "description": "Must be \"bash\".",
+          "type": "string",
+          "const": "bash"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsEditToolConfigParams": {
+      "description": "Configuration override for the edit tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "edit"
+        },
+        "name": {
+          "description": "Must be \"edit\".",
+          "type": "string",
+          "const": "edit"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsReadToolConfigParams": {
+      "description": "Configuration override for the read tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "read"
+        },
+        "name": {
+          "description": "Must be \"read\".",
+          "type": "string",
+          "const": "read"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsWriteToolConfigParams": {
+      "description": "Configuration override for the write tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "write"
+        },
+        "name": {
+          "description": "Must be \"write\".",
+          "type": "string",
+          "const": "write"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsGlobToolConfigParams": {
+      "description": "Configuration override for the glob tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "glob"
+        },
+        "name": {
+          "description": "Must be \"glob\".",
+          "type": "string",
+          "const": "glob"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsGrepToolConfigParams": {
+      "description": "Configuration override for the grep tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "grep"
+        },
+        "name": {
+          "description": "Must be \"grep\".",
+          "type": "string",
+          "const": "grep"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchToolConfigParams": {
+      "description": "Configuration override for the web_fetch tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "web_fetch"
+        },
+        "name": {
+          "description": "Must be \"web_fetch\".",
+          "type": "string",
+          "const": "web_fetch"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowed_domains": {
+          "description": "Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like \"docs.example.com\" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked_domains": {
+          "description": "Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like \"ads.example.com\" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_content_tokens": {
+          "description": "Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.",
+          "anyOf": [
+            {
+              "type": "integer",
+              "format": "int32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url_sources": {
+          "description": "Which sources contribute URLs the tool may fetch. Omit to allow every source.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourcesParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsWebSearchToolConfigParams": {
+      "description": "Configuration override for the web_search tool.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "web_search"
+        },
+        "name": {
+          "description": "Must be \"web_search\".",
+          "type": "string",
+          "const": "web_search"
+        },
+        "enabled": {
+          "description": "Whether this tool is enabled and available to Claude. Overrides the default_config setting.",
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission_policy": {
+          "description": "Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsPermissionPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowed_domains": {
+          "description": "Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like \"docs.example.com\" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked_domains": {
+          "description": "Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like \"ads.example.com\" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "user_location": {
+          "description": "Approximate user location for search result localization.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsUserLocation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsAgentParams": {
+      "description": "Specification for an Agent. Provide a specific `version` or use the short-form `agent=\"agent_id\"` for the most recent version",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "agent"
+        },
+        "id": {
+          "description": "The `agent` ID.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "description": "The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.",
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "BetaManagedAgentsMultiagentSelfParams": {
+      "description": "Sentinel roster entry meaning \"the agent that owns this configuration\". Resolved server-side to a concrete agent reference.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "self",
+          "examples": [
+            "self"
+          ]
+        }
+      },
+      "example": {
+        "type": "self"
+      }
+    },
+    "BetaManagedAgentsAdvisorParams": {
+      "description": "Platform advisor roster entry: a model the session's primary thread may consult mid-turn. At most one per roster; the entry occupies the roster name `anthropic.advisor`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "model"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "advisor",
+          "examples": [
+            "advisor"
+          ]
+        },
+        "model": {
+          "description": "A Claude model id. The model must be permitted as an advisor for this agent's model.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "examples": [
+            "claude-opus-5-5"
+          ]
+        }
+      },
+      "example": {
+        "type": "advisor",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "BetaManagedAgentsMultiagentWorkflowsEnabledParams": {
+      "description": "The agent can start workflow runs. Each run follows a plan, a program that the agent writes. A plan can use predefined agents, which are the saved agents in `predefined_agents`, and inline agents, which it defines itself and which are not saved. If `inline_agents` is disabled, `predefined_agents` must name at least one agent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "enabled",
+          "examples": [
+            "enabled"
+          ]
+        },
+        "inline_agents": {
+          "description": "Whether a run's plan can define inline agents. Defaults to enabled.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            {
+              "type": "disabled"
+            }
+          ]
+        },
+        "predefined_agents": {
+          "description": "Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/BetaManagedAgentsMultiagentPredefinedAgentParams"
+                  },
+                  {
+                    "type": "string",
+                    "description": "A path or glob relative to this file, a URL, or a resource ID."
+                  },
+                  {
+                    "title": "File reference",
+                    "type": "object",
+                    "required": [
+                      "path"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "description": "A path or glob relative to this file, a URL, or a resource ID."
+                      },
+                      "version": {
+                        "const": "latest"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            [
+              {
+                "type": "agent",
+                "id": "agent_011CZkYqphY8vELVzwCUpqiQ",
+                "version": 1
+              }
+            ]
+          ]
+        }
+      },
+      "example": {
+        "type": "enabled",
+        "inline_agents": {
+          "type": "disabled"
+        },
+        "predefined_agents": [
+          {
+            "type": "agent",
+            "id": "agent_011CZkYqphY8vELVzwCUpqiQ",
+            "version": 1
+          }
+        ]
+      }
+    },
+    "BetaManagedAgentsMultiagentWorkflowsDisabledParams": {
+      "description": "The agent cannot start workflow runs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "disabled"
+        }
+      }
+    },
+    "BetaManagedAgentsMultiagentSubagentsEnabledParams": {
+      "description": "The agent can spawn session threads. Each thread runs a predefined agent, which is a saved agent in `predefined_agents`, or an inline agent, which the agent defines when it spawns the thread and which is not saved. If `inline_agents` is disabled, `predefined_agents` must name at least one agent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "enabled",
+          "examples": [
+            "enabled"
+          ]
+        },
+        "inline_agents": {
+          "description": "Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            {
+              "type": "disabled"
+            }
+          ]
+        },
+        "predefined_agents": {
+          "description": "Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/BetaManagedAgentsMultiagentPredefinedAgentParams"
+                  },
+                  {
+                    "type": "string",
+                    "description": "A path or glob relative to this file, a URL, or a resource ID."
+                  },
+                  {
+                    "title": "File reference",
+                    "type": "object",
+                    "required": [
+                      "path"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "description": "A path or glob relative to this file, a URL, or a resource ID."
+                      },
+                      "version": {
+                        "const": "latest"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "examples": [
+            [
+              "agent_011CZkYqphY8vELVzwCUpqiQ",
+              {
+                "type": "self"
+              }
+            ]
+          ]
+        }
+      },
+      "example": {
+        "type": "enabled",
+        "inline_agents": {
+          "type": "disabled"
+        },
+        "predefined_agents": [
+          "agent_011CZkYqphY8vELVzwCUpqiQ",
+          {
+            "type": "self"
+          }
+        ]
+      }
+    },
+    "BetaManagedAgentsMultiagentSubagentsDisabledParams": {
+      "description": "The agent cannot spawn session threads.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "disabled"
+        }
+      }
+    },
+    "BetaManagedAgentsMultiagentAdvisorEnabledParams": {
+      "description": "The session's primary thread can consult `model` mid-turn.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "model"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "enabled",
+          "examples": [
+            "enabled"
+          ]
+        },
+        "model": {
+          "description": "A Claude model id. The model must be permitted as an advisor for this agent's model.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "examples": [
+            "claude-opus-5-5"
+          ]
+        }
+      },
+      "example": {
+        "type": "enabled",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "BetaManagedAgentsMultiagentAdvisorDisabledParams": {
+      "description": "The agent has no advisor.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "disabled"
+        }
+      }
+    },
+    "BetaManagedAgentsEffortLow": {
+      "description": "Low effort. Favors latency over reasoning depth.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "low"
+        }
+      }
+    },
+    "BetaManagedAgentsEffortMedium": {
+      "description": "Medium effort. Balances latency and reasoning depth.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "medium"
+        }
+      }
+    },
+    "BetaManagedAgentsEffortHigh": {
+      "description": "High effort. Favors reasoning depth.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "high"
+        }
+      }
+    },
+    "BetaManagedAgentsEffortXhigh": {
+      "description": "Extra-high effort. Not all models accept this level.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "xhigh"
+        }
+      }
+    },
+    "BetaManagedAgentsEffortMax": {
+      "description": "Maximum effort. Favors reasoning depth over latency.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "max"
+        }
+      }
+    },
+    "BetaManagedAgentsAlwaysAllowPolicy": {
+      "description": "Tool calls are automatically approved without user confirmation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "always_allow"
+        }
+      }
+    },
+    "BetaManagedAgentsAlwaysAskPolicy": {
+      "description": "Tool calls require user confirmation before execution.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "always_ask"
+        }
+      }
+    },
+    "BetaManagedAgentsAutoPolicy": {
+      "description": "The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "auto"
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourcesParams": {
+      "description": "Which sources contribute URLs the web_fetch tool may fetch. When web_fetch is limited to URLs the conversation has already shown the model (in a user message, a custom tool's result, or an earlier web_search or web_fetch result), each key narrows one of those sources and defaults to \"all\". Setting all three keys to \"none\" is rejected.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user_input": {
+          "description": "Whether URLs in the text of user messages may be fetched: \"all\" (the default) or \"none\".",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceUserInputParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "client_tool_results": {
+          "description": "Which custom tools' results contribute URLs that may be fetched: \"all\" (the default), \"none\", or an only or except list. Each name in a list must be a custom tool in the same tools array.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceToolFilterParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "server_tool_results": {
+          "description": "Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: \"all\" (the default), \"none\", or an only or except list. Each name in a list must be \"web_search\" or \"web_fetch\".",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceToolFilterParams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsUserLocation": {
+      "description": "Approximate user location for search result localization.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "Location precision. Only \"approximate\" is supported.",
+          "type": "string",
+          "const": "approximate"
+        },
+        "city": {
+          "description": "City name.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "description": "Region or state name.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "country": {
+          "description": "Two-letter ISO 3166-1 country code, uppercase.",
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "description": "IANA timezone identifier, e.g. \"America/Los_Angeles\".",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BetaManagedAgentsMultiagentInlineAgentsParams": {
+      "description": "Whether the agent can define inline agents. The agent defines an inline agent itself, in a workflow run's plan or when it spawns a session thread, and the inline agent is not saved.",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "enabled": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsEnabledParams",
+          "disabled": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsDisabledParams"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsEnabledParams"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsMultiagentInlineAgentsDisabledParams"
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentPredefinedAgentParams": {
+      "description": "One agent in a `predefined_agents` list. It is an agent ID string, an `agent` reference with an optional `version`, or `self` for the agent that owns this configuration.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BetaManagedAgentsAgentParams"
+            },
+            {
+              "$ref": "#/$defs/BetaManagedAgentsMultiagentSelfParams"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "agent": "#/$defs/BetaManagedAgentsAgentParams",
+              "self": "#/$defs/BetaManagedAgentsMultiagentSelfParams"
+            }
+          }
+        }
+      ]
+    },
+    "BetaManagedAgentsWebFetchUrlSourceUserInputParams": {
+      "description": "Whether URLs in the text of user messages may be fetched. Accepts the string \"all\" or \"none\", or the object {\"type\": \"all\"} or {\"type\": \"none\"}. Responses use the object form.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceShorthand"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceUserInput"
+        }
+      ]
+    },
+    "BetaManagedAgentsWebFetchUrlSourceToolFilterParams": {
+      "description": "Which tools' results contribute URLs that may be fetched. Accepts the string \"all\" or \"none\", or an object whose type is \"all\", \"none\", \"only\" or \"except\". Responses use the object form.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceShorthand"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceToolFilter"
+        }
+      ]
+    },
+    "BetaManagedAgentsMultiagentInlineAgentsEnabledParams": {
+      "description": "The agent can define inline agents.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "enabled"
+        }
+      }
+    },
+    "BetaManagedAgentsMultiagentInlineAgentsDisabledParams": {
+      "description": "The agent cannot define inline agents.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "disabled"
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourceShorthand": {
+      "type": "string",
+      "description": "String form of a url_sources value that has no field other than its type: \"all\" means {\"type\": \"all\"} and \"none\" means {\"type\": \"none\"}.",
+      "enum": [
+        "all",
+        "none"
+      ]
+    },
+    "BetaManagedAgentsWebFetchUrlSourceUserInput": {
+      "description": "Whether URLs in the text of user messages may be fetched.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "all": "#/$defs/BetaManagedAgentsWebFetchUrlSourceAll",
+          "none": "#/$defs/BetaManagedAgentsWebFetchUrlSourceNone"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceAll"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceNone"
+        }
+      ]
+    },
+    "BetaManagedAgentsWebFetchUrlSourceToolFilter": {
+      "description": "Which tools' results contribute URLs that may be fetched.",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "all": "#/$defs/BetaManagedAgentsWebFetchUrlSourceAll",
+          "none": "#/$defs/BetaManagedAgentsWebFetchUrlSourceNone",
+          "only": "#/$defs/BetaManagedAgentsWebFetchUrlSourceOnly",
+          "except": "#/$defs/BetaManagedAgentsWebFetchUrlSourceExcept"
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceAll"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceNone"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceOnly"
+        },
+        {
+          "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceExcept"
+        }
+      ]
+    },
+    "BetaManagedAgentsWebFetchUrlSourceAll": {
+      "description": "Every URL from this source may be fetched. This is the default.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "all"
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourceNone": {
+      "description": "This source contributes no URLs that may be fetched.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "none"
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourceOnly": {
+      "description": "Only the named tools' results contribute URLs that may be fetched.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "tools"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "only"
+        },
+        "tools": {
+          "description": "The tools whose results contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use \"none\" to allow no tool's results.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceToolReference"
+          }
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourceExcept": {
+      "description": "Every tool's results contribute URLs that may be fetched, except the named tools' results.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "tools"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "except"
+        },
+        "tools": {
+          "description": "The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use \"all\" to leave out no tool's results.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BetaManagedAgentsWebFetchUrlSourceToolReference"
+          }
+        }
+      }
+    },
+    "BetaManagedAgentsWebFetchUrlSourceToolReference": {
+      "description": "Names one tool in an only or except list.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "description": "Must be \"tool_reference\".",
+          "type": "string",
+          "const": "tool_reference"
+        },
+        "name": {
+          "description": "Name of the tool. Compared exactly, so upper and lower case letters are different.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    }
+  }
+}
