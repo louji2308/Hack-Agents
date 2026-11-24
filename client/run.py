@@ -767,11 +767,38 @@ def download_outputs(client, session_id: str, out_dir: Path | None = None) -> li
 
 # ============================================================================ commands
 
+PRIOR_NOTE = ("A previous session's work is mounted at /mnt/session/uploads/prior/prior_state.tar.gz. Before new work, "
+              "restore it with `tar -xzf /mnt/session/uploads/prior/prior_state.tar.gz -C /workspace`, then run the session "
+              "start protocol on it (verify, repair, do not redo verified work).")
+
+
 def kickoff_text(meta: dict) -> str:
     text = MVP_KICKOFF if meta.get("mvp") else ATTENDED_KICKOFF
     if meta.get("candidates"):
         text += " " + CANDIDATES_NOTE
+    if meta.get("prior"):
+        text += " " + PRIOR_NOTE
+    if meta.get("note"):
+        text += "\n\nOperator's plan for this session: " + meta["note"]
     return text
+
+
+def pack_prior(folder: Path) -> Path:
+    """tar.gz of a prior session's exported /workspace files (paths relative to /workspace)."""
+    import tarfile
+    import tempfile
+    folder = folder.resolve()
+    for blocked in NEVER_UPLOAD:
+        if folder == blocked.resolve() or blocked.resolve() in folder.parents:
+            raise SystemExit(f"Refusing to upload {folder}: keys, lessons, run logs and .env never leave this machine.")
+    if not folder.is_dir():
+        raise SystemExit(f"Not a folder: {folder}")
+    out = Path(tempfile.mkdtemp(prefix="gm-prior-")) / "prior_state.tar.gz"
+    with tarfile.open(out, "w:gz") as tar:
+        for f in sorted(folder.rglob("*")):
+            if f.is_file():
+                tar.add(f, arcname=f.relative_to(folder).as_posix())
+    return out
 
 
 def cmd_start(args) -> None:
@@ -789,7 +816,8 @@ def cmd_start(args) -> None:
     run_store = args.run_store_id or setting("GM_RUN_STORE_ID")
     vaults = [v.strip() for v in (args.vault_ids or setting("GM_VAULT_IDS", default="") or "").split(",") if v.strip()]
     rubric_id = setting("GM_RUBRIC_FILE_ID")
-    needs_rubric = not args.mvp  # the MVP stops before Stage 9, so the dossier rubric never applies
+    # the MVP stops before Stage 9, and --no-outcome runs (staged sessions) do not reach it either
+    needs_rubric = not args.mvp and not args.no_outcome
     if not run_store and not args.create_run_store:
         raise SystemExit("Missing the run-<event> memory store: set GM_RUN_STORE_ID, pass --run-store-id, "
                          "or pass --create-run-store.")
@@ -809,6 +837,11 @@ def cmd_start(args) -> None:
           + ("" if rubric_id or not needs_rubric else f" and {RUBRIC_PATH.name}"))
     if candidates:
         print(f"  upload {len(candidates)} candidate file(s), mounted at /mnt/session/uploads/candidates/")
+    prior_archive = pack_prior(Path(args.prior)) if args.prior else None
+    if prior_archive:
+        print(f"  upload prior work from {args.prior} ({prior_archive.stat().st_size // 1024} kB), restored into /workspace")
+    if args.note:
+        print(f"  operator's plan: {args.note[:200]}{'...' if len(args.note) > 200 else ''}")
     if not run_store:
         print(f"  create memory store 'run-{args.event}'")
     print(f"  create a session of {orchestrator} in {environment}" + (f" with vaults {vaults}" if vaults else ""))
@@ -840,21 +873,25 @@ def cmd_start(args) -> None:
     ]
     for f in candidates:  # files mount only under /mnt/session/uploads/; the lead copies them to /workspace/candidates/
         resources.append({"type": "file", "file_id": upload(client, f), "mount_path": f"/candidates/{f.name}"})
+    if prior_archive:
+        resources.append({"type": "file", "file_id": upload(client, prior_archive), "mount_path": "/prior/prior_state.tar.gz"})
     kwargs = dict(agent=orchestrator, environment_id=environment, title=f"Grandmaster run - {args.event}",
                   budget={"type": "limit", "max_list_cost": {"amount": budget, "currency": "USD"}},
                   resources=resources)
     if vaults:
         kwargs["vault_ids"] = vaults
     meta = {"event": args.event, "mode": mode, "mvp": bool(args.mvp), "candidates": len(candidates),
+            "prior": bool(prior_archive), "note": args.note or "", "no_outcome": bool(args.no_outcome),
             "created_at": now(), "budget_cents": budget, "max_iterations": max_iter, "rubric_file_id": rubric_id,
             "brief_file_id": brief_id, "benchmarks_file_id": bench_id, "run_store_id": run_store,
             "kickoff_sent": bool(args.unattended)}
     if args.unattended:
-        if args.mvp:  # no outcome in the MVP: start with the kickoff message itself
-            text = kickoff_text(meta) + " " + UNATTENDED_NUDGE
+        if args.mvp or args.no_outcome:  # no outcome: start with the kickoff message itself
+            text = kickoff_text(meta) + "\n\n" + UNATTENDED_NUDGE
             kwargs["initial_events"] = [{"type": "user.message", "content": [{"type": "text", "text": text}]}]
         else:  # Part 12.9: the outcome goes in initial_events and the agent starts immediately
             desc = UNATTENDED_DESCRIPTION + (" " + CANDIDATES_NOTE if candidates else "")
+            desc += (" " + PRIOR_NOTE if prior_archive else "") + (" Operator's plan: " + args.note if args.note else "")
             kwargs["initial_events"] = [outcome_event(rubric_id, max_iter, desc)]
     session = client.beta.sessions.create(**kwargs)
     meta["session_id"] = session.id
@@ -928,6 +965,10 @@ def main() -> None:
     s.add_argument("--vault-ids", help="comma-separated vault IDs for spike credentials")
     s.add_argument("--mvp", action="store_true", help="use agents/orchestrator-mvp.md (Part 12.10 steps 1-3); no outcome")
     s.add_argument("--candidates", help="folder of candidate .json/.md files for the Stage 7 tournament")
+    s.add_argument("--prior", help="folder of a previous session's exported /workspace files to restore (export_session.py)")
+    s.add_argument("--note", help="operator's plan for this session, appended to the kickoff (scope, stages, frugality)")
+    s.add_argument("--no-outcome", action="store_true",
+                   help="unattended without the dossier outcome (for staged sessions that stop before Stage 9)")
     s.add_argument("--yes", action="store_true", help="do not ask before creating resources")
     s.set_defaults(func=cmd_start)
     r = sub.add_parser("resume", help="reattach to a session and rebuild state from its events")

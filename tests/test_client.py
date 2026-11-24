@@ -382,6 +382,29 @@ with tempfile.TemporaryDirectory() as td:
     rec = json.loads(next(run.QUEUE_DIR.glob("*h1.json")).read_text(encoding="utf-8"))
     check("review 14b: lost response detected, lesson marked approved", rec["status"] == "approved" and "failed write" in rec.get("note", ""))
 
+# ------------------------------------------------------------------ staged sessions: prior-work archive and operator note
+import tarfile  # noqa: E402
+with tempfile.TemporaryDirectory() as td:
+    prior = Path(td) / "prior"
+    (prior / "state").mkdir(parents=True)
+    (prior / "state" / "world_model.md").write_text("# World model")
+    (prior / "corpus" / "genomes").mkdir(parents=True)
+    (prior / "corpus" / "genomes" / "gn_x.json").write_text("{}")
+    archive = run.pack_prior(prior)
+    with tarfile.open(archive) as tar:
+        names = sorted(tar.getnames())
+    check("prior archive: paths relative to /workspace, nothing absolute or '..'",
+          names == ["corpus/genomes/gn_x.json", "state/world_model.md"] and not any(n.startswith("/") or ".." in n for n in names))
+    try:
+        run.pack_prior(run.KEYS_DIR if run.KEYS_DIR.exists() else REPO / "client" / "keys")
+        check("prior archive refuses the keys folder", False)
+    except SystemExit:
+        check("prior archive refuses the keys folder", True)
+text = run.kickoff_text({"prior": True, "note": "Stages 3-4 only."})
+check("kickoff carries restore command and operator plan",
+      "tar -xzf /mnt/session/uploads/prior/prior_state.tar.gz -C /workspace" in text and text.endswith("Stages 3-4 only."))
+check("restore command passes the bash policy", run.bash_policy("tar -xzf /mnt/session/uploads/prior/prior_state.tar.gz -C /workspace")[0] == "allow")
+
 # findings 7, 8, 10, 11: scoring
 k1 = score.ranks_from_placements({"A": "finalist", "B": "finalist", "C": "none", "D": "none", "E": "none", "F": "none"})
 check("review 7a: worst ranking scores 0 top-3", score.top_k_hit_rate({"C": 1, "D": 2, "E": 3, "F": 4, "A": 5, "B": 6}, k1) == 0.0)

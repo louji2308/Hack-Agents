@@ -196,3 +196,24 @@ Then, before the first session:
   and reports `inputs_not_parsed` when it cannot.
 - D19 concurrency on shared JSON files.
 - `tests/platform_schemas/` are a snapshot from 2026-11-24; re-download before each build.
+
+## 9. Operations log
+
+| Date | Event |
+|---|---|
+| 2026-11-24 | `ant` 2.13.0 installed (checksum-verified); `anthropic` 2.13.0 installed; every SDK method the client uses verified against the installed SDK |
+| 2026-11-24 | MVP applied to Loki's Individual Org / "Claude Code" (16 resources); environment later updated with 34 event hosts (QNX, GitLab, cited sources) |
+| 2026-11-24 | Web probe session: web_search OK, web_fetch OK for an allowed host, blocked for an unlisted host; cost $0.04 |
+| 2026-11-24 | MVP run 1 (`sesn_013yd2JWKhk4tT8hXJtuuRgw`), unattended, $20 cap: Stage 0 complete, Stage 1 workflow run one-third done when the budget paused it at $20.95. Session left paused (no cost while paused) |
+| 2026-11-24 | Run 1 exported at no token cost (`client/export_session.py`): 56 files from 3,760 events, saved in `inputs/qnx-global-hackathon/prior-run-1/` |
+| 2026-11-24 | Private repository created: github.com/louji2308/level6-hackathon-grandmaster; `.gitattributes` keeps LF so `ant apply` hashes stay stable |
+
+Run 1 findings worth carrying forward (details in `prior-run-1/state/stage0_feasibility_facts.md`):
+QEMU-only fit is strongest for directions 05, 08 and 07; minidrivers (needed by 03) are discontinued in QNX 8.0;
+the High Availability Manager is deprecated in 8.0 (replaced by QPLMS); current competitors already show a CAN FD
+driver with a restart supervisor, hot-swap, a fault-injection lab and trace tools; the free licence may restrict
+publishing benchmark data (unverified; ask the organizers).
+
+Account strategy: the system is defined entirely by this repository. Each account gets its own lockfile
+(`ant apply --lock-file claude-lock.<account>.json`, client `GM_LOCK_FILE`). Sessions are staged and exported between
+stages (`export_session.py`, `run.py start --prior`), so a budget or account change never loses work.
