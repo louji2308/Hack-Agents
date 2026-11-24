@@ -1,0 +1,117 @@
+{
+  "candidate": "cand_1_06",
+  "neighbors": [
+    {
+      "name": "DMARacer: Dynamic Detection of Vulnerable DMA Race Conditions (Johannesmeyer, Isemann, Giuffrida, Bos; ACM CCS 2025; github.com/vusec/DMARacer)",
+      "link": "https://download.vusec.net/papers/dmaracer_ccs25.pdf",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "Source of the three invariants the candidate ports. Same threat (device-writable shared memory read twice / trusted after init), QEMU-emulated devices, but Linux-only, compile-time LLVM/KDFSAN instrumentation + taint, finds 817 accesses/344 vulnerable ops (clm_s4_1_06_001, _002). Ships no driver, no demo video, no QNX. G2 adjacent not same: same invariants, different instrumentation route (candidate: TCG plugin on unmodified binary)."
+    },
+    {
+      "name": "kodebooth/qnx-virtio (VirtIO drivers and utilities for QNX 8, MIT, 21 commits, GPIO test)",
+      "link": "https://github.com/kodebooth/qnx-virtio",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Public QNX 8 virtio transport + sample GPIO driver (clm_s4_1_06_007). Same 'no QNX driver for a QEMU virtio device' stake and DDK-on-QEMU mechanism, different device. UNVERIFIED: src/ listing could not be fetched; if it already contains a virtio-input driver, G2/G8 become same and the 'first virtio-input for QNX' headline fails (distance would still be about 3-4)."
+    },
+    {
+      "name": "Patchbay: virtio I2C and SPI drivers for QNX (Devpost + Marc-Dvci/Patchbay)",
+      "link": "https://github.com/Marc-Dvci/Patchbay",
+      "kind": "gallery",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Current-field entry (cluster S8): virtio driver on the QNX DDK with a host-side backend simulating devices (clm_s4_1_06_008). Same architectural pattern (guest DDK driver + out-of-process virtual device backend); different device class, no hostile/adversary angle, no plugin."
+    },
+    {
+      "name": "Toile: virtio-gpu 2D + Screen driver for QNX 8.0 on QEMU (Tradoooo/GaiaSG94)",
+      "link": "https://github.com/GaiaSG94/toile",
+      "kind": "gallery",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Current-field entry, Low-level category. Its README lists virtio-input keyboard/mouse in the 'C' (3-month) tier, not in the 15/12 deliverable (clm_s4_1_06_006): a rival has the virtio-input QNX driver on a roadmap, and reuses a Passerelle virtio transport that could be adapted by others."
+    },
+    {
+      "name": "resfuzz: coverage-guided fuzzer for QNX 8.0 resource managers (itulo/resfuzz)",
+      "link": "https://github.com/itulo/resfuzz",
+      "kind": "gallery",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Current-field entry (cluster S7): hostile input against QNX drivers/resmgrs with crash/hang receipts (clm_s4_1_06_009). Attacks the client message interface, not the device/ring side; no HID, no double-fetch invariant."
+    },
+    {
+      "name": "virtio-villain (battle-test virtio device models; phip1611/weltling/liuw)",
+      "link": "https://github.com/phip1611/virtio-villain",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Deterministic malformed-virtqueue test suite with PASS/FAIL + severity tier, CI-runnable (clm_s4_1_06_010). Same technique with roles reversed: guest attacks the VMM device model; candidate has the device attack the guest driver."
+    },
+    {
+      "name": "VIA (Hetzelt et al., arXiv 2109.10660) + Intel TDX guest hardening (KF/x, kAFL, Linux 'Hardening virtio')",
+      "link": "https://intel.github.io/ccc-linux-guest-hardening-docs/tdx-guest-hardening.html",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Hostile virtio device feeding mutated shared-memory data to guest drivers, with OOB/UAF findings; Linux ring-validation patch sets (clm_s4_1_06_011). Establishes the threat model and the 'snapshot once, validate' hardening for Linux; no QNX, no TCG double-fetch plugin."
+    },
+    {
+      "name": "RT-Thread issues #11326/#11327: malicious virtio backend vs virtio_input.c and other RTOS virtio drivers",
+      "link": "https://github.com/RT-Thread/rt-thread/issues/11327",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 1,
+      "evidence": "The same hostile-backend threat against a virtio-input driver in an RTOS, already filed as a public bug (clm_s4_1_06_012). Not a harness or fix, so only the threat model overlaps."
+    },
+    {
+      "name": "SymDrive / adversarial-device testing of drivers (corpus incumbent symdrive.md); plus Bochspwn-style emulator double-fetch tracing (arXiv 1711.01254)",
+      "link": "/workspace/corpus/incumbents/symdrive.md",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Tier-1 incumbent for 'device model as the adversary'; the incumbent file itself suggests this cheap receipt for QNX (N hostile scenarios, driver reaction, fixes). Emulator memory-access tracing for double fetches is decade-old prior art (clm_s4_1_06_015)."
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "No neighbor combines a QNX io-hid virtio-input DLL, a hostile vhost-user input backend and an unmodified-binary QEMU TCG plugin that enforces DMARacer's no-double-fetch invariants; the nearest neighbor (DMARacer, distance 2) is a Linux-kernel research tool with no driver, no QNX and compile-time instrumentation. Each ingredient exists publicly (DMARacer invariants, hostile virtio fuzzing of guest drivers, vhost-device-input, virtio-input drivers on other OSes, emulator double-fetch tracing), so the novelty is the QNX port plus the combination; the 'first virtio-input driver for QNX' headline is unproven (absence-of-evidence only; Toile lists virtio-input on its roadmap and kodebooth/qnx-virtio src/ was not inspected).",
+  "contamination_flag": false,
+  "queries_run": [
+    "[2026-11-24] web_search: DMARacer double-fetch DMA race detection driver CCS 2025 -> vusec paper + repo (Linux-only, LLVM instrumentation)",
+    "[2026-11-24] web_search: QNX virtio-input driver io-hid devh-virtio QEMU -> only devh-usb/devh-ps2ser, devc/devb/devnp-virtio docs; no devh-virtio",
+    "[2026-11-24] web_search: QNX virtio-input vdev keyboard tablet guest driver hypervisor 'virtio-input' -> QAVF release notes (input sharing over VirtIO, hypervisor product), ACRN/Linux/QEMU references",
+    "[2026-11-24] web_search: QNX Global Hackathon 2026 devpost virtio-input driver io-hid -> hackathon pages, Passerelle, Toile (virtio-input in C tier); no virtio-input entry",
+    "[2026-11-24] web_search: malicious virtio device fuzzing guest driver hardening double fetch virtqueue TOCTOU -> virtio-villain, Intel TDX hardening, Morphuzz, Truman, rust-vmm fuzz",
+    "[2026-11-24] web_search: QEMU TCG plugin detect double fetch shared memory guest driver -> tcg-plugins docs (mem callbacks); no virtqueue double-fetch plugin found",
+    "[2026-11-24] web_search: github QNX 8.0 virtio-input keyboard mouse tablet driver -> kodebooth/qnx-virtio, go-virtio/input, UniXNU-qemu, hurdkit issue",
+    "[2026-11-24] web_search: Linux virtio hardening untrusted device double fetch descriptor length validation confidential computing patch -> LWN 865216, VIA arXiv 2109.10660, RT-Thread, OpenAMP, virtio-win hardening",
+    "[2026-11-24] web_fetch: github.com/kodebooth/qnx-virtio (README read; /src tree fetch refused by fetch service)",
+    "[2026-11-24] web_search: kodebooth qnx-virtio src virtio-gpio virtio-input devh -> Passerelle README describes it as transport lib + sample GPIO driver",
+    "[2026-11-24] web_search: rust-vmm vhost-device-input backend README -> vhost-device-input exists, tested with QEMU vhost-user-input-pci",
+    "[2026-11-24] web_search: double-fetch detection virtio guest driver emulator memory trace untrusted host shared memory dynamic analysis -> TrinityDECAF/Bochspwn lineage, RT-Thread virtio_input issues, survey of double-fetch",
+    "[2026-11-24] local grep: /workspace/corpus/field_scan.md for virtio|hostile|double.fetch|vhost|io-hid|HID|fuzz -> Patchbay, HostShare, fs-9p, Passerelle, Toile, resfuzz only",
+    "[2026-11-24] local grep: /workspace/corpus (benchmarks, genomes, incumbents, staging) for virtio|DMARacer|vhost|hostile|HID -> no hits in past-winner benchmarks/genomes; incumbent symdrive.md/ixy.md/lionsos.md",
+    "[2026-11-24] local read: /workspace/corpus/saturation_map.json (top-5 clusters S3,S1,S2,S5,S4 example genes G2/G3), /workspace/candidates/audit/L1_screen_S7.md (cand_1_06 L1 PASS), /workspace/state/claims.jsonl lines 377-393 (clm_s3s2_016..032)"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T22:00:00Z",
+  "nearest_neighbor": "DMARacer (ACM CCS 2025)",
+  "nearest_clone_distance": 2,
+  "recode": {
+    "recode_diff_genes": 0,
+    "note": "S6 recoded G1-G8 from the one_liner and G2 text; all eight genes agree in substance with the generator's coding. G5 (window) is the least safe: 'no one has applied either to a microkernel user-space driver' is absence-of-evidence, and the threat model (hostile virtio device vs guest driver) is not fresh (VIA 2021, Intel TDX hardening, RT-Thread issues). Not counted as a coding difference because the gene text is a window claim, not a different mechanism. Generator coding retained for distance."
+  },
+  "saturation": {
+    "hit": false,
+    "note": "G2 (hostile vhost-user backend + TCG-plugin double-fetch checker) and G3 (violation/crash benchmark, naive vs hardened) match no top-5 cluster's example genes (S3, S1, S2, S5, S4). Nearest non-top-5: S7 fault-injection (rank 8) and S8 drivers (rank 7). Advisory only; no auditor action needed."
+  },
+  "load_bearing_claims": ["clm_s4_1_06_003", "clm_s4_1_06_004", "clm_s4_1_06_005", "clm_s4_1_06_006", "clm_s4_1_06_007", "clm_s4_1_06_016", "clm_s4_1_06_017", "clm_s4_1_06_001", "clm_s4_1_06_019"],
+  "open_items_for_audit": [
+    "List kodebooth/qnx-virtio src/ (does it contain a virtio-input / devh-virtio driver?).",
+    "Check an installed QNX SDP 8.0 target or the 8.0 utilities index for any shipped virtio-input driver (devh-virtio / devi-virtio) and whether QAVF input frameworks apply to 8.0 guests.",
+    "Toile's virtio-input is a 3-month roadmap item; a rival could pull it into the submission before 2026-12-15.",
+    "Re-fetch NQC2 (arXiv 2601.02238) to confirm the '8.5x' and 'no target instrumentation' statements the candidate cites."
+  ]
+}

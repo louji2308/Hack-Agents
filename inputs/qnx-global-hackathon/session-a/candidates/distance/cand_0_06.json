@@ -1,0 +1,115 @@
+{
+  "candidate": "cand_0_06",
+  "neighbors": [
+    {
+      "name": "edu-kit (QNX 8.0 PCI driver codelab on QEMU 'edu' device) - current field, Devpost S8 cluster",
+      "link": "https://github.com/Mizzen-Studios/qnx-edu-kit",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "field_scan.md row S8 (2026-11-15): QNX 8.0 PCI-driver codelab, /dev/edu resmgr, device read-back trap. Same hackathon, same Low-level category, same QEMU device the candidate would derive its adversary from. DMA/IOMMU use NOT verified (repo not opened). clm_s4_0_06_013"
+    },
+    {
+      "name": "nifeos/nife PR #1676 - IOMMU confines device DMA, DMA-escape tests with canary under QEMU (hobby OS, not QNX)",
+      "link": "https://github.com/nifeos/nife/pull/1676",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Per-device VT-d/AMD-Vi/ARM IOMMU confinement for NVMe/e1000e/xHCI/virtio, DMA-escape tests, NVMe canary shows escape did not land, fault-log drain and quarantine, 'proven under QEMU, not on silicon'. Same mechanism class and same receipt style on another OS; no smmuman, typed memory, sealed shm handles, secpol, QNX DDK or hackathon fit. Closest mechanism+receipt neighbor found. clm_s4_0_06_009"
+    },
+    {
+      "name": "Markuze et al., True IOMMU Protection from DMA Attacks (ASPLOS 2016) - shadow buffers",
+      "link": "https://dants.github.io/papers/cim-asplos-2016.pdf",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "Permanently mapped bounce/shadow buffers give byte-granular IOMMU protection; reports throughput cost of IOMMU modes on real hardware (the candidate's 'throughput cost' receipt, and cand_1_01's static-pool-plus-copy idea). Linux, hardware numbers, no adversarial device. clm_s4_0_06_011, _019"
+    },
+    {
+      "name": "rexlunae/mmurtl-rs #30 (and lazyos #615, Uros #773/#432) - per-driver IOMMU domain design issues with QEMU virt smmuv3",
+      "link": "https://github.com/rexlunae/mmurtl-rs/issues/30",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Design plans to program VT-d/SMMUv3 with one second-level domain per driver, citing Thunderclap, testable on QEMU. Plans, not shipped; no QNX. clm_s4_0_06_012"
+    },
+    {
+      "name": "QNX HostShare / fs-9p / passerelle (virtio-9p drivers, SUB-virtio9p) - current field",
+      "link": "https://github.com/Mizzen-Studios/qnx-hostshare",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "QNX 8.0 virtio drivers using DMA-capable virtqueue memory, byte-exact checksum receipts, QEMU-only; no IOMMU containment (field_scan row 06 'adjacent'). Shares the window and category, not the mechanism. clm_s4_0_06_014"
+    },
+    {
+      "name": "Thunderclap (NDSS 2019) + thunderclap-qemu - malicious DMA device model derived from QEMU",
+      "link": "https://www.ndss-symposium.org/ndss-paper/thunderclap-exploring-vulnerabilities-in-operating-system-iommu-protection-via-dma-from-untrustworthy-peripherals/",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Open-source FPGA platform running a QEMU-extracted e1000e model plus an adversarial component issuing malicious DMA; attack side, macOS/FreeBSD/Linux, no QNX, hardware. The candidate's 'adversarial device that tries Thunderclap-style attacks' is the defender-side mirror. https://github.com/thunderclap-io/thunderclap-qemu . clm_s4_0_06_006, _007"
+    },
+    {
+      "name": "QNX SMMUMAN (8.0 docs) incl. hypervisor DMA device containment - the mechanism itself",
+      "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.smmuman.user/topic/use/use.html",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Documented: per-device regions via libsmmu (smmu_obj_create, smmu_device_add_pci, smmu_mapping_add), rejected-DMA records via smmu_xfer_notify/smmu_xfer_status, slogger2 as suggested sink, safety variants. The candidate's 'log consumer' is an existing API call; its novelty is the driver and the adversarial campaign built on top, not the containment. No public adversarial test from QNX found. clm_s4_0_06_002, _003, _005"
+    },
+    {
+      "name": "QNX BSP drivers with an 'smmu' enable option (TI J721E/TDA4VM BSP 8.0 docs)",
+      "link": "https://www.qnx.com/developers/docs/BSP8.0/com.qnx.doc.bsp_ti.j721e.tda4vm.sk_8.0/topic/driver_commands.html",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Vendor BSP drivers already carry a documented smmuman hook ('SMMUMAN refers to providing DMA containment'). Weakens any 'QNX drivers do not use smmuman' framing; hardware boards, no adversarial proof. clm_s4_0_06_004"
+    },
+    {
+      "name": "Linux VFIO / IOMMUFD - safe IOMMU-protected userspace drivers",
+      "link": "https://docs.kernel.org/driver-api/vfio.html",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Per-device IOMMU domains, map/unmap API, fault reporting; the mainstream form of 'device can touch only granted buffers'. Linux, no adversarial-device demo as a product feature. clm_s4_0_06_010"
+    },
+    {
+      "name": "IOMMU Deferred Invalidation Vulnerability: Exploit and Defense (BU, DATE 2024) - malicious QEMU NIC behind QEMU Intel IOMMU",
+      "link": "https://bu-icsg.github.io/publications/2024/iommu_date_2024.pdf",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 1,
+      "evidence": "Hardware-free proof of concept: malicious emulated NIC + victim device behind QEMU vIOMMU on Linux 6.4, confirmed with QEMU trace events. Prior art for 'adversarial device model on QEMU, no board'. Exploit/mitigation of stale IOTLB entries, not containment of a driver. clm_s4_0_06_008"
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "No public QNX project (past winners, current field, GitHub, forums) was found that builds a QNX driver on smmuman and attacks it with an adversarial QEMU device; the gap is a QNX-specific, executable blocked-and-logged proof. But the containment mechanism is QNX's own documented smmuman API, and the pattern (IOMMU grants + escape tests + canary under QEMU) is already public on other OSes (nife, Thunderclap-QEMU, BU deferred-invalidation PoC), so novelty is the QNX instantiation, not the idea.",
+  "contamination_flag": false,
+  "queries_run": [
+    "2026-11-24 web_search: QNX smmuman DMA protection QEMU intel-iommu",
+    "2026-11-24 web_search: QNX Global Hackathon devpost IOMMU DMA smmuman rogue device",
+    "2026-11-24 web_search: github QNX smmuman libsmmu driver example DMA containment",
+    "2026-11-24 web_search: devpost QNX 8.0 IOMMU DMA isolation driver hostile device",
+    "2026-11-24 web_search: QEMU malicious PCI device model DMA IOMMU fuzzing OS isolation test Thunderclap emulated",
+    "2026-11-24 web_search: QNX forum smmuman QEMU x86_64 vtd not found",
+    "2026-11-24 web_search: MINIX 3 IOMMU driver DMA isolation fault isolation device drivers",
+    "2026-11-24 web_search: seL4 Genode untrusted DMA device driver IOMMU VT-d protection domain test",
+    "2026-11-24 web_search: \"QNX\" \"smmuman\" hackathon OR github project DMA",
+    "2026-11-24 corpus: /workspace/corpus/field_scan.md grep smmu|iommu|DMA|edu-kit|hostshare|MD-Confirm|vcockpit (current-field overlap row 06)",
+    "2026-11-24 corpus: /workspace/corpus/saturation_map.json read in full (top-5 example genes vs G2/G3)",
+    "2026-11-24 corpus: /workspace/corpus/benchmarks and /workspace/corpus/genomes grep smmu|iommu|DMA (past QNX winners: 0 matches)",
+    "2026-11-24 corpus: /workspace/corpus/incumbents/{thunderclap,qnx-smmuman,qemu-emulated-devices}.md and /mnt/session/uploads/winner_benchmarks.md grep MINIX|IOMMU (tier-1 incumbents)",
+    "2026-11-24 corpus: /workspace/state/stage0_feasibility_facts.md grep PCI|smmu|DMA (candidate platform claims)"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T23:00:00Z",
+  "nearest_neighbor": "edu-kit (QNX 8.0 PCI driver on QEMU edu, current field), distance 3; closest by mechanism: nifeos/nife PR #1676, distance 2",
+  "saturation": {
+    "hit": false,
+    "note": "G2 (smmuman grants + typed memory + sealed shm + rejected-DMA consumer + adversarial device) and G3 (blocked-and-logged counts, canaries intact) match none of the top-5 clusters (S3, S1, S2, S5, S4). Nearest family is S8 drivers (12 entries, rank 7, not top-5). clm_s4_0_06_016"
+  },
+  "variant_note": "cand_1_01 (io-sock igb VF, Network DDK, QMP rogue knob, 10,000-shot campaign, IOTLB-invalidation counters, static pool + copy) and cand_1_16 (edu-derived rogue device, generated smmuman startup config, mutation-sensitive matrix, ISO 26262 FFI framing) do not move the verdict. Vs nife: 1_01 G1 same, G2/G3 adjacent, G8 adjacent -> 2; vs Markuze 2016 its static-pool-plus-copy and counter receipts are adjacent -> 2; its G2 differs from edu-kit (io-sock/igb, not edu) so distance to edu-kit falls to 2. 1_16 keeps edu so edu-kit stays 3; its mutation-matrix gene (widen one mapping by a page, exactly one cell goes red) found no neighbor and is the only variant gene that adds distance. Both variants' stronger points are fit, not novelty: 1_01 gives the DDK-fit Network DDK route (igb VF model in QEMU unverified by S6), 1_16 gives a safety-evidence angle. 1_16's own 'nearest prior art: none found' is too strong given nife and Thunderclap-QEMU. All variants share the unverified gate: smmuman in the free SDP and a QNX guest using QEMU's vIOMMU (clm_s4_0_06_018).",
+  "dissent_note": "Veto reading: the Part 5.6 veto also fires when 'the core mechanism plus the same stakes exist publicly'. nife supplies mechanism+stakes+receipt style for a different OS. S6 judges it does not fire because the QNX, smmuman, DDK and hackathon layer is absent from every neighbor; recorded for the lead and S13 to overrule. Fixed-definition caveat: G4/G5/G7 are 'different' for any non-hackathon neighbor, so out-of-hackathon neighbors are structurally capped near 2-3 regardless of mechanism overlap.",
+  "kill_recommended": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": "gn_s4_tpm_measured_boot_broker",
+  "source": "candidate",
+  "genes": {
+    "G1_stakes": {
+      "value": "Practitioner: the product-security engineer on a QNX gateway/ECU (SDV, medical or industrial) who has to show an auditor (ISO/SAE 21434 work product; EU CRA secure-by-design from 2027-12) that (a) the boot image is what was released and (b) the one TPM on the board is shared by OTA client, key service, diagnostics and attestation agent without any of them being able to clear, re-own or exhaust it. The step that hurts: day-3 of integrating the second TPM consumer. On Linux the kernel RM (/dev/tpmrm0) or tpm2-abrmd isolates sessions and swaps contexts; I found no QNX-shipped equivalent (unverified), so each team writes a private lock around raw TIS access and has no per-command least privilege. Who loses: the integrator (audit finding, rework) and the OEM (a compromised low-privilege service can issue TPM2_Clear-class commands). Stakes are qualitative; no cost number is claimed.",
+      "evidence": ["clm_s3s4_011", "clm_s3s4_012", "clm_s3s4_013", "clm_s3s4_019", "clm_s3s4_020", "clm_s3s4_021", "clm_s3s4_023"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "Three QNX-native layers on one real TPM2 (swtpm via QEMU tpm-tis): (1) BSP/startup component: a minimal TIS client in QNX startup (pre-kernel, flat MMIO) that issues TPM2_Startup and extends PCRs with hashes of the IFS image and procnto/startup args, and leaves a TCG-style event log in the system page; (2) the driver: a user-space resmgr (secpol_resmgr_attach) that owns the TIS registers and implements TCG TAB/RM semantics - each open() gets an OCB with a virtual handle table, transient objects/sessions are context-saved/loaded/flushed around every command, and close_ocb (also on client death) flushes that client's handles; (3) policy: the RM parses the TPM command code and calls secpol_check_permission with a driver-defined class, so security-policy type quote_t may only Quote/PCR_Read, key_t may Create/Load/Sign, nobody but boot_t may Clear or change hierarchy auth. A host-side verifier replays the event log into PCRs and checks the signed quote.",
+      "class": "systems",
+      "evidence": ["clm_s3s4_007", "clm_s3s4_008", "clm_s3s4_010", "clm_s3s4_011", "clm_s3s4_015", "clm_s3s4_016", "clm_s3s4_017", "clm_s3s4_018", "clm_s3s4_022"],
+      "transferability": 0.55,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Reproducible, deterministic functional receipts (no timing): (a) host verifier prints ATTEST OK with event-log-replayed PCRs equal to the signed quote; flipping one byte in the IFS makes the same command print ATTEST FAIL at a named event; (b) 8 client processes each create objects and sessions beyond the TPM's transient slots: raw TIS access returns TPM_RC_OBJECT_MEMORY-class errors, the RM completes all; (c) kill -9 one client mid-session and show TPM2_GetCapability(handles) returns to baseline (0 leaked handles); (d) a process of type quote_t attempting TPM2_Clear is denied by policy and the denial is logged. All numbers are counts and pass/fail, not latencies.",
+      "type": "live",
+      "evidence": ["clm_s3s4_007", "clm_s3s4_014", "clm_s3s4_016", "clm_s3s4_031"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Why this team/approach: swtpm/libtpms is a real TPM 2.0 command processor, so the 'no hardware' constraint costs almost nothing in fidelity for this device class; the hard parts (startup-time measurement, OCB-scoped sessions, secpol command gating) are exactly the QNX mechanisms a judge cannot get from a sample. Nearest prior art is wolfTPM's userspace QNX support (direct access, no multiplexing, no policy) and Linux tpm2-abrmd/kernel RM; the delta is the QNX-native broker + startup measurement + secpol gate. Needs T3 systems depth: startup code, resmgr concurrency, TPM context management.",
+      "evidence": ["clm_s3s4_011", "clm_s3s4_013", "clm_s3s4_004"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "EU CRA reporting duties went live 2026-09-11 and secure-by-design obligations bite 2027-12-11, so QNX customers are scoping boot-integrity and key-custody work now; QNX OS for Safety 8.0 already advertises ISO/SAE 21434 certification; the DDK/QNX Everywhere opened in Jan 2026 so outside developers can add drivers.",
+      "date": "2026-09",
+      "evidence": ["clm_s3s4_020", "clm_s3s4_021", "clm_s3s4_019", "clm_s3s4_003"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "0:00-0:20 split screen: left QNX serial console, right host terminal. Host runs the verifier: 'ATTEST OK: PCR0..2 replay == quote'. 0:20-0:50 rebuild IFS with one flipped byte (one make target), reboot in QEMU, verifier now prints 'ATTEST FAIL: event #3 ifs-image digest mismatch'. 0:50-1:40 eight stress clients plus a kill -9; a live counter of TPM handles goes 3 -> 3 (baseline) while the raw-access control run errors out. 1:40-2:20 a quote_t process tries TPM2_Clear: 'EPERM secpol tpm_cmd:clear denied (type quote_t)'. 2:20-3:00 file map: startup/tpm_measure.c, drv/tpm_rm.c, policy/tpm.secpol, host/verify.py.",
+      "memory_token": "Flip one bit, lose the quote",
+      "evidence": ["clm_s3s4_006", "clm_s3s4_014", "clm_s3s4_017"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: pre-kernel startup code + resmgr + secpol + host verifier, all mapped to files. Design: one-command build, verifier CLI with clear OK/FAIL states, README file map. Potential Impact: named market (SDV/medical/industrial gateways), named regulation dates, and a why-QNX argument (OCB-per-open session identity, secpol as command-level least privilege, broker isolated as its own process). Innovation: a security-policy-gated TPM, not a port. Bonus prize hits four of the six named QNX technologies: message passing, resource managers, startup/boot customization, security policies.",
+      "rubric_lines": ["Technological Implementation", "Design", "Potential Impact", "Innovation & AI Creativity"],
+      "sponsor": "Best Use of QNX-specific Technologies",
+      "evidence": ["clm_s3s4_015", "clm_s3s4_017", "clm_s3s4_018", "clm_s3s4_022", "clm_s3s4_059"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: tpm-tis MMIO driver + TAB/RM resmgr for TPM2 on QNX 8.0 x86_64 QEMU, startup-time PCR extend + event log, secpol command classes for ~6 command groups, host verifier. Depth on one undeniable core: the broker.",
+      "not_build": [
+        "No full TSS (FAPI/ESAPI) port - ship a thin client lib only",
+        "No disk-encryption or key-sealing integration",
+        "No secure-boot ROM/bootloader chain or firmware measurement",
+        "No TPM 1.2, no SPI/I2C-attached TPM, no PQC commands",
+        "No performance/latency claims",
+        "No hardware"
+      ],
+      "evidence": ["clm_s3s4_007", "clm_s3s4_013", "clm_s3s4_031", "clm_s3s4_060"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G2 startup measurement only means something because G3 has a host verifier replaying the event log: without the verifier the PCRs are decoration.",
+    "G2 OCB-scoped sessions work only because QNX resmgr gives one OCB per open() and a synthesized close_ocb (G4): the same design on a flat-kernel OS needs a daemon protocol and death-detection glue.",
+    "G7 bonus-prize fit depends on G2 using secpol for command-level permission rather than a hard-coded allow list."
+  ],
+  "created_by": "S4",
+  "stage": 3,
+  "ts": "2026-11-24T14:30:00Z"
+}

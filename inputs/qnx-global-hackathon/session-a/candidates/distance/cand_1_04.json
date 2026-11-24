@@ -1,0 +1,97 @@
+{
+ "candidate": "cand_1_04",
+ "verdict": "adjacent",
+ "neighbors": [
+  {
+   "name": "BalaM-10/arbiter (QNX Global Hackathon 2026 entry: resmgr guardian + arb-watchdog heartbeats/death notices + contract compiler)",
+   "link": "https://github.com/BalaM-10/arbiter",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "same", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 4,
+   "evidence": "README snippet only: software watchdog (kernel death notices + heartbeats) that brakes a simulated arm/stops the guardian; resmgr /dev/arbiter; QEMU results 'prove function only, never timing'. Shares the S3 cluster position and kill-a-process-and-it-safes demo; no hardware watchdog, no startup lock, no model checking seen. clm_s4_1_04_008. G5 'same' is generous (both just 'QNX 8.0 free in this window')."
+  },
+  {
+   "name": "kbns2000/qsentry (QNX Global Hackathon 2026 entry: hard-deadline software watchdog + sensor-fault detector, 800 fault + 200 clean drives)",
+   "link": "https://github.com/kbns2000/qsentry",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "same", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "Software deadline watchdog tripping a safety state machine; QEMU TCG campaign with N injected faults - the saturation-map S3 G3 shape. Mechanism (NN sensor classifier) is unrelated to startup-locked hardware watchdog. clm_s4_1_04_009."
+  },
+  {
+   "name": "GENESIS RT (current field: contract compiled to QNX C, verified on target, proof sealed)",
+   "link": "https://github.com/toskaman/genesis-rt",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "Tagline only (field_scan.md line 113): proof-seal receipt on QNX native C. Closest 'proof on QNX' neighbor but it is a contract-to-C generator, not a watchdog/driver. Also in field: Tether (verified arbiter), G(E)A(L)L (Ada/SPARK studio) - same proof-flavoured, not-a-driver family. clm_s4_1_04_010. Thin evidence; repo not read."
+  },
+  {
+   "name": "QNX wdtkick + BSP watchdog support (QNX 8.0 Utilities Reference; x86_64 generic BSP 'run the watchdog early in your buildfile'; Hypervisor wdt-ib700/wdt-sp805 vdevs)",
+   "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/w/wdtkick.html",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "Incumbent: board-specific kicker enables the watchdog and writes at an interval; documented early launch in buildfile; hypervisor has a virtual watchdog that terminates the qvm if not kicked. No client health contracts, no lock/disable-prevention documented, no proof, no replay. It is the direct 'QNX already does this' answer to the candidate's 'no QNX support' premise (clm_s4_1_04_001..003, _012)."
+  },
+  {
+   "name": "Linux drivers/watchdog/i6300esb.c (nowayout -> ESB_WDT_LOCK) + QEMU hw/watchdog/wdt_i6300esb.c; aember PR (unfed i6300esb watchdog resets the QEMU VM)",
+   "link": "https://github.com/torvalds/linux/blob/master/drivers/watchdog/i6300esb.c",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Arm-and-lock of this exact device is long-standing prior art (clm_s4_1_04_004, _013); QEMU model has lock register, reload and unlock sequence; unfed-watchdog-resets-QEMU-guest is demonstrated for Linux (clm_s4_1_04_005). No health contracts, proof or QNX. The lock bit cannot be the novelty."
+  },
+  {
+   "name": "MaJerle/lwwdg (lightweight RTOS watchdog: one call checks all registered watchdogs to decide whether the hardware watchdog can be kicked)",
+   "link": "https://github.com/MaJerle/lwwdg",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Same 'kick the hardware watchdog only when every registered client is healthy' pattern (clm_s4_1_04_006). Not QNX, not resmgr, no lock, no proof, no deterministic replay."
+  },
+  {
+   "name": "QEMU icount / record-replay (deterministic virtual clock from instruction count)",
+   "link": "https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/tcg-icount.rst",
+   "kind": "product",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "Documented QEMU capability behind the candidate's 'same seed -> same bite instant' receipt (clm_s4_1_04_007); a tool, not a watchdog. Counts as prior art for the determinism claim only."
+  }
+ ],
+ "delta_statement": "Every ingredient exists separately (QNX wdtkick launched early from the buildfile, Linux i6300esb arm+lock via nowayout, lwwdg-style kick-only-if-all-clients-healthy, QEMU icount replay), and the current field has software watchdogs (arbiter, qsentry) at distance 3-4. What I found in no neighbor is the combination on QNX: a BSP startup component that arms and locks the watchdog, a resmgr with per-client health contracts, a CBMC-checked kick FSM with a mutation-failing guard, and an icount-reproducible bite instant. That combination is unproven-by-absence from a frugal 9-query search, not evidence that no one has built it.",
+ "contamination_flag": false,
+ "queries_run": [
+  "2026-11-24 web: 'QNX hackathon watchdog driver i6300esb QEMU resource manager' -> qemu wdt_i6300esb.c, infrasentinel-rt, qnx-healthwatch, qsentry, aember PR; no QNX i6300esb driver",
+  "2026-11-24 web: 'QNX Neutrino wdtkick watchdog startup -W hardware watchdog timer x86 i6300esb' -> QNX wdtkick docs (7.0/7.1/8.0), hypervisor Watchdogs page, BSP pages (nash, i.MX8, RPi4, x86_64 generic Amston Lake 'run early')",
+  "2026-11-24 web: 'QNX hackathon 2026 hardware watchdog wdtkick OR /dev/wdt OR watchdog timer driver Devpost' -> same wdtkick/hypervisor docs; no hackathon entry with a hardware-watchdog driver",
+  "2026-11-24 web: 'CBMC verified watchdog kick logic RTOS formal verification watchdog timer driver' -> lwwdg, Zephyr watchdog tests, generic watchdog articles; no verified-kick-FSM project",
+  "2026-11-24 web: 'QNX Global Hackathon 2026 formally verified watchdog CBMC OR Kani OR model checked kick QEMU' -> Kani paper (ASE'26), CBMC HN; no QNX watchdog proof entry",
+  "2026-11-24 web: 'Linux i6300esb_wdt lock register nowayout ESB_WDT_LOCK cannot be disabled once locked' -> Linux i6300esb.c arm+lock, kernel watchdog parameters",
+  "2026-11-24 web: 'QEMU icount deterministic watchdog reset replay record replay i6300esb test' -> QEMU tcg-icount docs, replay docs, qemu-replay-mcp (QEMU 11 record/replay), tp-qemu watchdog test",
+  "2026-11-24 web: 'Tether verified arbiter ventilator QNX 8.0 hackathon github ZNLong2203' -> surfaced BalaM-10/arbiter (arb-watchdog), Tradoooo/relais; Tether repo itself not retrievable",
+  "2026-11-24 web: 'qnx-deterministic-rt-watchdog jeffrey-graham QNX 1kHz edge watchdog' -> QNX hypervisor watchdog pages, Telltale (dev.to); that repo not retrievable, read from field_scan tagline only",
+  "2026-11-24 local grep: /workspace/corpus (watchdog|wdt|i6300|CBMC|bite) -> S3 cluster members; QNX India 2026 ECU Watchdog track (software watchdogs: codetitans, autoguard, bitflippers, speedcrashers) = software heartbeat supervisors, none hardware-lock/proof",
+  "2026-11-24 local grep: field_scan.md (CBMC|icount|startup|Kani|TLA|model check) -> only startup-lint tools (BootWeave/BootLens), Rust/proof tooling (G(E)A(L)L, GENESIS RT, Tether); no i6300/wdtkick/CBMC hits",
+  "2026-11-24 local grep: /workspace for i6300|wdtkick|nowayout -> sibling candidates cand_1_08 / S2 wdt-icount (internal overlap), L1 screen notes",
+  "2026-11-24 local read: saturation_map.json S3 cluster example genes (G2/G3) for the saturation rule"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T23:00:00Z",
+ "recode_diff_genes": 0,
+ "recode_note": "Recoded G1-G8 from the one_liner and G2 text; all eight match the generator's coding in substance (the one soft spot is G4's 'none arms a hardware watchdog in startup', which is overstated: QNX docs say to launch wdtkick early, but it is not a startup lock + proof, so the gene stands). Generator's genes used for distance.",
+ "saturation_hit": false,
+ "saturation_note": "Not a hit. Top-5 cluster S3 (35 members) example G2 = supervisor/resmgr that safes an actuator on a missed heartbeat; G3 = N injected faults / detection latency under QEMU. The candidate's G3 partly matches (1,000-run icount fault campaign) but its G2 (startup arm+lock of a hardware watchdog + CBMC-verified kick FSM) differs, and a hit needs both. Theme overlap with S3 is real (qsentry, arbiter, deterministic-rt-watchdog, mini-ecu) and sits in G4/G5/G8. Advisory; auditor must verify cluster membership if contested.",
+ "fast_answer": false,
+ "nearest_clone_distance": 4,
+ "nearest_neighbor": "BalaM-10/arbiter",
+ "kill_recommended": false,
+ "load_bearing_claims_to_verify": [
+  "clm_s3s1_056 / clm_s4_1_04_012: 'QNX 8.0 ships no i6300esb driver' is unverified and partly contradicted in spirit: QNX ships wdtkick per BSP and documents early launch; verify on the actual SDP 8.0 install.",
+  "clm_s4_1_04_011: novelty by absence from 9 frugal queries; one-pass scan caveat applies.",
+  "clm_s4_1_04_008: nearest neighbor (distance 4) coded from a README snippet; auditor should read the repo before relying on 'no hardware watchdog / no proof' and on G5 'same'.",
+  "Candidate G1 premise 'any process can often disable it after boot' is answered by existing lock/nowayout practice (clm_s4_1_04_013): the pitch must claim the combination, not the lock."
+ ],
+ "notes": "Distance 4 is at the pass boundary: if the auditor recodes G5 (arbiter) from same to adjacent, or G1/G2 to different, the nearest drops to 3. The candidate also overlaps internally with cand_1_08 (clm_s4_1_04_016). Search coverage: 9 web + 4 local queries; Tether, jeffrey-graham/qnx-deterministic-rt-watchdog, mini-ecu, dosekeeper not read in full."
+}

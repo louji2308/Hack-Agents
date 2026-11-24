@@ -1,0 +1,104 @@
+{
+ "candidate": "cand_0_08",
+ "neighbors": [
+  {
+   "name": "Kani on AWS Firecracker (virtio block/queue proof harnesses, in CI)",
+   "link": "https://model-checking.github.io/kani-verifier-blog/2023/08/31/using-kani-to-validate-security-boundaries-in-aws-firecracker.html",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "same", "G3": "same", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_0_08_001, clm_s4_0_08_002. Kani harnesses with nondeterministic guest memory prove virtio descriptor/queue properties; run on every code change; bugs found (queue overlapping MMIO gap; 5 rate-limiter bugs). Differs: VMM device emulation on Linux/KVM, not a driver, not QNX; no typed register accessors or resmgr shim; no Rust-vs-C overhead."
+  },
+  {
+   "name": "rust-vmm virtio-queue Kani proofs (public repo, run per PR)",
+   "link": "https://github.com/rust-vmm/vm-virtio/blob/main/README.md",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "same", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_0_08_003. Kani proofs on virtio ring notification/add-element logic with stubbed guest memory, merged upstream and run in CI (PR https://github.com/rust-vmm/rust-vmm/pull/161). A reusable no_std-style ring core with spec-conformance proofs already exists; not a QNX driver, no QNX API-rule proofs."
+  },
+  {
+   "name": "Pancake verified Ethernet driver on seL4 sDDF (UNSW; arXiv 2501.08249 + PLOS'26 Pancake-to-Viper paper)",
+   "link": "https://arxiv.org/abs/2501.08249",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "same", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_08_004, clm_s4_0_08_005. Machine-checked proofs of a real NIC driver core with queue/buffer ownership, with overhead measured against the C driver (unverified Pancake +0-10% CPU, verified +10-20%). Differs: deductive Viper proofs in a new language, seL4 not QNX, real silicon."
+  },
+  {
+   "name": "G(E)A(L)L - Panoramiks/Asterisk/Obelisk formal-verification studio for QNX 8.0 (this hackathon)",
+   "link": "https://github.com/web4light/geall-qnx8-studio",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_08_009, clm_s4_0_08_010. Same-event, same-theme (formal verification + QNX 8.0) but Ada/SPARK GNATprove workflow studio, not a driver, no resmgr. Tagline-level; repo not fetched by S6."
+  },
+  {
+   "name": "GENESIS RT - machine contract to QNX 8.0 C with proof seal (this hackathon)",
+   "link": "https://github.com/toskaman/genesis-rt",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_0_08_011. Machine-readable description -> generated QNX C, 'change a limit and DENY flips to ALLOW', on-target matrix on QEMU. Its 'proof' is a hash-linked trace passport, not a machine-checked proof; Developer Tooling category, not a driver."
+  },
+  {
+   "name": "Rust-for-Linux null_blk / NVMe Rust drivers vs C twins",
+   "link": "https://rust-for-linux.com/nvme-driver",
+   "kind": "product",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "same", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_0_08_013. Source of the (Rust - C)/C receipt idea only; no proofs, Linux. Numbers secondhand from the team's study."
+  },
+  {
+   "name": "Elysium-QNX (no_std Rust drivers behind a C shim on a QNX-style RISC-V microkernel)",
+   "link": "https://github.com/Qerope/elysium-qnx",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_0_08_014. Shows the 'portable no_std Rust core + thin C shim' architecture but on a toy kernel that is not QNX, no proofs, drivers never run on a device."
+  },
+  {
+   "name": "Tether - AI-driven simulated ventilator with a 'verified arbiter' on QNX 8.0 (this hackathon)",
+   "link": "https://github.com/ZNLong2203/Tether",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "different", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_08_012. Named in field_scan row 08; tagline only, 'verified' not shown to mean machine-checked. Medical/S4-S3 theme, not a driver."
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "The technique (Kani/CBMC proof harnesses over virtio-ring/descriptor/state-machine cores, run in CI, plus a Rust-vs-C overhead receipt) already exists publicly as Kani-on-Firecracker, rust-vmm virtio-queue and the Pancake/sDDF verified driver, so the proof method is not new. What none of them does, and what I could not find anywhere public, is ship such a proved core as a QNX 8.0 resource manager (DDK shim, interrupt thread, typed memory) and prove QNX API rules such as 'every receive gets exactly one reply'; novelty is the QNX application only, and that absence is search-based. Closest internal sibling: cand_1_04 (CBMC-proved watchdog kick FSM behind a QNX resmgr).",
+ "contamination_flag": true,
+ "queries_run": [
+  "2026-11-24 web: Kani Rust verifier Firecracker virtio queue proof harness",
+  "2026-11-24 web: QNX Rust device driver formally verified Kani OR Verus OR CBMC",
+  "2026-11-24 web: QNX Global Hackathon formal verification driver Kani proof Devpost",
+  "2026-11-24 web: github qnx resource manager Rust no_std kani proof harness virtio ring",
+  "2026-11-24 web: Pancake verified Ethernet device driver arXiv 2501.08249",
+  "2026-11-24 web: verified Rust virtio driver Verus OR Kani formally verified device driver ring buffer proof",
+  "2026-11-24 web: QNX 8.0 Rust resource manager driver no_std qnx-rs hackathon devpost",
+  "2026-11-24 web: QNX CBMC OR Frama-C OR Kani verified resource manager message receive reply proof",
+  "2026-11-24 web: geall-qnx8-studio GNATprove Obelisk QNX SDP 8.0 formal verification studio",
+  "2026-11-24 web: Rust QNX 8.0 hackathon driver DDK Rust resource manager no_std ring descriptor 2026",
+  "2026-11-24 corpus: /workspace/corpus/field_scan.md row 08 + all formal/verified/proof taglines (GEALL, GENESIS RT, Tether, Crate Atlas)",
+  "2026-11-24 corpus: /workspace/corpus/saturation_map.json top-5 cluster example genes (G2+G3 check)",
+  "2026-11-24 corpus: grep benchmarks+genomes (QNX India 2026, HT6 2025) for Kani|formal verif|CBMC|SPARK|Verus|model check -> no hits",
+  "2026-11-24 corpus: /mnt/session/uploads/winner_benchmarks.md Part B (Kani on Firecracker, Pancake, seL4 sDDF, Rust null_blk) + corpus/incumbents grep -> no Kani/CBMC incumbent file",
+  "2026-11-24 internal: grep /workspace/candidates for CBMC/proof-carrying -> siblings cand_1_04, cand_1_06",
+  "NOTE: web_fetch of GEALL and Tether repos refused (URL not in session context); those two neighbors are tagline-level from field_scan.md"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T22:00:00Z",
+ "max_clone_distance": 3,
+ "saturation_hit": false,
+ "saturation_note": "Not a hit: G2 (Kani/CBMC proofs over a no_std driver core + typed accessors + resmgr shim) and G3 (harness list, bugs caught, Rust-vs-C overhead) match no top-5 cluster's example genes (S3 supervisor/fault-count, S1 trace analyser, S2 linter, S5 QEMU harness/MCP, S4 medical). G8 'host-side proof layer' loosely echoes S2 'no target code' but G3 differs. Theme neighbors GENESIS RT/Tether (S3) and GEALL (other) match on theme only. Claim clm_s4_0_08_016.",
+ "past_winner_neighbors": 0,
+ "variant_note": "Internal sibling cand_1_04 (proof-carrying i6300esb watchdog resmgr, CBMC) shares the 'proved pure core + thin QNX shim + counterexample demo' mechanism; cand_1_06 has a CBMC ring proof only as a stretch. Dedup decision belongs to the lead; clm_s4_0_08_018.",
+ "risks_noted": [
+  "Category fit: Low-level Software is defined as DDK-built drivers (clm_s4_0_08_019); a portable proof core must show DDK use in the shim.",
+  "Rust on QNX 8.0 is no_std-only per Rust docs (clm_s4_0_08_006, _007); the proof layer is host-side and QNX-independent, so judges may read the proofs as not QNX-specific.",
+  "Candidate text claims 'nothing comparable in the field'; I found nothing comparable on QNX but the same technique is public, so the claim must be worded as 'first on QNX' not 'new'."
+ ],
+ "claims_path": "/workspace/corpus/staging/stage4_cand_0_08.claims.jsonl"
+}

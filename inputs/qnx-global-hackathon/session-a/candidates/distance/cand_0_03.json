@@ -1,0 +1,93 @@
+{
+ "candidate": "cand_0_03",
+ "neighbors": [
+  {
+   "name": "Phoenix Driver: the rear camera survives driver crashes (current field, S8)",
+   "link": "https://github.com/wongang2/qnx-phoenix-driver",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "same", "G8": "adjacent"},
+   "clone_distance": 4,
+   "note": "2 same (G5, G7) + floor(5 adjacent / 2) = 4. Rear-camera stake, state in posix-shm, new driver continues at next frame number, QEMU. Differs: trigger is a driver crash, not early start; no pre-driver stage; no 1000-boot count shown. Evidence is the one-line field_scan row only (repo not fetchable); if the README shows G2 and G6 'same', distance becomes 5. Claim clm_s4_0_03_007."
+  },
+  {
+   "name": "CANopy - QNX 8.0 incident recorder for CAN driver crashes (current field, S8; with qnx-ctucanfd as CAN driver sibling)",
+   "link": "https://github.com/Mizzen-Studios/canopy-qnx",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "same", "G8": "same"},
+   "clone_distance": 4,
+   "note": "3 same (G5, G7, G8) + floor(2 adjacent / 2) = 4. Same device class and QEMU form (CAN on QEMU, libcan, 100 RX/100 TX byte-exact after SLM restart); different stake (crash forensics) and mechanism (supervised restart). Distance is driven by shared arena/form genes, not by idea overlap. Claim clm_s4_0_03_009."
+  },
+  {
+   "name": "qnx-hotswap - upgrade a running QNX 8.0 driver without its clients noticing (current field)",
+   "link": "https://github.com/atss0/qnx-hotswap",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 3,
+   "note": "1 same + floor(5 adjacent / 2) = 3. Old driver hands state to new driver while the client keeps its fd; 0 failed reads, 0 sequence breaks; simulated accelerometer on QEMU guest. Same 'adopt running state without a gap' pattern, different trigger (upgrade) and no early-start stage. Claim clm_s4_0_03_008."
+  },
+  {
+   "name": "QNX Instant Device Activation (IDA TDK) - minidrivers, mdriver_add()",
+   "link": "https://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.ida_tdk_en_appl_note/ida_appl_note.html",
+   "kind": "product",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+   "clone_distance": 2,
+   "note": "1 same (G1) + floor(2 adjacent / 2) = 2 by the fixed gene count, but this is the concept-level duplicate: QNX's own product already does early-start code + RAM data area + full driver adopting the running device with 'no blackout', for CAN, since QNX 6.3 (2006). G2 is coded adjacent only because the candidate puts the early stage in a first process (not startup-linked) and adds sequence numbers; IDA is discontinued in 8.0, so the candidate re-creates it on a path IDA never had. QNX staff judges will know it. Claims clm_s4_0_03_001/002/003/004/016."
+  },
+  {
+   "name": "QNX 8.0 fast-boot / Boot Optimization Guide (primary IFS with camera, early boot-script start; QNX CAR rearview-camera-ready milestone)",
+   "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/intro/intro_ifs.html",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+   "clone_distance": 1,
+   "note": "3 adjacent -> 1. Documents the candidate's fallback ('first process in a trimmed boot image') as standard QNX practice; no handoff region or loss-free adoption. Claims clm_s4_0_03_005/006."
+  },
+  {
+   "name": "RearGuard (current field, S3)",
+   "link": "https://github.com/its-janghoon/rearguard",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 2,
+   "note": "1 same + floor(3 adjacent / 2) = 2. Rear camera as its own process, image within 2 s while infotainment crashes; isolation, not early start or handoff. Tagline truncated in field_scan; repo not fetched. Claim clm_s4_0_03_010."
+  },
+  {
+   "name": "Adapting Ubuntu for the Automotive: quick boot and power-loss resilience (F. Montefoschi)",
+   "link": "https://medium.com/@fmntf/adapting-ubuntu-for-the-automotive-quick-boot-and-power-loss-resilience-74d25915250c",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 0,
+   "note": "Non-QNX: early CAN availability by trimming the bootloader/kernel, no handoff. Shows the stake is a known embedded problem. Claim clm_s4_0_03_015."
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "Against the nearest neighbor (Phoenix Driver, distance 4) the candidate adds a pre-driver early-start stage whose running, un-reset device a full DDK driver adopts, plus a zero-loss count over 1,000+ automated boots; Phoenix resumes a crashed driver at the next frame number and shows no boot-time stage. Against QNX's own IDA (concept-level duplicate, discontinued in 8.0) the delta is only an 8.0 re-implementation via a first-process stage and a repeatable QEMU receipt, so the idea is known and the novelty is the measurement.",
+ "contamination_flag": true,
+ "contamination_note": "The idea came from the team's study, which itself names QNX IDA as the bar to clear; the mechanism is documented QNX lineage (IDA since 6.3). Treat as known, not independently invented.",
+ "saturation": {
+  "hit": false,
+  "rule": "G2 AND G3 must both match the example genes of one top-5 cluster (S3, S1, S2, S5, S4) in saturation_map.json",
+  "result": "No hit. Theme overlap only with S3 (heartbeat/safe-stop G2 does not match) and S5 (QEMU harness as evidence layer does not match G2). Closest gene-level overlap is the non-top-5 sub-cluster SUB-restart (G3 frame-continuity counts such as 0/0 of 954), advisory only. Claim clm_s4_0_03_012."
+ },
+ "kill_recommended": false,
+ "kill_note": "No neighbor reaches clone distance 5 (max 4, tied: Phoenix Driver and CANopy). L2 outcome under the fixed rule: not a kill on distance. Risks the auditor should weigh: (1) Phoenix distance is borderline 4 on a one-line scan row, 5 if its README shows G2 and G6 'same'; (2) verdict 'adjacent' is a judgement call, since 'core mechanism plus same stakes exist publicly' is met at concept level by QNX IDA (a stricter reader could call it 'exists'); (3) all load-bearing claims are 'unchecked', so the L2 pass condition 'every load-bearing claim verified' is not yet met.",
+ "queries_run": [
+  "2026-11-24 corpus: grep /workspace/corpus/field_scan.md for instant|early start|handoff|fast boot|boot time|rear camera|minidriver|mdriver (rows 03, RearGuard S3, Phoenix S8, CANopy S8, BootWeave family)",
+  "2026-11-24 corpus: read /workspace/corpus/saturation_map.json top-5 example genes (S3, S1, S2, S5, S4) and SUB-restart / SUB-can sub-clusters; saturation check G2 AND G3",
+  "2026-11-24 corpus: read /workspace/corpus/incumbents/qnx-instant-device-activation.md and Part B of winner_benchmarks.md (IDA lines 385, 502, 570-574)",
+  "2026-11-24 corpus: grep -i 'instant|early.start|handoff|boot.?time' /workspace/corpus/benchmarks (QNX India 2026, Hack the 6ix 2025) -> no matches",
+  "2026-11-24 web_search: QNX 8.0 early boot CAN device handoff full driver zero frames lost hackathon",
+  "2026-11-24 web_search: QNX instant device activation minidriver mdriver_add startup",
+  "2026-11-24 web_search: QNX Global Hackathon devpost fast boot early start driver handoff",
+  "2026-11-24 web_search: github qnx early-start driver adopt running device without reset boot image",
+  "2026-11-24 web_search: bootloader early CAN responder handoff to Linux driver without losing frames paper",
+  "2026-11-24 web_search: QNX 8.0 boot-to-first-frame CAN first process IFS startup-script early driver devpost 2026",
+  "2026-11-24 web_search: Phoenix Driver rear camera survives driver crashes QNX devpost posix-shm next frame number (repo not surfaced)",
+  "2026-11-24 web_search: RearGuard QNX 8.0 rear camera own process 2 seconds infotainment crash devpost (surfaced qnx-hotswap as extra neighbor)",
+  "2026-11-24 web_search: early rear view camera bootloader displays before Linux boots seamless handoff to full camera driver",
+  "2026-11-24 web_search: wownang2 -> 'wongang2 qnx-phoenix-driver github rear-camera driver crash resource manager' (repo not surfaced; web_fetch of the repo refused: URL not previously shown)"
+ ],
+ "sources_searched": ["Devpost (qnx.devpost.com, via field_scan.md and search)", "GitHub (QNX Global Hackathon 2026 entries)", "QNX docs 6.3.2-8.0 (IDA, IFS, fastboot)", "QNX SDP 7.1 release notes", "QNX CAR Boot Optimization Guide PDF", "Medium / LWN / HN (non-QNX early-boot prior art)", "corpus benchmarks (QNX India 2026, Hack the 6ix 2025)"],
+ "fast_answer": false,
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T22:00:00Z"
+}

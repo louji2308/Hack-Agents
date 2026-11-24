@@ -911,7 +911,9 @@ def cmd_resume(args) -> None:
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {"session_id": args.session}
     attended = False if args.unattended else meta.get("mode", "attended") == "attended"
     rubric_id = meta.get("rubric_file_id") or setting("GM_RUBRIC_FILE_ID")
-    max_iter = int(meta.get("max_iterations") or setting("GM_MAX_ITERATIONS", default="3"))
+    max_iter = int(getattr(args, "max_iterations", None) or meta.get("max_iterations") or setting("GM_MAX_ITERATIONS", default="3"))
+    if not 1 <= max_iter <= 20:
+        raise SystemExit("max iterations must be between 1 and 20")
     runner = Runner(client, args.session, attended, rubric_id, max_iter, meta)
     runner.state_dir.mkdir(parents=True, exist_ok=True)
     kickoff = None
@@ -919,6 +921,14 @@ def cmd_resume(args) -> None:
         kickoff = [{"type": "user.message", "content": [{"type": "text", "text": kickoff_text(meta)}]}]
     if args.message:  # steering (Part 7.11): the lead treats it as a contract change and logs it
         kickoff = (kickoff or []) + [{"type": "user.message", "content": [{"type": "text", "text": args.message}]}]
+    if args.outcome:  # Stage 9 grading (Part 7.8): send the Level-6 dossier rubric as the session's outcome
+        if not runner.rubric_file_id:
+            runner.rubric_file_id = upload(client, RUBRIC_PATH)
+            meta["rubric_file_id"] = runner.rubric_file_id
+            runner.save_meta()
+        kickoff = (kickoff or []) + [runner.outcome_event(
+            "Finalize the Level-6 Dossier at /mnt/session/outputs/dossier.md (plus runners_up.md and the evidence pack) "
+            "and satisfy the rubric.")]
     if args.budget_cents:  # budgets docs: an accepted update resumes the work the budget paused
         new_cap = whole_cents(args.budget_cents)
         used = (as_dict(client.beta.sessions.retrieve(args.session)).get("usage") or {}).get("list_cost") or {}
@@ -976,6 +986,9 @@ def main() -> None:
     r.add_argument("--unattended", action="store_true", help="treat the session as unattended from now on")
     r.add_argument("--budget-cents", help="raise (or lower) the session budget, in whole US cents, before following")
     r.add_argument("--message", help="send this steering message to the lead after reconnecting")
+    r.add_argument("--outcome", action="store_true",
+                   help="send the Level-6 dossier rubric as user.define_outcome (uploads the rubric if needed)")
+    r.add_argument("--max-iterations", type=int, help="outcome grader iterations for --outcome, 1-20")
     r.add_argument("--yes", action="store_true", help="do not ask before changing the budget")
     r.set_defaults(func=cmd_resume)
     d = sub.add_parser("download", help="download /mnt/session/outputs/ of a session")

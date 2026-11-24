@@ -1,0 +1,122 @@
+{
+ "candidate": "cand_1_11",
+ "neighbors": [
+  {
+   "name": "BalaM-10/arbiter - 'The AI proposes. QNX decides.' (QNX Global Hackathon 2026 repo, QNX 8.0, QEMU)",
+   "link": "https://github.com/BalaM-10/arbiter",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 5,
+   "evidence": "G1 same: untrusted AI planner commanding a simulated robot arm; wrong/flooding/dead planner must not move the arm. G2 adjacent (core same, placement differs): guardian resmgr /dev/arbiter with devctl verdicts, joint-limit/speed/keep-out/replay/flood checks, HOLD on silence, latched stop with operator-only reset (arb-ctl reset only for operator uid), per-process secpol types so only the guardian type may connect to the arm or attach /dev/arbiter, hash-chained evidence log (~ drop copy). Differs: it is a guardian between gateway and a 1 kHz arm controller, not a DDK serial driver speaking Dynamixel; no rolling motion budget / no-progress detector named. G3 adjacent: 13-scenario fault bench (F1..F15) judged from the arm's own telemetry with independent Python kinematics (independent witness, like the candidate's wire simulator) - but scenario count, not a 10k-command fuzz campaign vs a pass-through baseline. G4 adjacent: kernel-enforced 'AI proposes, QNX decides' with docs/WHY_QNX.md; no finance-regulation framing. G5 same: built for this hackathon, README dated Nov 2026. G6 adjacent: demo.sh with six faults, report.html top view of arm vs keep-out; F11 bypass attempts refused by secpol (candidate: cat > /dev/ser1 / mmap EPERM). G7 adjacent: same rubric, probably Robotics category not Low-level. G8 adjacent: simulated arm, QEMU, scripted planner from host; larger/different build (no driver layer)."
+  },
+  {
+   "name": "OmegaGate-QNX (sololys) - /dev/omega_gate fail-closed gate isolating AI/planner proposals from actuators",
+   "link": "https://github.com/sololys/omega-gate-qnx",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 4,
+   "evidence": "QNX 8.0 resmgr, KILL>TRAP>HOLD>OPEN state machine, KILL latch that software cannot clear (only a Level-01 operator reset), append-only SHA-256 witness chain, QNX IPC isolation of planner from actuator, QEMU x86_64/aarch64. No per-joint bands, rate bucket, budget; no secpol/ability locking mentioned; receipt is a scripted canonical sequence plus C11/RTL unit tests."
+  },
+  {
+   "name": "QNX-CortexCage (fokrulanthro16-eng) - /dev/cortex_gate CBF simplex gate for physical-AI planner",
+   "link": "https://github.com/fokrulanthro16-eng/qnx-cortex-cage",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 4,
+   "evidence": "Native resmgr /dev/cortex_gate intercepts all actuation vectors from an untrusted AI planner, clamps violations, planner drops root abilities via procmgr_ability() and is throttled; chaos modes; 1 kHz safety loop. Receipt is latency/jitter (candidate deliberately makes no latency claims). No kill-release privilege split, no serial/DDK driver."
+  },
+  {
+   "name": "GUARD: Gated Unexpired Authorization for Robotic Drives (Tauwho) - QNX Global Hackathon, Robotics & Medical",
+   "link": "https://github.com/Tauwho/GUARD",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 4,
+   "evidence": "Untrusted planner (rule-based, LLM later) only proposes; supervisor checks provenance freshness, stopping distance, restricted zones and grants short leases; a separate QNX resmgr gate stops the simulated robot when the lease expires. Host harness with baseline-vs-full ablation (B0/B1 vs B2), reason codes. QEMU target processes partly planned. No driver layer, no rate/budget/runaway check."
+  },
+  {
+   "name": "Tether (ZNLong2203) - AI drives a simulated ventilator, verified arbiter checks every command, QNX kernel stops bypass",
+   "link": "https://github.com/ZNLong2203/Tether",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 4,
+   "evidence": "Known only from the field_scan tagline (repo not fetched by me, so gene calls are low-confidence): arbiter checks every command and the QNX kernel stops the AI from going around it; faults and crashes. Medical device stake instead of robot arm."
+  },
+  {
+   "name": "Four Eyes: Kernel-enforced limits for in-car AI agents (Marc-Dvci)",
+   "link": "https://github.com/Marc-Dvci/Four-Eyes",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "From field_scan tags/tagline only (not fetched): model proposes, a deterministic gate allows actions, QNX kernel (secpol, resmgr, message passing) keeps the AI from bypassing it. In-car assistant tools rather than servo actuation."
+  },
+  {
+   "name": "mcfarhat/boundedagent - runtime assurance for LLM-driven robots on QNX 8.0",
+   "link": "https://github.com/mcfarhat/boundedagent",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "From field_scan tagline only (not fetched): 'the AI proposes, a guard on an isolated core decides' for LLM-driven robots on QNX 8.0."
+  },
+  {
+   "name": "kokeb-labs-drivers/driver-dynamixel - C++20 DYNAMIXEL Protocol 1.0/2.0 half-duplex UART driver",
+   "link": "https://github.com/kokeb-labs-drivers/driver-dynamixel",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Covers only the protocol-driver half (CRC-16, half-duplex, 47 control tables, torque-off stop never refused, destructive instructions behind a flag); host-tested against a separately written bus model (same independent-witness idea). Not QNX, no risk engine, no AI-planner gate. Shows the Dynamixel-on-UART driver itself is commodity, so the novelty must sit in the gate."
+  },
+  {
+   "name": "dynamixel_ros_control (TU Darmstadt) - ROS driver with bus watchdog, soft e-stop, hardware-error auto e-stop",
+   "link": "https://github.com/tu-darmstadt-ros-pkg/dynamixel_ros_control",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Driver-level latched e-stop that suppresses commands and holds position, bus watchdog, hardware error triggers e-stop - prior art for the 'kill switch in the servo driver' piece on Linux. No policy engine, no exclusivity enforcement, no AI-planner threat model."
+  },
+  {
+   "name": "Type-Checked Compliance: Deterministic Guardrails for Agentic Financial Systems Using Lean 4 (arXiv 2604.01483)",
+   "link": "https://arxiv.org/abs/2604.01483",
+   "kind": "paper",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "Maps SEC Rule 15c3-5 (pre-trade controls, 'direct and exclusive control') onto deterministic pre-execution guardrails for AI agents - the finance-to-AI-agent transplant exists in finance, as software gateway not kernel/driver, not robotics. I found no source that applies 15c3-5 to actuator commands."
+  }
+ ],
+ "verdict": "exists",
+ "delta_statement": "Nearest neighbor BalaM-10/arbiter (same hackathon) already ships the core mechanism with the same stakes: a QNX resmgr gate between an untrusted AI planner and a simulated arm, with limit/speed/flood checks, a latched stop released only by a privileged operator, secpol types that refuse bypass, and a hash-chained audit log. What cand_1_11 adds that nothing found does: the gate lives inside a DDK serial driver that frames DYNAMIXEL 2.0 and is the only holder of the UART, plus a Rule 15c3-5 check taxonomy (rolling motion budget, no-progress detector) and a 10k-command campaign checked by a wire-level servo simulator against a pass-through baseline; that is a placement and receipt delta, not a new mechanism.",
+ "contamination_flag": true,
+ "contamination_note": "Generated blind by S3 with no field access, yet it converged on the same 'AI proposes, kernel-enforced gate decides' architecture that at least six entries in the current field already use (Arbiter, OmegaGate, CortexCage, GUARD, Four Eyes, boundedagent; Tether in the medical form). This is a model-default attractor, so absence of a Dynamixel+QNX hit should not be read as novelty.",
+ "recode": {
+  "generator_vs_S6_genes_differing_in_substance": 2,
+  "differing": ["G4_position", "G5_window"],
+  "note": "G4: generator codes 'kernel-enforced non-bypassable gate' as its position; in this field that is the standard position of 6+ entries, so only the finance-regulation taxonomy remains distinctive. G5: generator codes the window 'fresh'; the AI-planner-must-not-touch-actuator window is crowded inside this very event. S6 coding used for distances."
+ },
+ "saturation": {
+  "hit": true,
+  "advisory_only": true,
+  "cluster": "S3 (rank 1): runtime safety supervisors, watchdogs, deadline guards and AI-action gates (35 members)",
+  "g2_match": "candidate G2 (resmgr/driver gate + secpol-locked path + latched kill + audit) matches example G2 'supervisor/arbiter process or resmgr that stops/safes an actuator; AI proposes, kernel-enforced gate decides (secpol, resmgr...)'",
+  "g3_match": "candidate G3 is a count-based fault/violation campaign under QEMU (N injected commands / M violations, kill reaction in packets), the same form as example G3 'N injected faults / M ...'; it avoids the latency half of the example",
+  "caveat": "Saturation map stage4_caution says not to kill a driver-level direction merely because a supervisor exists. Cluster membership of OmegaGate, Four Eyes, GUARD, CortexCage is listed in saturation_map.json but is unverified by the Evidence Auditor; the L2 kill here rests on clone distance 5 to Arbiter, not on saturation."
+ },
+ "l2_result": "KILL (clone distance 5 >= 5 to BalaM-10/arbiter; verdict exists). Rests on the Arbiter README as fetched on 2026-11-24 plus S6 gene coding; needs Evidence Auditor verification of the Arbiter facts. If the auditor codes Arbiter G2 as 'same' and G4 as 'adjacent' the distance is 5-6; if the auditor codes both G4 and G6 as 'different' the distance drops to 4, so the kill is sensitive to G4/G6 calls.",
+ "queries_run": [
+  "2026-11-24 grep /mnt/memory for cand_1_11 / 15c3 / servo -> only the Stage-3 seed note",
+  "2026-11-24 grep /workspace/corpus/field_scan.md for dynamixel|servo|actuator|guard|kill switch|15c3|risk|firewall|policy|secpol|robot -> 60+ rows; overlap entries Arbiter-like: OmegaGate, Four Eyes, GUARD, CortexCage, Tether, boundedagent, VssWarden, cellguard, Sentinel",
+  "2026-11-24 read /workspace/corpus/saturation_map.json (top-5 clusters, S3 example genes, OTHER-safety_gate_ai_proposes)",
+  "2026-11-24 grep /workspace/corpus (benchmarks, genomes, incumbents) for dynamixel|servo|15c3|market access|gatekeeper|AI proposes|safety cage|kill switch -> only HT6 2025 e10arm (servo arm on Pi, no gate); no past winner in the gate cluster",
+  "2026-11-24 web_search: OmegaGate-QNX fail-closed resource manager AI planner actuators KILL TRAP HOLD -> OmegaGate, BalaM-10/arbiter, pdx-guardian, resmgr-kit, shadowlap, CortexCage, GUARD",
+  "2026-11-24 web_search: Four Eyes kernel-enforced limits in-car AI agents QNX deterministic gate -> no Four Eyes page returned; generic agent-gate literature (ContractWarden arXiv 2609.38248, Arbiter-K arXiv 2604.18652)",
+  "2026-11-24 web_search: boundedagent runtime assurance LLM-driven robots QNX 8.0 guard -> GUARD repo, RoboGuard/AutoRT via arXiv 2604.07833, ISR-swarm runtime assurance arXiv 2607.23532",
+  "2026-11-24 web_search: DYNAMIXEL servo bus safety gateway driver rate limit position limit LLM robot safety filter -> kokeb driver-dynamixel, dynamixel_ros_control, csiro dynamixel_interface, beam-bots bb_servo_robotis",
+  "2026-11-24 web_search: QNX Dynamixel servo driver Protocol 2.0 devctl resource manager -> no QNX Dynamixel driver found (only QNX devctl docs and non-QNX drivers)",
+  "2026-11-24 web_search: Rule 15c3-5 market access risk controls applied to robot actuator commands AI agent pre-trade check analogy -> 17 CFR 240.15c3-5 text (para d 'direct and exclusive control'), Lean-Agent arXiv 2604.01483, TradeGauntlet arXiv 2611.18493; no robotics application found",
+  "2026-11-24 web_fetch https://github.com/BalaM-10/arbiter (README read in full)",
+  "2026-11-24 web_search: github Marc-Dvci Four-Eyes QNX AI assistant tools deterministic gate secpol -> Titra (same author, kernel keeps LLM away from valves) but not Four Eyes page",
+  "2026-11-24 web_search: github mcfarhat boundedagent QNX runtime assurance LLM robots isolated core -> unrelated 'bounded-agent-runtime' software repos; boundedagent page not returned (tagline from field_scan only)"
+ ],
+ "queries_count": 13,
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T22:00:00Z"
+}

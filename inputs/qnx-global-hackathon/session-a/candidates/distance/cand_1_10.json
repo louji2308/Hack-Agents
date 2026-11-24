@@ -1,0 +1,112 @@
+{
+ "candidate": "cand_1_10",
+ "neighbors": [
+  {
+   "name": "Telltale (QNX Global Hackathon 2026 entry; 200 injected faults, detect per class, QNX 8.0 on QEMU, resmgr + secpol, no ISO 26262 claim)",
+   "link": "https://devpost.com/software/telltale-islt6u",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "different", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_1_10_006. Same event and QEMU-only honesty; per-class N-injected/detected table is already in the field. Target is display read-back by a monitor app, not a DDK driver; timings in ms, no DC/CI/FMEDA."
+  },
+  {
+   "name": "qshim (current field; fault injection, record and replay in front of an unmodified QNX 8 driver, QEMU)",
+   "link": "https://github.com/Class-now/qshim",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_1_10_007. Tagline only (repo fetch refused by tool); interposes in front of a driver rather than patching the device model; no BIT, no DC table known."
+  },
+  {
+   "name": "TwinBench (current field; official QNX samples vs modeled sensors in QEMU, inject faults at the target, PASS/FAIL)",
+   "link": "https://github.com/Wertyk/twinbench",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "different", "G8": "same"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_1_10_008. Closest on the device-model-plus-injection idea under QNX/QEMU; tagline only; PASS/FAIL receipt (16/21) not a DC table; host bench, not a DDK driver."
+  },
+  {
+   "name": "BitVaSim: A Fault Injection System Based on QEMU Simulator and Designed for BIT Software Testing (Li, Xu et al.)",
+   "link": "https://www.semanticscholar.org/paper/A-Fault-Injection-System-Based-on-QEMU-Simulator-Li-Xu/b72db7449a69b7c661392dbf2797a9e6256bcba0",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "same", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_1_10_001, _002. 'Exists as X': QEMU fault injector purpose-built to test Built-In Test software, plus a related QEMU UART stuck-at/bit-flip/transient injector in the literature. No QNX, no DC/FMEDA seen (abstract only)."
+  },
+  {
+   "name": "MKamel7/fault-injection-harness (FI campaign + FMEDA vs ASIL targets; CRC+counter+timeout; says a campaign cannot yield DC)",
+   "link": "https://github.com/MKamel7/fault-injection-harness",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_1_10_004, _015. Same safety-evidence stakes and residual-list receipt, but a Python bench on a simulated motor controller: no QNX, no QEMU, no driver, no BIT. Its README directly attacks the 'measured DC' framing (detection coverage is measured, DC is an assumed FMEDA input)."
+  },
+  {
+   "name": "FIES: Fault Injection Framework for the Evaluation of Self-Tests for COTS-Based Safety-Critical Systems (Hoeller et al.)",
+   "link": "https://github.com/ahoeller/fies",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_10_003, _014. QEMU FI to evaluate safety self-tests under IEC 61508; CPU/memory/register fault models, not a UART device model, not an OS driver, no FMEDA table."
+  },
+  {
+   "name": "nandhukp/FMEDA-Calculator---Diagnostic-Coverage (estimated vs validated DC from fault-injection evidence; validation debt)",
+   "link": "https://github.com/nandhukp/FMEDA-Calculator---Diagnostic-Coverage",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_10_005, _010. Consumes DC evidence; does not inject or drive anything. spicefault/CERTA (Clopper-Pearson DC bounds, analog) is the same class."
+  },
+  {
+   "name": "QNX India 2026 placed entry bitflippers_ecu (built-in fault injection, measured detect/restart times; corpus calls it table stakes)",
+   "link": "/workspace/corpus/genomes/gn_bm_qnxindia26_bitflippers_ecu.json",
+   "kind": "winner",
+   "gene_match": {"G1": "different", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "adjacent", "G6": "adjacent", "G7": "different", "G8": "same"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_1_10_017. Built-in injector plus measured numbers is the common QNX-hackathon receipt; S5-coded, unaudited."
+  },
+  {
+   "name": "Infineon safety UART loopback test examples (MCU UART loopback self-test as a safety diagnostic)",
+   "link": "https://github.com/Infineon/mtb-example-ce239717-safety-uart-loopback-test",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_10_009. Titles only; shows PBIT-style UART loopback self-test is a standard MCU safety diagnostic, not a novelty."
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "No neighbor combines a QNX DDK serial driver structured as PBIT/CBIT/IBIT, a patched QEMU 16550 injector, and a >=1000-injection per-failure-mode table with confidence intervals and an FMEDA export; every half exists separately (BitVaSim/FIES for QEMU injection into BIT/self-tests, MKamel7 and the FMEDA calculator for injection-to-FMEDA evidence, Telltale/qshim/TwinBench for QNX-on-QEMU injection), so the delta is the composition on a QNX driver, not any single mechanism. The 'DC measured, not guessed' hero claim is also contestable: the nearest safety-evidence repo argues a synthetic fault list yields detection coverage, not DC.",
+ "contamination_flag": true,
+ "contamination_note": "Generator is a model; BIT/FMEDA/QEMU-FI is textbook material that the model produced easily (generator already flagged prior_violation). Components are all in the literature.",
+ "nearest_neighbor": "Telltale / qshim / TwinBench (tie, clone distance 3)",
+ "nearest_clone_distance": 3,
+ "saturation": {
+  "hit": false,
+  "note": "G2 (driver BIT detectors + QEMU 16550 device-model injector + campaign runner/FMEDA) does not match any top-5 cluster's example G2 (S3 supervisor/resmgr safing on missed heartbeat; S1 trace analysers; S2 linters; S5 run harness/MCP; S4 medical monitors). G3 (DC with 95% CI over >=1000 injections, latency in bytes/IRQs) only partly overlaps S3's 'N injected faults'. Theme-adjacent to S3 and, by mechanism, to S7 (rank 8, not top-5). Not a hit; advisory only. See clm_s4_1_10_016."
+ },
+ "recode": {
+  "recode_diff_genes": 2,
+  "note": "G4 (position: 'few teams pair a device model with a driver', 'avionics BIT + FMEDA framing comes from outside the OS world') and G5 (window: coded 'fresh'; QEMU-FI-for-BIT and UART-injection research is a decade old and the 2026 arXiv paper is ASIC-scope; only the DDK Jan-2026 opening and the QNX Global event are fresh) differ in substance from the generator's coding. G1-G3, G6-G8 recode the same. The distance computation uses neighbor genes coded against the candidate's text, so the recode did not change any distance. The 2-gene difference is flagged per the rule."
+ },
+ "variant_note": "gn_cand_1_14 (dual-channel sensor resmgr on a custom edu-style QEMU PCI device, Leveugle statistical fault injection, seed-replayable measure-fix-remeasure loop, Tier-1 ASIL-B FMEDA engineer as user, resmgr+SLM restart) does not move the verdict to 'exists'. It would raise its own nearest-neighbor distance to about 3-4 (MKamel7's harness, which already has CRC+counter+plausibility monitors, residual lists, an ASIL FMEDA and a fix-and-re-measure narrative, becomes the nearest), and it shares the same 'campaign cannot yield DC' attack. Its different DDK framework is the larger problem: a resmgr plus custom PCI model is weaker evidence of 'built with the QNX DDK' than the serial io-char driver. Its seed-deterministic replay and before/after DC on identical seeds is the one gene that is not in any neighbor found.",
+ "queries_run": [
+  "2026-11-24 web: QNX serial driver built-in test fault injection diagnostic coverage FMEDA QEMU",
+  "2026-11-24 web: QEMU UART fault injection 16550 diagnostic coverage ISO 26262 measured",
+  "2026-11-24 web: arXiv 2603.21770 diagnostic coverage fault simulation ISO 26262",
+  "2026-11-24 web: devpost QNX hackathon built-in test PBIT CBIT IBIT driver",
+  "2026-11-24 web: github FMEDA diagnostic coverage fault injection campaign QNX driver Clopper-Pearson",
+  "2026-11-24 web: virtual device model fault injection device driver robustness QEMU peripheral register faults driver detection coverage paper",
+  "2026-11-24 web: QNX OS for Safety driver FMEDA diagnostic coverage software fault injection safety manual",
+  "2026-11-24 web: UART driver self-test loopback built-in test safety ISO 26262 software diagnostic fault injection coverage open source",
+  "2026-11-24 web (exact phrase): Fault simulation emerges as a highly desirable technique for quantitative validation of DC",
+  "2026-11-24 web: QEMU fault injection framework UART peripheral permanent stuck-at intermittent bit-flip transient dependability embedded software",
+  "2026-11-24 fetch: github.com/MKamel7/fault-injection-harness (README read in full)",
+  "2026-11-24 fetch: dev.to Telltale article (QNX hackathon field entry)",
+  "2026-11-24 local: /workspace/corpus/field_scan.md grep (FMEDA, BIT, UART, fault inject, qshim, TwinBench); saturation_map.json read; QNX India bitflippers genome read; fetches of arxiv.org/abs/2603.21770, Wertyk/twinbench and Class-now/qshim were refused by the tool (url not previously shown), so those neighbors rest on search/field_scan taglines"
+ ],
+ "queries_count": 13,
+ "fast_answer": false,
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T20:30:00Z"
+}

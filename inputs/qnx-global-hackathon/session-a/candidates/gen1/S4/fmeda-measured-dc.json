@@ -1,0 +1,76 @@
+{
+  "id": "gn_s4_fmeda_measured_dc",
+  "source": "candidate",
+  "genes": {
+    "G1_stakes": {
+      "value": "Practitioner: the functional-safety engineer at a Tier-1 filling the FMEDA for the sensor-acquisition path of an ASIL-B ECU that runs on QNX. The step that hurts: the diagnostic-coverage cell for the driver's software safety mechanisms (CRC, alive counter, cross-channel plausibility, timeout). Today that cell is an estimate from tables and expert judgment; assessors ask for validated DC, and the FMEDA metrics (SPFM >= 90 % for ASIL B, 97 % C, 99 % D) inherit that unquantified uncertainty. Existing FMEDA tools track 'validation debt' but nothing generates the validating campaign for a QNX user-space driver. Who loses: the Tier-1 (late discovery of an SPFM miss) and the OEM assessor (no evidence behind the number). No cost figure is claimed.",
+      "evidence": ["clm_s3s4_024", "clm_s3s4_025", "clm_s3s4_026", "clm_s3s4_019"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "A seed-deterministic fault-injection campaign engine plus an ASIL-ready QNX driver. Device: custom QEMU PCI model (edu-style; or ivshmem + host process) of a dual-channel sensor with CRC, alive counter and status flags; the device model owns a fault catalogue (stuck-at, offset drift, bit-flip in frame, frozen counter, dropped frame, late frame, channel disagreement, spurious IRQ). Driver: resmgr (/dev/sensor0) with CRC/counter/plausibility/timeout monitors that latch a safe state (EIO) and are restartable under SLM. Engine: draws faults by statistical fault injection (sample size from Leveugle: 1550 runs = +/-2.5 % at 95 %), resets the guest between runs, classifies each outcome (detected-safe, detected-late, silent-corrupt, hang, no-effect), and writes FMEDA rows with measured DC, Clopper-Pearson interval, and the list of undetected faults with replay seeds. Detection 'latency' is counted in device frames, never ms.",
+      "class": "systems",
+      "evidence": ["clm_s3s4_027", "clm_s3s4_028", "clm_s3s4_029", "clm_s3s4_033", "clm_s3s4_034", "clm_s3s4_038", "clm_s3s4_056"],
+      "transferability": 0.55,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "A reproducible campaign result table in the video and repo: per fault class, n injected, DC measured with 95 % interval, and the residual list. First run (driver with CRC + counter only) shows a named class below the ASIL-B line; one targeted fix (cross-channel plausibility) is applied and the same seeds are re-run: DC rises and the residual list shrinks to a smaller named set. Any host can re-run by seed and get identical counts. Meaning under emulation: logical detection coverage, not timing.",
+      "type": "benchmark",
+      "evidence": ["clm_s3s4_028", "clm_s3s4_029", "clm_s3s4_031", "clm_s3s4_030"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Bridge from VLSI-reliability statistics to a software driver: the injection campaign and confidence math are mature (A), FMEDA spreadsheets and calculators consume DC numbers (B) but nothing produces them for a QNX driver (C). Emulation is a feature here: a deterministic device model gives thousands of identical runs, which silicon cannot. Nearest neighbors: FMEDA calculators (no injection), MetaFI-style HDL fault simulators (no OS driver), coldchain-guard-qnx (resmgr+SLM+mutation tests, different claim). Needs T3: statistical design, device model, restartable driver.",
+      "evidence": ["clm_s3s4_025", "clm_s3s4_027", "clm_s3s4_037"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "QNX opened the DDK frameworks and a driver course in Jan 2026, so third parties now write QNX drivers; QNX OS for Safety 8.0 ships as a SEooC and customers must supply driver-level evidence; hackathon is the first public QNX event with a driver category.",
+      "date": "2026-01",
+      "evidence": ["clm_s3s4_003", "clm_s3s4_019", "clm_s3s4_004"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "(All numbers below are ILLUSTRATIVE placeholders for the storyboard, not results.) 0:00-0:15 terminal prints the FMEDA table with one red row: 'stuck-at ch.A  n=1550  DC 71.3 % [69.0-73.6]  < ASIL-B'. 0:15-1:15 `faultlab run --seed-set A` replays: faults fly past, outcomes classified live; the 'silent corruption' list (37 seeds) is shown, one is replayed and the corrupted sample reaches the client. 1:15-2:00 the one-line cross-channel check is added, driver rebuilt, same seeds: 'DC 96.8 % [95.8-97.6]'; row turns green. 2:00-2:40 kill the driver mid-campaign: SLM restarts it, campaign continues. 2:40-3:00 file map and 'what QEMU cannot prove' slide.",
+      "memory_token": "Watch the DC number move",
+      "evidence": ["clm_s3s4_024", "clm_s3s4_038", "clm_s3s4_006"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: device model + driver + statistical engine with confidence intervals. Design: finished report (CSV/HTML FMEDA rows, residual list, replay command). Potential Impact: named user (functional-safety engineer), named thresholds (SPFM/LFM per ASIL), why-QNX (user-space restartable driver, SEooC OS needs driver-level evidence). Innovation: measured not estimated DC for an OS driver. Primary prize: Best of Low-level Software; bonus plausible via resmgr + SLM restart.",
+      "rubric_lines": ["Technological Implementation", "Design", "Potential Impact", "Innovation & AI Creativity"],
+      "sponsor": "Best of Low-level Software",
+      "evidence": ["clm_s3s4_059", "clm_s3s4_038", "clm_s3s4_024"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: one dual-channel sensor driver with four monitors, a device model with ~8 fault classes, a campaign engine (seeded sampling, classification, intervals), FMEDA CSV + HTML report. One loop: measure, fix, re-measure.",
+      "not_build": [
+        "No silicon failure-rate (FIT) data - lambda values are user-supplied inputs",
+        "No tool-qualification (TCL) claim; output is characterization data, not certification evidence",
+        "No CPU-register/bit-flip-in-RAM fault models",
+        "No FTTI / reaction-time verdicts in milliseconds",
+        "No CAN driver (already in field), no multi-ECU system FMEDA",
+        "No hardware"
+      ],
+      "evidence": ["clm_s3s4_030", "clm_s3s4_031", "clm_s3s4_037"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G2 statistics only matter because G2's device model is deterministic (G4): confidence intervals on non-reproducible runs would be theatre.",
+    "G3 is credible only if the fix-and-re-measure loop (G6) uses the same seeds, so improvement is attributable to the driver change.",
+    "G1's FTTI gap is the reason G8 forbids millisecond claims; dropping that line would invite the one attack QEMU cannot survive."
+  ],
+  "created_by": "S4",
+  "stage": 3,
+  "ts": "2026-11-24T14:30:00Z"
+}

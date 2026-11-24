@@ -1,0 +1,91 @@
+{
+  "id": "gn_s3-market-access-servo-gate",
+  "source": "candidate",
+  "candidate": {
+    "id": "cand_gen1_s3_3",
+    "slug": "s3-market-access-servo-gate",
+    "one_liner": "Knight Capital's missing risk check, moved into the driver: a QNX servo-bus driver that applies SEC Rule 15c3-5-style pre-trade risk checks and a latched kill switch to every actuator command. The microkernel and secpol make it the AI planner's only path to the wire.",
+    "origin": {"seat": "S3", "thread": "sthr_01T5KqTAUrC6gpV7n6uvQkrH", "diet": "event.json, fit_brief.md, diet/qnx_mechanisms.md", "seed": "analogy-first", "operator": "transplant", "parents": []},
+    "probe_flags": {"prior_violation": false, "bridge": false},
+    "analogy_mapping": {
+      "broker-dealer with market access": "the servo-bus driver (the only process holding I/O abilities for the UART)",
+      "exchange": "the Dynamixel half-duplex servo bus",
+      "algorithmic trader / Knight's SMARS router": "the AI motion planner (LLM/VLA, or any untrusted app)",
+      "price collars / fat-finger checks": "per-joint position band and velocity/torque caps checked per command",
+      "credit / position limits": "cumulative motion budget per time window (joint travel, energy proxy)",
+      "order-rate throttle and runaway detection (Knight's broken fill counter)": "command-rate limit plus repeated-command / no-progress detector that compares commands with servo status reads",
+      "kill switch": "latched torque-off or hold-position broadcast, only released by a separately privileged operator client",
+      "broker's exclusive control of the risk controls": "separate address space plus secpol-locked abilities: the planner cannot map the UART or attach its IRQ, even as root",
+      "drop copy": "every accepted or rejected command is mirrored to an audit resmgr (/dev/dxl0.audit)"
+    },
+    "analogy_breaks": [
+      "Orders are discrete and independent. Motion is a continuous physical trajectory, so checks must be stateful (they need the present position from servo status packets), and a 'cancel' is not free.",
+      "A finance kill switch just stops sending. A robot kill switch must pick a safe stop: torque-off can drop an arm under gravity, so policy chooses hold or torque-off per joint, which has no clean finance analogue.",
+      "Market access rules care about microsecond pre-trade check latency. Under QEMU we cannot claim check latency at all."
+    ]
+  },
+  "genes": {
+    "G1_stakes": {
+      "value": "Robot arms and AMRs are starting to be commanded by learned or LLM planners that can loop or hallucinate. Finance already lived through this: Knight's runaway router lost $460M in about 45 minutes because nothing downstream enforced limits, and Rule 15c3-5 now requires risk controls designed to block erroneous orders. A robotics or medical integrator on QNX who lets a planner write servo commands directly risks injury or equipment damage, and cannot argue the planner is outside the safety case. On-servo angle limits exist, but they don't cover rate, budget, runaway or provenance.",
+      "evidence": ["clm_s3s3_024", "clm_s3s3_025", "clm_s3s3_026", "clm_s3s3_028"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "A DDK serial driver for a 16550 that speaks DYNAMIXEL Protocol 2.0 (framing, CRC-16, byte stuffing, half-duplex turnaround). It exposes /dev/dxl0 with typed devctls (set_goal, read_state) instead of raw bytes. Every command passes a deterministic risk engine before framing: position band, velocity/torque caps, rate token bucket, rolling motion budget, and runaway/no-progress detection against polled present-position. The kill switch is latched in the driver and releasable only by a client whose secpol type allows the KILL_RELEASE devctl. Exclusive control: secpol and locked procmgr abilities give I/O-port and interrupt rights only to the driver, and the planner's type may only open /dev/dxl0. An audit resmgr receives a drop copy of every decision.",
+      "class": "algorithmic",
+      "evidence": ["clm_s3s3_027", "clm_s3s3_030", "clm_s3s3_034", "clm_s3s3_005", "clm_s3s3_032", "clm_s3s3_049"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Adversarial campaign in QEMU. 10k+ commands from a scripted 'rogue planner': fuzzed values, a replayed Knight-style infinite loop, and LLM-generated unsafe plans saved as fixtures. A host-side servo simulator on the QEMU serial chardev is an independent witness that decodes every packet on the wire. Metrics: out-of-envelope commands that reached the wire (target 0, against non-zero for a pass-through baseline driver); false rejects on a library of legitimate trajectories; kill-switch reaction counted in bus packets after the trigger; bypass attempts (open /dev/ser1 raw, mmap I/O, attach IRQ from the planner) all denied.",
+      "type": "benchmark",
+      "evidence": ["clm_s3s3_037", "clm_s3s3_040", "clm_s3s3_026"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Rule 15c3-5's core idea is that the risk check must sit where the trader cannot route around it. QNX expresses this natively: separate address spaces, abilities that can be locked even against root, and secpol confinement of the pathname space, so the gate is enforced by the kernel and is not a library convention. On a monolithic or desktop stack, a privileged process can usually reach the port directly (assumption to verify). The transplant from finance gives a ready-made, regulator-tested taxonomy of checks instead of ad-hoc limits.",
+      "evidence": ["clm_s3s3_030", "clm_s3s3_034", "clm_s3s3_049", "clm_s3s3_025"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "In 2025–26, AI planners driving physical robots moved from demos toward products, while QNX opened its serial DDK to everyone (Jan 2026) and promotes robotics as a target market. The 'AI must not touch the actuator directly' question is being asked right now.",
+      "date": "2026-01",
+      "evidence": ["clm_s3s3_002"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "Left pane: the 'AI planner' log goes rogue, a loop commanding 10x speed and out-of-range targets. Right pane: the host servo simulator's 3D arm stays inside a shaded envelope, with a counter showing rejected 4,000+ against on-wire violations 0. The presenter hits the kill switch: torque-off appears on the wire within a few packets, and the planner's next 500 commands bounce. Finally the planner tries `cat > /dev/ser1` and an mmap of the I/O port and gets EPERM from secpol. End card: campaign table against the pass-through baseline.",
+      "memory_token": "Knight Capital's missing risk check, in the driver.",
+      "evidence": ["clm_s3s3_024", "clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: DDK serial driver, protocol stack, risk engine, secpol policy, locked abilities, audit resmgr. Design: a complete operator story (planner, gate, kill switch, audit). Potential Impact: robotics and medical actuation with AI in the loop, with a clear why-QNX (kernel-enforced exclusive control). Innovation & AI Creativity: AI used as the adversary and the user, with finance regulation transplanted to motion. Bonus: Best Use of QNX-specific Technologies (security policies, resource managers, microkernel isolation).",
+      "rubric_lines": ["Innovation & AI Creativity", "Potential Impact", "Technological Implementation", "Design", "Best Use of QNX-specific Technologies"],
+      "sponsor": "QNX",
+      "evidence": ["clm_s3s3_046", "clm_s3s3_047", "clm_s3s3_048"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: DDK serial driver with DYNAMIXEL 2.0 framing; risk engine with the check set listed in G2; latched kill switch; secpol policy plus ability locking; audit resmgr; host servo simulator as wire witness; rogue-planner fixture set and campaign runner. Stretch: a live LLM producing plans, with outputs frozen into fixtures for reproducibility.",
+      "not_build": ["real servos or hardware", "inverse kinematics or motion planning", "ROS 2 bridge", "learned or ML-based risk checks (checks stay deterministic and auditable)", "check-latency or real-time jitter claims", "rich GUI beyond terminal plus simple simulator view"],
+      "evidence": ["clm_s3s3_038", "clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G4's 'exclusive control' claim is only true if G2's secpol and ability locking is actually demonstrated (G6 bypass attempts). Without it the gate is just a library, and the finance analogy loses its one load-bearing property.",
+    "G3's zero-violation number needs the external servo-sim witness. The driver's own counters cannot prove what reached the wire.",
+    "G1's AI stakes and G7's Innovation & AI Creativity line move together. If the planner is a toy script with no AI framing, both drop."
+  ],
+  "ddk_framework": "Serial DDK (io-char 16550 driver; assumption clm_s3s3_038), with a DYNAMIXEL Protocol 2.0 layer and typed devctls in the driver.",
+  "qemu_cannot_prove": "That the envelope actually keeps people safe (no real servo dynamics, inertia, gravity). Pre-trade check latency and jitter. Half-duplex direction-switch timing on real transceivers. Real servo error behaviour (overload, brown-out). Physical stopping distance after the kill switch."
+}

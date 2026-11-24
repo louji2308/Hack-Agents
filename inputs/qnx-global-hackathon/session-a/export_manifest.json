@@ -1,0 +1,339 @@
+{
+  "session": "sesn_01URhNys9ke1LgALWYmxs9hZ",
+  "threads": 28,
+  "events": 3541,
+  "files_rebuilt": [
+    "/workspace/candidates/audit/L1_screen_S7.json",
+    "/workspace/candidates/audit/L1_screen_S7.md",
+    "/workspace/candidates/distance/cand_0_01.json",
+    "/workspace/candidates/distance/cand_0_02.json",
+    "/workspace/candidates/distance/cand_0_03.json",
+    "/workspace/candidates/distance/cand_0_04.json",
+    "/workspace/candidates/distance/cand_0_05.json",
+    "/workspace/candidates/distance/cand_0_06.json",
+    "/workspace/candidates/distance/cand_0_08.json",
+    "/workspace/candidates/distance/cand_1_02.json",
+    "/workspace/candidates/distance/cand_1_03.json",
+    "/workspace/candidates/distance/cand_1_04.json",
+    "/workspace/candidates/distance/cand_1_05.json",
+    "/workspace/candidates/distance/cand_1_06.json",
+    "/workspace/candidates/distance/cand_1_07.json",
+    "/workspace/candidates/distance/cand_1_08.json",
+    "/workspace/candidates/distance/cand_1_10.json",
+    "/workspace/candidates/distance/cand_1_11.json",
+    "/workspace/candidates/distance/cand_1_13.json",
+    "/workspace/candidates/gen1/S3/claims.jsonl",
+    "/workspace/candidates/gen1/S3/s3-aps-driver-pair.json",
+    "/workspace/candidates/gen1/S3/s3-bit-fmeda-uart.json",
+    "/workspace/candidates/gen1/S3/s3-market-access-servo-gate.json",
+    "/workspace/candidates/gen1/S3/s3-trace-alignment-bringup.json",
+    "/workspace/candidates/gen1/S4/claims.jsonl",
+    "/workspace/candidates/gen1/S4/dma-ffi-evidence.json",
+    "/workspace/candidates/gen1/S4/fmeda-measured-dc.json",
+    "/workspace/candidates/gen1/S4/hostile-device-audit.json",
+    "/workspace/candidates/gen1/S4/tpm-measured-boot-broker.json",
+    "/workspace/corpus/staging/stage4_cand_0_01.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_02.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_03.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_04.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_05.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_06.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_07.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_0_08.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_02.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_03.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_04.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_05.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_06.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_07.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_08.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_09.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_10.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_11.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_13.claims.jsonl",
+    "/workspace/corpus/staging/stage4_cand_1_15.claims.jsonl",
+    "/workspace/state/contract_acceptance_sessionA.md"
+  ],
+  "authors": {
+    "/workspace/state/contract_acceptance_sessionA.md": [
+      "Evidence Auditor"
+    ],
+    "/tmp/dp/scan2.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/dp/pages.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/build/ht6_data.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/build/build_ht6.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/build/build_field.py": [
+      "Reverse Engineer"
+    ],
+    "/tmp/build/build_cand.py": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s5_stage1_findings.md": [
+      "Reverse Engineer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s1_stage3_gen1.md": [
+      "Bottleneck Mathematician"
+    ],
+    "/workspace/candidates/gen1/S3/claims.jsonl": [
+      "Mechanism Importer"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s3_stage3_gen1.md": [
+      "Mechanism Importer"
+    ],
+    "/tmp/s1gen/build.py": [
+      "Bottleneck Mathematician"
+    ],
+    "/workspace/candidates/gen1/S3/s3-aps-driver-pair.json": [
+      "Mechanism Importer"
+    ],
+    "/workspace/candidates/gen1/S3/s3-bit-fmeda-uart.json": [
+      "Mechanism Importer"
+    ],
+    "/workspace/candidates/gen1/S3/s3-market-access-servo-gate.json": [
+      "Mechanism Importer"
+    ],
+    "/workspace/candidates/gen1/S3/s3-trace-alignment-bringup.json": [
+      "Mechanism Importer"
+    ],
+    "/workspace/candidates/gen1/S4/claims.jsonl": [
+      "Domain Insider"
+    ],
+    "/tmp/s1gen/cands.py": [
+      "Bottleneck Mathematician"
+    ],
+    "/workspace/candidates/gen1/S4/tpm-measured-boot-broker.json": [
+      "Domain Insider"
+    ],
+    "/workspace/candidates/gen1/S4/fmeda-measured-dc.json": [
+      "Domain Insider"
+    ],
+    "/workspace/candidates/gen1/S4/hostile-device-audit.json": [
+      "Domain Insider"
+    ],
+    "/workspace/candidates/gen1/S4/dma-ffi-evidence.json": [
+      "Domain Insider"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s3_s4_platform_facts.md": [
+      "Domain Insider"
+    ],
+    "/workspace/candidates/audit/L1_screen_S7.md": [
+      "Red Team Bench"
+    ],
+    "/workspace/candidates/audit/L1_screen_S7.json": [
+      "Red Team Bench"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_07.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_08.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_02.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_02.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_01.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_13.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_13.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_07.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_04.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_08.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_04.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_11.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_06.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_08.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_03.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_03.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s6_stage4_cand_1_03.md": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_06.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_04.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_05.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_05.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_08.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_02.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_04.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_02.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_01.json": [
+      "Prior-Art Hunter"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s6_stage4_cand_1_02.md": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_10.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_06.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_03.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_03.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_05.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s6_stage4_cand_1_04.md": [
+      "Prior-Art Hunter"
+    ],
+    "/tmp/fix_note.txt": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_11.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_15.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_1_09.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/mnt/memory/run-qnx-global-hackathon/s6_stage4_cand_1_11.md": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/corpus/staging/stage4_cand_0_07.claims.jsonl": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_1_10.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_06.json": [
+      "Prior-Art Hunter"
+    ],
+    "/workspace/candidates/distance/cand_0_05.json": [
+      "Prior-Art Hunter"
+    ]
+  },
+  "edits_not_replayed": [],
+  "paths_touched_by_bash_not_rebuilt": [
+    "/mnt/session/outputs/session_a_state.tar.gz.",
+    "/workspace/candidates",
+    "/workspace/candidates/",
+    "/workspace/candidates/*.json,",
+    "/workspace/candidates/,",
+    "/workspace/candidates/0*.md",
+    "/workspace/candidates/audit",
+    "/workspace/candidates/cand_0_05.json",
+    "/workspace/candidates/gen1",
+    "/workspace/candidates/gen1/",
+    "/workspace/candidates/gen1/*/",
+    "/workspace/candidates/gen1/*/claims.jsonl",
+    "/workspace/candidates/gen1/S1",
+    "/workspace/candidates/gen1/S1/",
+    "/workspace/candidates/gen1/S1/claims.jsonl",
+    "/workspace/candidates/gen1/S2",
+    "/workspace/candidates/gen1/S2/",
+    "/workspace/candidates/gen1/S2/*.json",
+    "/workspace/candidates/gen1/S2/claims.jsonl",
+    "/workspace/candidates/genomes",
+    "/workspace/candidates/genomes/*.json",
+    "/workspace/candidates/genomes/gn_cand_*.json",
+    "/workspace/candidates/genomes/gn_{cid}.json",
+    "/workspace/candidates/{cid}.json",
+    "/workspace/certification",
+    "/workspace/corpus/",
+    "/workspace/corpus/*",
+    "/workspace/corpus/benchmarks",
+    "/workspace/corpus/benchmarks/bm_ht6*",
+    "/workspace/corpus/benchmarks/bm_ht6_2025_*.json",
+    "/workspace/corpus/contrast",
+    "/workspace/corpus/contrast/hackthe6ix2025.md",
+    "/workspace/corpus/field_scan.md",
+    "/workspace/corpus/genomes/gn_bm_ht6_2025_*.json",
+    "/workspace/corpus/saturation_map.json",
+    "/workspace/corpus/staging",
+    "/workspace/corpus/staging/*.jsonl",
+    "/workspace/corpus/staging/s1_ht6_field.claims.jsonl",
+    "/workspace/corpus/staging/stage0_s5.claims.jsonl",
+    "/workspace/corpus/staging/stage3_",
+    "/workspace/inputs/event.json",
+    "/workspace/inputs/snapshots",
+    "/workspace/inputs/snapshots/devpost_overview.txt",
+    "/workspace/inputs/snapshots/devpost_resources.txt",
+    "/workspace/inputs/snapshots/devpost_rules.txt",
+    "/workspace/quarantine",
+    "/workspace/skills/",
+    "/workspace/skills/schemas",
+    "/workspace/skills/schemas/",
+    "/workspace/skills/schemas/SKILL.md",
+    "/workspace/skills/schemas/benchmark_record.schema.json",
+    "/workspace/skills/schemas/candidate.schema.json",
+    "/workspace/skills/schemas/claim.schema.json",
+    "/workspace/skills/schemas/distance_report.schema.json",
+    "/workspace/skills/schemas/event.schema.json",
+    "/workspace/skills/schemas/gates.schema.json",
+    "/workspace/skills/schemas/genome.schema.json",
+    "/workspace/state",
+    "/workspace/state/*.md",
+    "/workspace/state/audit_stage0_seed.json",
+    "/workspace/state/budget.json",
+    "/workspace/state/claims.jsonl",
+    "/workspace/state/contracts",
+    "/workspace/state/contracts/stage_1.md",
+    "/workspace/state/contracts/stage_2.md",
+    "/workspace/state/contracts/stage_3.md",
+    "/workspace/state/contracts/stage_4.md",
+    "/workspace/state/diet",
+    "/workspace/state/diet/platform_facts.md",
+    "/workspace/state/diet/qnx_mechanisms.md",
+    "/workspace/state/fit_brief.md",
+    "/workspace/state/gates.json",
+    "/workspace/state/progress.md",
+    "/workspace/state/revealed_objectives.md",
+    "/workspace/state/stage0_feasibility_facts.md",
+    "/workspace/state/world_model.md"
+  ]
+}

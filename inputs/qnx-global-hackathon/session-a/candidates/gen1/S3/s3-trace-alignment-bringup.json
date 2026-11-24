@@ -1,0 +1,90 @@
+{
+  "id": "gn_s3-trace-alignment-bringup",
+  "source": "candidate",
+  "candidate": {
+    "id": "cand_gen1_s3_4",
+    "slug": "s3-trace-alignment-bringup",
+    "one_liner": "BLAST for drivers: a new QNX DDK driver for a QEMU device ported from Linux, proven equivalent by aligning register-access traces like DNA. Smith-Waterman over QEMU MMIO traces flags every 'mutation' (missing write, wrong value, reordered init) against the Linux reference driver.",
+    "origin": {"seat": "S3", "thread": "sthr_01T5KqTAUrC6gpV7n6uvQkrH", "diet": "event.json, fit_brief.md, diet/qnx_mechanisms.md", "seed": "analogy-first", "operator": "transplant", "parents": []},
+    "probe_flags": {"prior_violation": false, "bridge": false},
+    "analogy_mapping": {
+      "genome sequence": "ordered device-access trace: tokens of (op, register, value under mask, size)",
+      "reference genome": "trace of the upstream Linux driver driving the same QEMU device",
+      "exon / functional region": "driver phase: probe, init, steady-state I/O, interrupt service, teardown",
+      "SNP (substitution)": "same register written with a different value (a wrong bit in the config word)",
+      "indel": "missing or extra register access (forgotten FIFO enable, double reset)",
+      "low-complexity masking (BLAST DUST/SEG)": "collapsing polling loops and status-spin runs before alignment",
+      "substitution matrix": "per-register equivalence/mask table learned from benign run-to-run variation (timestamps, DMA addresses)",
+      "local alignment (Smith-Waterman)": "finds the best-matching region even when the QNX driver's overall structure differs"
+    },
+    "analogy_breaks": [
+      "Biological substitution matrices come from evolutionary statistics over stationary alphabets. Register values depend on device state (DMA addresses, counters), so masks must be learned per device and some differences are semantically meaningless.",
+      "In DNA order is everything. In drivers, some reorderings are harmless (independent register writes commute), so the aligner needs a commutation-aware post-pass or it raises false alarms.",
+      "Alignment shows divergence, not correctness: a QNX driver can legitimately differ (e.g. interrupt-thread model, no ISR). The report must separate 'divergent and expected' from 'divergent and suspicious'."
+    ]
+  },
+  "genes": {
+    "G1_stakes": {
+      "value": "The QNX ecosystem grows driver by driver, and most new silicon ships with a Linux driver first. Engineers porting to QNX have no oracle: when the ported driver fails, they cannot see which register sequence diverged from the known-good Linux one, so bring-up is printf archaeology. A team that cannot port a driver quickly picks another OS.",
+      "evidence": ["clm_s3s3_043", "clm_s3s3_001"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "Run identical QEMU machines twice, once booting Linux with the upstream driver and once QNX 8.0 with our new DDK driver, recording the device's memory_region_ops_read/write trace both times. Tokenise the accesses into a register alphabet, mask volatile fields with a per-register table learned from repeated benign runs, and collapse polling runs (low-complexity masking). Align per driver phase with affine-gap Smith-Waterman, then apply a commutation-aware post-pass. The output is a ranked 'variant report' (substitutions, insertions, deletions), each mapped back to the QNX source line through tracelogger user events emitted at each register access. The aligner runs as a CI gate on the driver repo.",
+      "class": "data",
+      "evidence": ["clm_s3s3_018", "clm_s3s3_029"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Independent data: the Linux reference trace was produced by code the team did not write. Seeded-bug benchmark: inject ~30 realistic porting bugs (wrong bit, missing write, swapped order, wrong reset delay as an extra access) into the QNX driver one at a time, and report how many the variant report localises to the exact register access (precision/recall), against a naive line-by-line diff baseline. Final proof: the driver passes functional tests and its init phase aligns at near-100% identity outside explained divergences.",
+      "type": "independent_data",
+      "evidence": ["clm_s3s3_018", "clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "A QEMU-only team has a superpower here. QEMU observes every register access exactly, which on real hardware needs a bus analyser. The bioinformatics transplant brings decades-tuned alignment, masking and scoring ideas that ordinary diff tools lack. It is distinct from QNX samples and from generic trace viewers because the oracle is the Linux driver, not a spec.",
+      "evidence": ["clm_s3s3_018", "clm_s3s3_029"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "In Jan 2026 QNX published its DDKs plus a Linux-to-QNX porting guide to everyone, inviting exactly this porting workflow. The hackathon theme literally asks for 'the driver nobody has written yet'.",
+      "date": "2026-01",
+      "evidence": ["clm_s3s3_002", "clm_s3s3_043"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "A genome-browser-style view: two traces (Linux top, QNX bottom) scroll in alignment, coloured by driver phase. A red SNP marker lights up on an IER write in init. Clicking it opens the QNX source line. Fix it, re-run, and the init 'exon' goes fully green, then the device works (e.g. input events or packets flow in QNX). End card: the seeded-bug table, aligner against diff baseline.",
+      "memory_token": "BLAST for drivers.",
+      "evidence": ["clm_s3s3_029"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: a new DDK driver, tracelogger instrumentation, QEMU trace pipeline, aligner. Design: a porting workflow with a browsable report and a CI gate. Potential Impact: developer ecosystem growth, faster BSP/driver bring-up for QNX customers. Innovation: bioinformatics alignment applied to driver porting. Risk: judges may read it as Developer Tooling. The mitigation is to lead with the new driver, with alignment as its proof.",
+      "rubric_lines": ["Innovation & AI Creativity", "Potential Impact", "Technological Implementation", "Design"],
+      "sponsor": "QNX",
+      "evidence": ["clm_s3s3_046", "clm_s3s3_048"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: one new DDK driver for a QEMU device that has an upstream Linux driver and no QNX 8.0 driver (to be confirmed; candidates are virtio-input via the HID DDK or a QEMU NIC via the network DDK); trace capture scripts for both OSes; masking and alignment engine; variant report as static HTML; seeded-bug benchmark. Stretch: run the aligner on a second device to show it generalises.",
+      "not_build": ["automatic Linux-to-QNX code translation", "LLM-based porting", "multi-device generic porting product", "interactive web genome browser (static HTML only)", "real-hardware bus-analyser capture"],
+      "evidence": ["clm_s3s3_044", "clm_s3s3_002"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G1's 'driver nobody has written' and Stage One fit depend on G8 finding a QEMU device with a Linux driver and no QNX driver (clm_s3s3_044). If none exists, the candidate becomes pure tooling and drifts out of the Low-level category.",
+    "G3's precision/recall only beats the diff baseline if G2's masking and commutation pass work. Without them the alignment drowns in volatile-value noise.",
+    "G4's QEMU superpower is also its limit: the oracle is only as good as QEMU's device model."
+  ],
+  "ddk_framework": "HID DDK (virtio-input) or Network DDK (QEMU NIC). The device is chosen in the feasibility spike, subject to clm_s3s3_044.",
+  "qemu_cannot_prove": "Equivalence on real silicon: timing-dependent sequences, errata workarounds, cache/DMA coherence. Whether QEMU's model is faithful to the real device. Electrical-level bring-up issues (clocks, pinmux, power). Performance of the ported driver."
+}

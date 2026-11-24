@@ -1,0 +1,107 @@
+{
+ "candidate": "cand_1_02",
+ "neighbors": [
+  {
+   "name": "coreboot measured boot (TCPA/TCG event log cached then applied to the TPM later) + Dasharo/Heads write-ups",
+   "link": "https://github.com/coreboot/coreboot/blob/master/Documentation/security/vboot/measured_boot.md",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "coreboot caches digests in an in-memory event log and applies them to PCRs later once the TPM is set up; Dasharo notes the downside (cached memory could be corrupted before migration), Heads documents the same pattern; cbmem parses the log. Same deferral idea as cand_1_02 G2 part 1 and the same 'replay log vs PCR' receipt, but the reason is TPM-init ordering, not a rear-camera deadline; no priority scheduler, no QNX, no byte-flip PASS/FAIL demo. Claims clm_s4_1_02_007."
+  },
+  {
+   "name": "TF-A -> OP-TEE -> U-Boot -> Linux measured-boot event-log hand-over (Raymond Mao; U-Boot MEASURED_BOOT, tested on QEMU + swtpm)",
+   "link": "https://raymo200915.github.io/2024/12/10/Measured-Boot-and-TPM-Eventlog.html",
+   "kind": "paper",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "TF-A writes the TCG event log into memory with no PCR extend; a later stage extends PCRs from the log and Linux replays and compares to PCRs; test recipe uses QEMU + swtpm. This is the precedent the candidate itself cites (clm_s3s1_020). Deferral and replay verification are therefore known; the QNX startup/typed-memory/secpol binding and the TIS resmgr are not part of it. Claims clm_s4_1_02_006."
+  },
+  {
+   "name": "fstart PR #150: TPM 1.2/2.0 TIS/PTP FIFO driver + measured boot + TPM lock, QEMU CI with swtpm replaying the log to PCRs",
+   "link": "https://github.com/fstart-io/fstart/pull/150",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "New TIS FIFO driver over MMIO, TCG event log, locking the TPM against non-firmware code, CI that boots Linux on QEMU with swtpm and checks that the log replays to the PCRs. Closest in 'TIS driver + swtpm + QEMU + log-replay receipt' and 'lock before untrusted code'; not deferred, not QNX, no deadline stake. Claims clm_s4_1_02_016."
+  },
+  {
+   "name": "Microsoft TPM Base Services (TBS) command scheduling with low/normal/high/system priorities",
+   "link": "https://github.com/MicrosoftDocs/win32/blob/docs/desktop-src/TBS/command-scheduling.md",
+   "kind": "product",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 0,
+   "evidence": "A shipping OS TPM resource manager picks the next pending command by priority whenever the TPM is free: the priority-ordered scheduler half of cand_1_02 G2 exists. Not tied to boot, not QNX, no head-of-line-blocking receipt. Google tpm-js also states the TPM runs one command at a time. Claims clm_s4_1_02_008, 009."
+  },
+  {
+   "name": "wolfTPM / wolfBoot measured boot (QNX listed as supported platform; TIS transport over MMIO/SPI/I2C)",
+   "link": "https://github.com/wolfSSL/wolfTPM",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "wolfTPM ships TIS register-level transport, a firmware TPM usable in place of swtpm, and QNX platform support; wolfBoot docs describe PCR-extend measured boot in an RTOS context. It is a library, not a /dev/tpm0 resource manager with a priority queue, and has no deferral or deadline framing. This is the strongest QNX-side prior art for 'TPM on QNX' (also tpm2-tss/tss-engine QNX builds). Claims clm_s4_1_02_010."
+  },
+  {
+   "name": "QNX 8.0 secure boot / QNX Trusted Disk / pathtrust + QNX CAR Boot Optimization Guide (rearview camera ready milestone)",
+   "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secure_boot.html",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "QNX's own answer to image integrity is verify-then-boot signatures through to the IFS plus QTD hash trees; the 7.0 guide warns trusted boot costs boot time, and the CAR boot guide tracks the 'rearview camera ready' milestone. No TPM/PCR measured boot page found. It frames the same trade-off (integrity vs boot time) but with a different mechanism, so it is the incumbent a judge would compare against. Claims clm_s4_1_02_012, 013."
+  },
+  {
+   "name": "RearGuard (QNX Global Hackathon 2026 entry: rear camera as its own process, rear image within 2 s)",
+   "link": "https://github.com/its-janghoon/rearguard",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "Same 2-second rear-camera stake and QEMU-only setting, but the mechanism is process isolation/supervision (S3 cluster), not security measurement; no TPM. Coded from field_scan.md tagline only: S6 could not fetch the repo (web_fetch refused the URL as not in prior context). Phoenix Driver (qnx-phoenix-driver) is a second rear-camera entry in the S8 cluster and would score similarly."
+  },
+  {
+   "name": "qbom (QNX Global Hackathon 2026 entry: SBOM from buildfiles + resource manager that checks the device against it); same neighbourhood as ifscan, qnx-cbom, funes-the-memorious",
+   "link": "https://github.com/emilhuseyn/qbom",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "Closest in-field entries on 'prove what is in the IFS image' (inventory/signed evidence, no TPM) per field_scan.md row 02 and clm_s1ht6_051. No TPM, no measured-boot log, no timing stake. Coded from tagline only (repo not fetched). No in-field entry implements TPM, PCR, quote or deferred measurement. Claims clm_s4_1_02_001."
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "Every ingredient is prior art elsewhere: deferred extend from an in-memory log (coreboot, TF-A/U-Boot), priority-ordered TPM command queues (Microsoft TBS), TIS driver + swtpm + log-replay CI on QEMU (fstart), and host log-replay verifiers (tpm2-tools, Fraunhofer, BootViewer). What no neighbor does is combine them on QNX (startup-time hashing into typed memory sealed by secpol, a /dev/tpm0 TIS resource manager with message-priority ordering) and show the rear-camera milestone landing before the first TPM command with the byte-flip caught afterwards; the novelty is the QNX composition and the 2-s framing, not the mechanism.",
+ "contamination_flag": true,
+ "contamination_note": "Mechanism is textbook measured-boot deferral that a model recalls readily (coreboot, TF-A); generator's diet disclosed the S5 'empty directions' list that names TPM; cand_1_02 is a refinement of supplied direction cand_0_02 (TPM root of trust, same G1/G3/G6 byte-flip receipt). The dedup relation to cand_0_02 should be decided by the lead; they share the swtpm/TIS resmgr/verifier/one-byte-flip core and differ in the deferral + priority-queue + startup-hook layer.",
+ "saturation": {
+  "hit": false,
+  "note": "G2 (startup hash log + TIS resmgr priority queue + deferred replay) and G3 (host tpm2 verifier PASS/FAIL + traced command counts) match none of the top-5 clusters' example G2/G3 (S3 supervisors with N-faults, S1 trace analysers, S2 static linters, S5 QEMU harness/MCP, S4 medical monitors). Theme overlap only: automotive rear-camera framing touches S3 (RearGuard) and a TPM-less 'inventory' neighbourhood touches S2 (qbom, ifscan)."
+ },
+ "recode": {
+  "diff_genes": 0,
+  "note": "S6 recode from one_liner and G2 text agrees with the generator on all eight genes in substance. Two soft points, not counted: G4 asserts 'no QNX implementation' as a position (my search found none, but it is an absence claim, clm_s4_1_02_019) and G5 is a 2026 TPM-reset paper that is a security-review window, not a hackathon window (unverified, clm_s4_1_02_014)."
+ },
+ "distance_summary": {
+  "max_clone_distance": 3,
+  "nearest_neighbor": "RearGuard (in-field, tagline-coded); nearest on mechanism: coreboot measured boot (distance 1)",
+  "l2_rule": "no neighbor reaches distance 5; verdict adjacent (not exists). L2 pass additionally needs every load-bearing claim verified by the Evidence Auditor; all clm_s4_1_02_* are unchecked.",
+  "caveat": "Fixed clone-distance definition counts genes G5-G8 (window, demo, fit, scope), which differ for any out-of-event neighbor; the low numbers for coreboot/TF-A (1) understate that the core mechanism (G2 deferral) and receipt (G3 log replay) exist publicly. A judge who knows measured boot will see the mechanism as known and judge on the QNX integration and the timeline demo."
+ },
+ "queries_run": [
+  "2026-11-24 web: QNX TPM 2.0 measured boot driver resource manager",
+  "2026-11-24 web: QNX Global Hackathon Devpost TPM measured boot attestation PCR",
+  "2026-11-24 web: deferred measured boot event log in memory extend PCR later fast boot rear camera",
+  "2026-11-24 web: github QNX tpm tis driver qnx-tpm",
+  "2026-11-24 web: TPM command priority scheduling head-of-line blocking resource manager real-time",
+  "2026-11-24 web: TPM measured boot delay boot time optimization asynchronous PCR extend automotive fast boot",
+  "2026-11-24 web: QNX measured boot TPM attestation IFS image integrity QNX OS 8.0 secure boot",
+  "2026-11-24 web: qnx devpost hackathon TPM qnx 8.0 swtpm github",
+  "2026-11-24 web: QNX 8.0 /dev/tpm0 resource manager TPM 2.0 hackathon swtpm tpm-tis QEMU",
+  "2026-11-24 web: devpost QNX hackathon measured boot event log PCR rear camera 2 seconds",
+  "2026-11-24 grep: /mnt/memory (cand_1_02|measure-later|TPM) - prior-session notes only, no prior-art evidence",
+  "2026-11-24 grep: /workspace/corpus field_scan.md + incumbents for TPM|measured boot|attest|IMA|secure boot (field row 02: none)",
+  "2026-11-24 grep: /workspace/corpus/{benchmarks,genomes} for TPM|measured boot|fast boot|rear cam (no matches; past QNX hackathon winners contain no TPM/measured-boot project)",
+  "2026-11-24 read: /workspace/corpus/saturation_map.json top-5 example genes (G2/G3 comparison); /workspace/candidates/genomes/gn_cand_0_02.json (sibling direction); incumbents/qnx-instant-device-activation.md and qemu-emulated-devices.md",
+  "2026-11-24 web_fetch: github.com/its-janghoon/rearguard and github.com/emilhuseyn/qbom - REFUSED (url_not_in_prior_context); those two neighbors are coded from field_scan.md taglines only"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T23:00:00Z"
+}

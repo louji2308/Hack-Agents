@@ -1,0 +1,87 @@
+{
+  "candidate": "cand_1_03",
+  "neighbors": [
+    {
+      "name": "IFS_vHIL VhilCanBus - CAN bus arbitration, exact frame time (stuff bits) and ACK in virtual time (Renode, STM32 FDCAN)",
+      "link": "https://github.com/isc-fs/IFS_vHIL/pull/178",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "PR #178 / issue #174: Renode's CAN hub passes frames instantly (no bit time, no contention); VhilCanBus adds lowest-ID arbitration, exact stuffed frame time plus intermission, deterministic virtual-time ordering, per-node TX order (FIFO vs lowest-ID), frame cancel (DAR), ACK/TEC. Tests assert virtual timestamps incl. a bus-flood case. Same core idea as the candidate's part (1) on a different emulator (Renode, not QEMU), a different controller (FDCAN, not SJA1000), with no QNX driver and no analytic RTA bound. Not a clone, but it removes the claim that nobody has built a timed, arbitrated virtual CAN bus; only 'not in QEMU' remains, and that is absence-of-evidence."
+    },
+    {
+      "name": "Ken Tindell, 'CAN Priority Inversion' (Canis Labs) + Zephyr issue #26541",
+      "link": "https://kentindell.github.io/2020/06/29/can-priority-inversion/",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "Problem, diagnosis and fix are already public (2020): FIFO TX queues in CAN drivers cause priority inversion (Zephyr STM32 driver named; Zephyr issue #26541 asks for rewrite; mbed #4090 reports 'Heisenbugs'). Prescribed fix is exactly the candidate's driver: queue by CAN ID, with a single hardware buffer plus the abort mechanism to preempt a low-priority frame. Demo on real PyBoards with Kvaser/BusMaster shows inversion and its fix. Candidate's delta: the same demo moment in a deterministic emulated timeline, checked against Davis RTA, on QNX libcan."
+    },
+    {
+      "name": "NikhilGogu/qnx-ctucanfd - QNX 8.0 CAN FD driver (libcan) for QEMU ctucan_pci, hackathon entry",
+      "link": "https://github.com/NikhilGogu/qnx-ctucanfd",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Same hackathon, Low-level category, same DDK (libcan) and same QEMU CAN device family on QNX 8.0; README states 'QEMU 6.2 has no bit timing, error counters, fault confinement or bus timing' and 'no arbitration, acknowledgement or bit timing' between nodes - it confirms the gap the candidate fills, but does not fill it. Its receipts are test counts/restart continuity, demo is kill -9 and telemetry resumes. Drivers its own TX ring, 64-bit timestamps, fault injector."
+    },
+    {
+      "name": "puranikyashaswin/qnx-ctucanfd - second public QNX ctucan_pci libcan driver, hackathon entry",
+      "link": "https://github.com/puranikyashaswin/qnx-ctucanfd",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Same as above (README: 'QEMU models no bit timing or bus errors, so timing results are QEMU timing'; 41/41 e2e tests; ctucan-supervisor restart). Second occupant of the QNX-CAN-on-QEMU slot; judges will have seen two CAN drivers before this one."
+    },
+    {
+      "name": "CANopy (Mizzen-Studios) - QNX 8.0 incident recorder for CAN driver crashes (dev-can-linux, kvaser_pci/SJA1000 under SLM)",
+      "link": "https://github.com/Mizzen-Studios/canopy-qnx",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "same", "G6": "different", "G7": "same", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "Not fetched this stage; from /workspace/corpus/field_scan.md row S8 and saturation_map SUB-can: libcan driver dev-can-linux on kvaser_pci (the same SJA1000 model the candidate patches), SLM restart, 100 RX/100 TX byte-exact. Same device family and event, different mechanism and receipt. Note the candidate's SJA1000 target is already covered by an existing QNX driver (dev-can-linux, Deniz-Eren) so the 'new libcan driver' half is a priority-queue variant of existing work."
+    },
+    {
+      "name": "Davis, Burns, Bril, Lukkien 2007 'CAN schedulability analysis: refuted, revisited and revised' (+ Tindell-Burns 1994 and commercial RTA tooling)",
+      "link": "https://arxiv.org/html/1302.1306",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Part (3) of the candidate's mechanism (per-ID response-time bound; 135-bit worst-case frame) is the textbook analysis it cites; the literature routinely compares analytic bounds with simulated/measured response times. Candidate adds nothing to the analysis. RTaW-Pegase CAN product coverage was searched but not verified (search surfaced only its Ethernet/network-calculus side)."
+    },
+    {
+      "name": "Stevie1704/sil issue #153 - deterministic Classical CAN timing model FMU (frame duration, intermission, wait for next arbitration opportunity)",
+      "link": "https://github.com/Stevie1704/sil/issues/153",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 0,
+      "evidence": "Planned (issue only, not shipped) timed CAN bus FMU with exact integer time and hand-calculated timing vectors. Shows the 'timed deterministic CAN bus model' is an obvious, independently re-invented step in several simulation stacks."
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "Nothing public combines all four parts on QEMU + QNX: a timed arbitrated bus patch for QEMU's SJA1000 (with abort), a QNX libcan priority-queue/abort-swap driver, a Davis RTA calculator and a seeded FIFO-vs-priority measured-vs-bound campaign; I found no QEMU timed-CAN patch (absence of evidence, 11 web queries). But every part exists separately: the timed bus on Renode (IFS_vHIL), the exact driver fix and demo moment in Tindell's 2020 post, QNX CAN-on-QEMU drivers in two rival entries (which both state the QEMU timing gap), and the RTA in the 2007 literature - so the delta is integration and platform, not a new idea or problem. Closest neighbors are at clone distance 3, below the kill threshold of 5.",
+  "contamination_flag": false,
+  "queries_run": [
+    "2026-11-24 web: QEMU CAN bus bit timing arbitration virtual time model",
+    "2026-11-24 web: QNX CAN driver priority inversion transmit queue response time analysis QEMU",
+    "2026-11-24 web: QNX hackathon CAN bus timing deterministic QEMU icount libcan devpost 2026",
+    "2026-11-24 web: RTaW-Pegase CAN worst-case response time simulation tool",
+    "2026-11-24 web: qemu-devel patch CAN bus bitrate timing arbitration frame transmission delay can_bus",
+    "2026-11-24 web: CAN driver FIFO priority inversion abort transmit SJA1000 software priority queue worst-case response time measured",
+    "2026-11-24 web: devpost QNX CAN bus arbitration priority frames bus load QEMU timing driver",
+    "2026-11-24 web: QEMU CAN emulation 'no bit timing' instantaneous transmission arbitration not modelled virtual CAN timing accuracy",
+    "2026-11-24 web: qemu hw/net/can/can_sja1000.c can_sja1000_mem_write abort transmission command (no usable result; QEMU source not re-verified)",
+    "2026-11-24 corpus grep: CAN|SocketCAN|CAN-FD over /workspace/corpus (field_scan, saturation_map SUB-can, benchmarks, incumbents)",
+    "2026-11-24 corpus grep: arbitrat|bit-time|response-time|priority inversion|schedulab over field_scan.md (only trace-tooling entries, no CAN timing)",
+    "2026-11-24 memory grep: cand_1_03|CAN bus|bit-time (hit: S1 stage-3 notes only)",
+    "2026-11-24 web_fetch raw.githubusercontent QEMU can_sja1000.c - refused (URL not in prior context), so clm_s3s1_029/030 not independently re-verified"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T23:00:00Z",
+  "recode_diff_genes": 2,
+  "recode_note": "S6 recode differs from the generator on G4 (position) and G5 (window); my coding is used for the distance computation. G4: 'two communities that rarely meet' is contradicted by IFS_vHIL, where an emulator team added timed arbitration for exactly this reason, and by Tindell's blog speaking to driver authors - position is 'first on QEMU/QNX', not 'new bridge'. G5: not fresh - QEMU's CAN models predate 2026, Tindell's post is 2020 and Davis 2007; the cited DDK page quote (clm_s3s1_006) lists Char/UART, I2C, SPI, HID, Input, Network and NOT CAN, although stage-0 facts say the guide includes CAN, so the '2026-01 DDK CAN docs' window rests on an inconsistent citation. G1/G2/G3/G6/G7/G8 coded as the generator did.",
+  "saturation_check": "No hit. Top-5 clusters (safety supervisor/arbiter; trace/priority-inversion tooling; port/build linters; build-boot-run harness; medical monitors) do not match on G2 AND G3: candidate G2 is a QEMU device-model patch + driver + RTA, G3 is measured worst-case response vs analytic bound. Closest theme overlap is trace/priority-inversion tooling (G3 'PASS/FAIL deadline' shape) but its G2 is tracelogger->Perfetto analysis. SUB-can (2 members) is where it lives; it is not a top-5 cluster, so no advisory kill.",
+  "borderline_note": "Veto test 'core mechanism plus same stakes exist publicly': IFS_vHIL has the core timed-bus mechanism and a close stake (bus-load/priority problems untestable without a bench). By the fixed gene definition this is distance 2, so it does not trigger L2, but the Evidence Auditor should not accept the candidate's 'Nobody can catch it in emulation' without the qualifier 'in QEMU'.",
+  "claims_file": "/workspace/corpus/staging/stage4_cand_1_03.claims.jsonl"
+}

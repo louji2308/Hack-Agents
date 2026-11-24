@@ -1,0 +1,89 @@
+{
+  "id": "gn_s3-bit-fmeda-uart",
+  "source": "candidate",
+  "candidate": {
+    "id": "cand_gen1_s3_2",
+    "slug": "s3-bit-fmeda-uart",
+    "one_liner": "A serial DDK driver that grades itself. Avionics-style power-up, continuous and initiated built-in test (PBIT/CBIT/IBIT), with ISO 26262 diagnostic coverage measured rather than guessed, by injecting a thousand+ faults into a patched QEMU UART and auto-generating the FMEDA table.",
+    "origin": {"seat": "S3", "thread": "sthr_01T5KqTAUrC6gpV7n6uvQkrH", "diet": "event.json, fit_brief.md, diet/qnx_mechanisms.md", "seed": "analogy-first", "operator": "transplant", "parents": []},
+    "probe_flags": {"prior_violation": true, "bridge": false},
+    "prior_violation_note": "Breaks two hackathon conventions. (1) 'Demo the happy path': about two-thirds of the video shows the device failing on purpose, and the hero number is a failure-detection rate. (2) 'Stay inside the sponsor's platform': roughly a third of the code is a QEMU device-model patch (the fault injector), not QNX code. Why these judges might still favour it: QNX sells OS for Safety on ASIL D / SIL 3 / Class C certification. Measured diagnostic coverage with fault-injection evidence is exactly the work product their customers struggle to produce. The literature says DC is usually expert-estimated and fault simulation is the desired evidence. A VP of Engineering and product managers for safety products will read 'DC measured over N injections, with a confidence interval' as domain fluency, not as a missing happy path.",
+    "analogy_mapping": {
+      "avionics LRU with BIT": "driver plus device treated as a line-replaceable unit",
+      "PBIT (power-up)": "driver startup: register walking-ones, scratch-register test, MCR loopback round-trip, IRQ round-trip through InterruptAttachThread",
+      "CBIT (continuous)": "runtime monitors: TX-progress watchdog, LSR error-rate control chart, IRQ-rate band (storm guard), RX-timeout plausibility",
+      "IBIT (initiated)": "devctl / `cat /dev/ser1.bit` triggers the full test on demand",
+      "fault isolation to LRU/SRU": "verdict distinguishes device fault, driver fault and bus/line fault",
+      "FMEDA diagnostic coverage (semiconductor safety)": "campaign runner: per failure mode, detected over injected, with Clopper-Pearson interval, auto-filled FMEDA rows",
+      "safe state": "driver degrades (poll mode / TX inhibit), notifies HAM by pulse, or requests its own restart; the OS keeps running"
+    },
+    "analogy_breaks": [
+      "FMEDA DC is weighted by physical failure rates (FIT). QEMU faults are synthetic models of failure modes with no physics-derived rates, so we report per-mode DC and never compute PMHF or claim SPFM compliance.",
+      "Avionics BIT runs on hardware with dedicated test points. A 16550 offers few (loopback, scratch register), so some failure modes are honestly undetectable in software, and the table must show them as DC=0 rows."
+    ]
+  },
+  "genes": {
+    "G1_stakes": {
+      "value": "Safety integrators shipping QNX OS for Safety must show that hardware faults in every safety-relevant peripheral path are detected (ASIL D is commonly cited as SPFM >99%). Today driver-level diagnostics are ad hoc and DC numbers are expert-estimated. Without measured BIT, a stuck LSR bit, a dead THRE interrupt or an IRQ storm on a brake or steer ECU's serial link turns into silent data loss or a hung driver, and the assessor gets a guess instead of evidence.",
+      "evidence": ["clm_s3s3_022", "clm_s3s3_023", "clm_s3s3_036", "clm_s3s3_021"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "Two co-designed halves. (a) A DDK serial driver structured as a BIT machine: PBIT at attach, CBIT monitors on the interrupt thread and a POSIX-timer pulse, IBIT via devctl. Each detector maps to a named failure mode with a declared reaction (degrade, reset device, pulse HAM, self-restart). Abilities (PROCMGR_AID_INTERRUPT, I/O) are locked by secpol after init. (b) A QEMU 16550 fault injector controlled over QMP: per-register stuck-at bits, dropped/duplicated/late IRQs, IRQ storm, FIFO byte corruption, broken loopback, framing-error bursts. A host campaign runner injects faults at random points, collects the driver's BIT verdicts over a side channel, and computes per-mode DC with confidence intervals plus detection latency counted in bytes/IRQs. It emits an FMEDA-style table and compares against the stock serial driver.",
+      "class": "hardware",
+      "evidence": ["clm_s3s3_019", "clm_s3s3_020", "clm_s3s3_023", "clm_s3s3_033", "clm_s3s3_030", "clm_s3s3_050", "clm_s3s3_018"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "A measured diagnostic-coverage table: ≥1000 injections across ≥10 failure modes. Each row shows injected, detected, DC with 95% CI, median detection latency in bytes/IRQs, and the safe-state reaction taken. Baseline column: the same campaign against the stock driver. Fully reproducible from one script in QEMU. Counts are meaningful under emulation; no wall-clock.",
+      "type": "benchmark",
+      "evidence": ["clm_s3s3_023", "clm_s3s3_040", "clm_s3s3_050"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Without hardware, the team turns QEMU's weakness into the instrument: on silicon you cannot flip a UART register bit on command, but in QEMU you can, thousands of times, deterministically. QNX's process isolation makes the safe-state reaction honest, because the driver can kill and restart itself without taking the OS down. Few hackathon teams write the device model and the driver as a pair. The avionics-BIT plus FMEDA framing comes from outside the OS world.",
+      "evidence": ["clm_s3s3_031", "clm_s3s3_020", "clm_s3s3_021"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "Serial DDK published to everyone in Jan 2026. QNX OS for Safety 8.0 and the ASIL D vehicle platform push make safety evidence a live sales topic, and fault-simulation-based DC validation is current research (2026 arXiv).",
+      "date": "2026-01",
+      "evidence": ["clm_s3s3_002", "clm_s3s3_036", "clm_s3s3_023"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "Terminal. `faultctl inject lsr.stuck_bit=5`. Within a few bytes the driver log prints `CBIT FAIL: LSR.THRE stuck → TX inhibit, HAM notified`, and `cat /dev/ser1.bit` shows the verdict. Then `faultctl inject irq.storm`: the IRQ-rate band trips and the driver drops to poll mode while the shell stays responsive. Then the campaign runs: a heatmap fills, failure mode against detected, ending in the FMEDA table with DC per mode, including the honest DC=0 rows, next to the stock driver's column.",
+      "memory_token": "The driver that grades its own report card.",
+      "evidence": ["clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: a DDK driver, InterruptAttachThread, timers and pulses, HAM integration, secpol-locked abilities, a QEMU device patch. Design: three operator surfaces (log, /dev/ser1.bit, campaign report). Potential Impact: ISO 26262 / IEC 61508 evidence for QNX OS for Safety customers. Innovation: avionics BIT plus semiconductor FMEDA in a QNX driver, with DC measured. Bonus: Best Use of QNX-specific Technologies (real-time services, security policies, microkernel isolation).",
+      "rubric_lines": ["Technological Implementation", "Potential Impact", "Innovation & AI Creativity", "Design", "Best Use of QNX-specific Technologies"],
+      "sponsor": "QNX",
+      "evidence": ["clm_s3s3_046", "clm_s3s3_047", "clm_s3s3_048", "clm_s3s3_036"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: one DDK serial driver (16550) with PBIT/CBIT/IBIT and safe-state reactions; QMP fault-injector patch to QEMU's serial model; campaign runner plus FMEDA-table generator; baseline run against the stock driver; README mapping each failure mode to code. Stretch: the same BIT skeleton applied to a second device class.",
+      "not_build": ["any certification or SPFM/PMHF compliance claim", "FIT-rate modelling", "real hardware fault injection", "GUI beyond terminal plus static HTML report", "multiple device classes in core scope", "wall-clock detection-time claims"],
+      "evidence": ["clm_s3s3_038", "clm_s3s3_050", "clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G3's credibility depends on G2(b), the injector being outside the guest. If the driver also controlled the injection, judges would read the DC number as self-graded.",
+    "G1's ISO 26262 stakes only land if G8 refuses compliance claims. Overclaiming SPFM against these judges (who sell certified products) flips the safety framing from asset to liability.",
+    "The prior-violation bet (failure-heavy demo) relies on G6 opening with one crisp detect-and-react moment before the statistics."
+  ],
+  "ddk_framework": "Serial DDK (io-char framework for a 16550 driver; assumption clm_s3s3_038). QEMU patch to hw/char/serial.c for fault injection (assumption clm_s3s3_050).",
+  "qemu_cannot_prove": "Real failure-rate distributions (FIT) and therefore PMHF/SPFM. Analog and electrical faults (ESD, latch-up, marginal timing, baud-clock drift as physics). Detection latency in real time. Whether the injected fault models match how real UART silicon fails. Interaction with real-hardware bus errors."
+}

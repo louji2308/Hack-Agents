@@ -1,0 +1,99 @@
+{
+  "candidate": "cand_1_07",
+  "neighbors": [
+    {
+      "name": "Linux ptp_vmclock + vmclock-abi.h (vm_generation_counter + ACPI notification series, Dec 2025)",
+      "link": "https://lwn.net/Articles/1053075/",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "same", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "clm_s4_1_07_002: guest driver exposing /dev/vmclock0, vm_generation_counter, poll() notification, stated purpose 'recreate UUIDs, reseed entropy pools' on snapshot load. Same device, same ABI, same signal, same window; Linux, not QNX, no receipt/demo."
+    },
+    {
+      "name": "Firecracker snapshot-safety docs (random-for-clones.md, VMGenID, VMClock issue #5575)",
+      "link": "https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/random-for-clones.md",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "same", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 4,
+      "evidence": "clm_s4_1_07_003: hypervisor bumps generation signal on resume, guest notified, C annex reseeds /dev/random, VMClock snapshot-safety tracked Dec 2025 (issue 5575, https://github.com/firecracker-microvm/firecracker/issues/5575). Closest on mechanism + stakes + window; differs on OS (Linux), no QNX resmgr/pulse, no restore-twice demo in the doc itself. Highest distance found: 4 (one below the L2 kill line)."
+    },
+    {
+      "name": "AWS-LC PR #3418: vmclock backend for VM UBE detection",
+      "link": "https://github.com/aws/aws-lc/pull/3418",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "clm_s4_1_07_004: user-space library maps /dev/vmclock0, reads generation counter under the vmclock seqlock, reseeds DRBG on snapshot restore. The consumer half of candidate G2 (seqlock-correct read + reseed); no driver, no resmgr."
+    },
+    {
+      "name": "Linux sysgenid / vmgenid (Catangiu, LKML 2021) and Brooker arXiv 2102.12892",
+      "link": "https://lwn.net/Articles/844797/",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "same", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_07_005: /dev/sysgenid char device with mmap'd counter page, blocking read/poll notify, wait-for-watchers ioctl, vmgenid ACPI backend reseeding kernel entropy. Same driver design pattern with a different (older) hypervisor signal; paper arXiv https://arxiv.org/pdf/2102.12892."
+    },
+    {
+      "name": "intar-dev issue #334: identical-clone snapshots, VMGenID with/without clone comparison",
+      "link": "https://github.com/intar-dev/intar-dev/issues/334",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "same", "G4": "different", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "clm_s4_1_07_006: restores N clones from one snapshot and counts shared random values with vs without CONFIG_VMGENID (0/~530 vs 428-455/~512). Same kind of receipt (counts, with/without driver); uses stock Linux driver, not a new driver."
+    },
+    {
+      "name": "rust-random/rand #1843 + botan PR #6049 (QEMU snapshot restore measurement, vmclock counter as signal)",
+      "link": "https://github.com/rust-random/rand/issues/1843",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "same", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "clm_s4_1_07_007: measures two continuations of one QEMU snapshot, recommends reseed on Linux 7.0 /dev/vmclock0 vm_generation_counter change; also notes the root-only 0600 mode. Second link https://github.com/randombit/botan/pull/6049. Documentation/proposal, no driver."
+    },
+    {
+      "name": "QNX devr-virtio.so (virtio-rng feeding the QNX random service)",
+      "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/d/devr-virtio.so.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_07_008: shipped QNX paravirtual entropy driver into the random service; same feed point candidate would use, but no snapshot/generation signal, no clock. Shows QNX already has the entropy-injection seam; does not show anyone has the VMClock/generation consumer."
+    },
+    {
+      "name": "Patchbay (virtio I2C+SPI master drivers on the DDK, QEMU-only) and qnx-hostshare (virtio-9p resmgr) - this hackathon's field",
+      "link": "https://github.com/Marc-Dvci/Patchbay",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "clm_s4_1_07_009: nearest same-hackathon entries share only 'DDK/resmgr driver for a QEMU-only paravirtual device, so no hardware gap' (G2/G4/G7/G8 style); none touches clocks, RNG or snapshots. Second link https://github.com/Mizzen-Studios/qnx-hostshare. Saturation: no hit (clm_s4_1_07_010)."
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "Nothing public turned up that does this on QNX: Linux (ptp_vmclock, sysgenid), Firecracker and AWS-LC already implement the same VMClock-generation-signal-to-reseed mechanism for the same clone-safety stakes in the same Dec-2025 window (nearest: Firecracker, distance 4), so what cand_1_07 adds is only the QNX transplant - a DDK resmgr + pulse notification + /dev/random reseed hook and a QNX restore-twice receipt - and that 'first on QNX' claim rests on absence of evidence plus the unresolved risk that QEMU 10.2.2 vmclock lacks the generation counter.",
+  "contamination_flag": true,
+  "contamination_note": "Idea was generated 'paper-first' from the Dec-2025 Linux patch series; its mechanism, stakes and even the with/without-driver clone receipt are published on Linux, so the answer was readily known. Only the QNX port is unseen.",
+  "saturation_hit": false,
+  "saturation_note": "G2 (vmclock resmgr + seqlock + reseed + pulse) and G3 (restore twice, compare random values) match no top-5 cluster example genes (S3, S1, S2, S5, S4); nearest theme cluster is S8 drivers at rank 7. clm_s4_1_07_010.",
+  "recode_diff_genes": 0,
+  "recode_note": "Recoded G1-G8 independently from the one_liner and G2 text; all eight match the generator's coding in substance (G4 'no hardware gap / first QNX driver' and G7 'cloud-snapshot idea transplanted to RTOS' read the same way). Generator's coding used for distance. Caveat not affecting distance: G2/G3 name vm_generation_counter although QEMU 10.2.2 vmclock exposes only disruption_marker (clm_s4_1_07_011), and disruption_marker also fires on live migration.",
+  "fast_answer": false,
+  "queries_run": [
+    "2026-11-24 memory grep: vmclock|vmgenid across /mnt/memory -> s3_s2_verified_facts.md only (QEMU -device vmclock facts)",
+    "2026-11-24 web: 'VMClock QNX driver' -> LWN ptp_vmclock patches; QNX DDK docs; no QNX vmclock",
+    "2026-11-24 web: 'vmclock vmgenid snapshot restore clone-safe RNG reseed driver' -> rand#1843, Firecracker snapshot docs, botan#6049, LWN sysgenid, mvmd#56, intar#334, OSv#1461, random-for-clones.md",
+    "2026-11-24 web: 'QNX vmgenid OR vmclock guest snapshot random reseed hypervisor' -> intar#330/#334, mvmd#56, tinylabscom/mvm#3378, kubeswift#870, Cloud Hypervisor v54 (all Linux; no QNX)",
+    "2026-11-24 web: 'QNX hackathon devpost snapshot clone entropy random clock paravirtual driver QEMU' -> qnx.devpost.com rules, devr-virtio.so doc, other hackathon repos (none about snapshot/clock drivers)",
+    "2026-11-24 web: 'VMClock specification github amazon vmclock-abi hypervisor-clock device' -> aws/clock-bound, LWN vmclock, Firecracker #5575, aws-lc PR #3418, microsoft/nvx#1009",
+    "2026-11-24 web: 'QEMU vmclock device -device vmclock disruption_marker vm_generation_counter 10.2' -> no QEMU primary source found (only LXD vmgenid #11449); relied on candidate's clm_s3s2_036",
+    "2026-11-24 web: 'github qnx vmclock OR vmgenid OR generation counter QNX 8.0 resource manager snapshot' -> LWN vmclock, helios#572 (Rust OS reads QEMU vmgenid), Proxmox vmgenid docs, vmgenid-test; no QNX",
+    "2026-11-24 web: 'sysgenid vmgenid driver FreeBSD OR OpenBSD OR Zephyr OR seL4 OR Windows snapshot reseed' -> Brooker arXiv 2102.12892, cloud-hypervisor v54, no RTOS/QNX driver",
+    "2026-11-24 grep /workspace/corpus/field_scan.md for vmclock|vmgenid|snapshot|savevm|loadvm|clone and for virtio/rng/entropy/random/hypervisor -> no overlap; Patchbay, HostShare, passerelle, toile are nearest QEMU-device drivers",
+    "2026-11-24 grep /workspace/corpus/saturation_map.json clusters (top-5 ids/names/G2/G3 example genes) -> no G2+G3 match",
+    "2026-11-24 grep /workspace/corpus (benchmarks, genomes, incumbents) for vmclock|vm_gen|snapshot|entropy|reseed|rtc -> only agamotto.md savevm/loadvm remark; no past QNX winner on this",
+    "2026-11-24 read /workspace/state/claims.jsonl clm_s3s2_033-042 (candidate's cited claims)"
+  ],
+  "neighbors_current_field": 1,
+  "neighbors_past_winners": 0,
+  "neighbors_papers_products_repos": 6,
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T23:00:00Z"
+}

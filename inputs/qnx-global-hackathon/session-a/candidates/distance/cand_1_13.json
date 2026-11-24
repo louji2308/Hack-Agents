@@ -1,0 +1,114 @@
+{
+  "candidate": "cand_1_13",
+  "neighbors": [
+    {
+      "name": "[internal sibling, unpublished] cand_0_02 Hardware root of trust (TPM 2.0), QEMU-only form (gn_cand_0_02, S5-coded, unaudited)",
+      "link": "/workspace/candidates/02-hardware-root-of-trust.md",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "same", "G7": "same", "G8": "adjacent"},
+      "clone_distance": 4,
+      "evidence": "Same stack skeleton (boot-time PCR extend + event log, TIS resmgr over swtpm, host quote verifier, secpol) and the same demo moment (flip one byte -> verifier FAIL). 1_13 adds TCG TAB/RM semantics (per-OCB virtual handles, kill -9 flush) and command-class secpol gating, where 0_02 only has 'secpol so only named processes reach the TPM'. Borderline: coding G2 as 'same' would make this 5. This is a dedup/sibling issue inside the team's own pool, not public prior art."
+    },
+    {
+      "name": "wolfSSL wolfTPM (QNX listed as supported platform; TIS over MMIO; fwTPM; attestation examples; CRA SBOM)",
+      "link": "https://github.com/wolfSSL/wolfTPM",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "A shipping TPM 2.0 library that lists QNX and does TIS-MMIO and attestation examples, so 'the only QNX TPM 2.0 stack' is false as worded. It is a userspace library with direct access: no resource manager, no multiplexing, no secpol gate, no startup-time measurement found (not verified by reading its QNX HAL)."
+    },
+    {
+      "name": "tpm2-software tpm2-abrmd + Linux in-kernel RM (/dev/tpmrm0)",
+      "link": "https://github.com/tpm2-software/tpm2-abrmd",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 1,
+      "evidence": "The TAB/RM layer (per-connection isolation of objects and sessions, context swap, user-space RM for OSes without an in-kernel RM) is exactly 1_13's layer 2 on Linux. The delta is the QNX-native resmgr/OCB form and the secpol command gate. The README names FreeBSD as an OS needing a user-space RM, so the gap is an OS port, not a new idea."
+    },
+    {
+      "name": "go-tpm2 (devtpm + tis/crb MMIO transports + attest quote node + swtpm validate)",
+      "link": "https://github.com/go-tpm2/devtpm",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 1,
+      "evidence": "Linux-only Go stack with TIS/CRB MMIO transports, a remote-attestation quote node and swtpm validation; shows the quote-plus-swtpm receipt pattern is routine. No QNX, no startup measurement, no policy gate."
+    },
+    {
+      "name": "Fraunhofer-AISEC measured-boot-tools (event-log parsing, PCR replay/precompute)",
+      "link": "https://github.com/Fraunhofer-AISEC/measured-boot-tools",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Host-side tools that precompute golden PCR values and parse event logs against PCRs: the verifier half of 1_13 (event-log replay equals quote) already exists for Linux. Also TPMSpy (arXiv 2609.05011) validates measured boot by event-log reconstruction."
+    },
+    {
+      "name": "QSplintNX (QNX Global Hackathon 2026, Automotive): secpol-gated interposing resource manager that inspects devctl codes",
+      "link": "https://github.com/Mariana-Codebase/qsplintnx",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Same QNX trick as 1_13 layer 3 in this hackathon's field: a broker resmgr owns the path, secpol grants channel connect only to the broker, and each message is judged by devctl code. Generic driver virtual patching, not TPM. Shows 'secpol-gated resmgr broker' is already a visible pattern in the field."
+    },
+    {
+      "name": "[internal sibling, unpublished] cand_1_02 Measure-later boot (TPM off the camera path)",
+      "link": "/workspace/candidates/genomes/gn_cand_1_02.json",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Startup measurement hook + TIS resmgr + host verifier with PASS/FAIL on a flipped IFS byte; differs by the timing/priority-queue angle and no per-OCB session isolation. Genes read from self-coded generator genome (unaudited)."
+    },
+    {
+      "name": "[internal sibling, unpublished] cand_1_05 TPM TIS + TLA+ client-death model",
+      "link": "/workspace/candidates/genomes/gn_cand_1_05.json",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "TIS resmgr with per-OCB state and kill -9 client death, but the receipt is a TLA+ counterexample plus a trace validator; overlaps 1_13's kill -9 receipt (c) and layer 2. Genes read from self-coded generator genome (unaudited)."
+    },
+    {
+      "name": "QNX 8.0 Secure boot (QNX-documented verified-boot chain to the IFS)",
+      "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secure_boot.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "QNX's own boot-integrity story is verify-then-execute signing up to the IFS, no TPM/PCR measurement found in that page. Context for the 'why TPM' pitch, not a clone."
+    },
+    {
+      "name": "MD-Confirm RTOS (QNX hackathon 2026 field; Ed25519 frame attestation, lists TPM only as a feature)",
+      "link": "https://github.com/CenterDigitalTrust/MD-Confirm-RTOS",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 0,
+      "evidence": "Field-scan row for direction 02 names it as attestation-adjacent with no TPM driver (from field_scan.md, not re-fetched)."
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "Every layer exists separately (wolfTPM gives QNX userspace TIS access, tpm2-abrmd/kernel RM gives per-connection TPM isolation on Linux, Linux tools replay event logs against quotes, QSplintNX shows secpol-gated broker resmgrs on QNX), and the team's own cand_0_02 already specifies the startup-PCR-extend + TIS resmgr + verifier + secpol skeleton (distance 4). What none of them does, as far as found, is the QNX-native join: a startup-time (pre-kernel) measurement, an OCB-per-open TAB/RM with kill -9 handle flush, and per-TPM-command-class secpol gating on one swtpm; the one-liner's 'only QNX TPM 2.0 stack' is not supportable.",
+  "contamination_flag": true,
+  "contamination_note": "TPM measured boot + RM broker is textbook and was converged on independently by the team's supplied direction 02 and sibling generator candidates 1_02/1_05, so the idea is likely known to models; novelty rests only on the QNX-native combination and absence from the visible field (absence is not evidence).",
+  "saturation": {
+    "hit": false,
+    "note": "G2 (TIS resmgr + startup PCR extend + TAB/RM + secpol command gate) and G3 (ATTEST OK/FAIL replay, handle-leak counts, policy denial) do not match the example G2/G3 of any top-5 cluster in saturation_map.json (1 safety supervisors/watchdogs, 2 timing/trace analysers, 3 host-side linters/auditors, 4 QEMU harness/MCP, 5 medical monitors). Only theme overlaps: cluster 1's G2 mentions 'secpol, resmgr' gates but its G3 is injected-fault/latency counts; cluster 3 includes secpol linters but is host-side static analysis. TPM is not in the top-5 and field_scan.md lists TPM/attestation driver as empty in the visible field (search-based)."
+  },
+  "recode": {
+    "diff_genes": 0,
+    "note": "Recoded G1-G8 from the one_liner and G2 text; all eight agree in substance with the generator. Wording flaws, not coding differences: the one-liner's 'only QNX TPM 2.0 stack' and G1's 'no QNX-shipped equivalent (unverified)' are overclaims given wolfTPM's QNX support and tpm2-tss's QNX build fixes. Generator coding used for distance."
+  },
+  "queries_run": [
+    "2026-11-24 corpus grep (tpm|secpol|measured boot|attest) over /workspace/corpus (benchmarks, genomes, incumbents, field_scan, saturation_map): no past QNX winner or genome mentions TPM; field_scan row 02 'none'; incumbents only qemu-emulated-devices.md and oa-tc6-lan865x.md",
+    "2026-11-24 read saturation_map.json top-5 clusters (rank 1-5 names + example G2/G3 genes)",
+    "2026-11-24 read cand_0_02 direction and gn_cand_0_02; gn_cand_1_02 and gn_cand_1_05 values (internal TPM siblings)",
+    "2026-11-24 web: 'QNX TPM 2.0 driver resource manager /dev/tpm' -> wolfTPM, tpm2-abrmd, go-tpm2 devtpm, Linux in-kernel RM",
+    "2026-11-24 web: 'QNX hackathon TPM measured boot attestation Devpost' -> no TPM/QNX entry; only generic hackathon repos and TPMSpy arXiv 2609.05011",
+    "2026-11-24 web: 'github QNX tpm2-tss tpm2-abrmd port QNX Neutrino' -> tpm2-tss-engine release note 'Fix QNX build issues'; tpm2-abrmd README",
+    "2026-11-24 web: 'QNX 8.0 hackathon github tpm swtpm attestation resource manager secpol' -> no TPM repo; QSplintNX, resmgr-kit, SafePulse, Blueprint (secpol/resmgr neighbors)",
+    "2026-11-24 web: 'QNX trusted boot measured boot TPM PCR startup IFS' -> QNX 8.0/7.0 secure boot docs (verify-then-execute), Fraunhofer measured-boot-tools",
+    "2026-11-24 web: 'microkernel TPM 2.0 driver resource manager access broker Genode seL4 Redox TPM server' -> only tpm2-abrmd forks (no microkernel TPM RM surfaced; shallow)",
+    "2026-11-24 grep field_scan.md for PCR|measured|attestation|root of trust|quote|tpm -> no TPM driver entry; MD-Confirm, qnx-cbom, funes adjacent only",
+    "2026-11-24 grep L1_screen_S7.md for TPM -> L1 rated cand_1_13 AT-RISK (M), same class as 0_02/1_02",
+    "Not searched (budget): Devpost gallery full-text re-search, QNX Software Center package list, QNX Foundry27/GitHub qnx org, seL4/Genode TPM servers in depth, Keylime"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T23:00:00Z"
+}

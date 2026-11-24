@@ -1,0 +1,93 @@
+{
+  "candidate": "cand_0_04",
+  "verdict": "exists",
+  "delta_statement": "Nothing public does all of it at once, but the pieces exist: dev-can-linux already runs Linux CAN driver source as a QNX 8.0 resmgr process tested under QEMU, CANopy (this hackathon) already kills and restarts it with a byte-exact receipt, and io-sock/Genode DDE/rump/Haiku cover the FreeBSD/Linux/NetBSD-source reuse idea. What the candidate would add is a general, multi-class shim (beyond CAN and beyond io-sock), one-driver-per-process with secpol, a conformance-test run, and a native-vs-foreign performance comparison; the 'zero lines changed' edge over QNX's 'few to no changes' is thin.",
+  "contamination_flag": true,
+  "neighbors": [
+    {
+      "name": "CANopy (Mizzen-Studios/canopy-qnx) - Devpost, QNX Global Hackathon 2026",
+      "link": "https://devpost.com/software/canopy-a-qnx-8-0-incident-recorder-for-can-driver-crashes",
+      "kind": "gallery",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "same", "G7": "same", "G8": "same"},
+      "clone_distance": 5
+    },
+    {
+      "name": "dev-can-linux (Deniz-Eren): Linux CAN drivers ported to QNX 7.1/8.0",
+      "link": "https://github.com/Deniz-Eren/dev-can-linux",
+      "kind": "repo",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 4
+    },
+    {
+      "name": "qshim (Class-now) + QSplintNX (Mariana-Codebase): resmgr in front of an unmodified QNX driver",
+      "link": "https://github.com/Mariana-Codebase/qsplintnx",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 3
+    },
+    {
+      "name": "QNX io-sock FreeBSD-driver reuse (Network DDK, ure sample, devs-*.so)",
+      "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/native_drvr.html",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 2
+    },
+    {
+      "name": "Genode DDE-Linux (dde_linux): Linux drivers as isolated user-level components",
+      "link": "https://www.osnews.com/story/144494/genode-os-framework-26-02-released/",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2
+    },
+    {
+      "name": "NetBSD rump kernels (Kantee): unmodified NetBSD drivers as userspace services",
+      "link": "https://github.com/rumpkernel/wiki/wiki/Platforms",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 2
+    },
+    {
+      "name": "Haiku FreeBSD network-driver compatibility layer (+ LinuxKPI_HaikuOS)",
+      "link": "https://github.com/haiku/website/blob/master/content/about/faq.md",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2
+    },
+    {
+      "name": "QNX devnp-shim.so (io-net drivers under io-pkt, binary shim, native-perf comparison)",
+      "link": "http://www.qnx.com/developers/docs/qnxcar2/topic/com.qnx.doc.core_networking.porting/topic/porting_drivers_Shim.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1
+    }
+  ],
+  "queries_run": [
+    "2026-11-24 | read: candidate json, genome gn_cand_0_04, supplied text 04-*.md, claims clm_s5s0_0047/0041/0048 and clm_s1ht6_039/040/041/042/043/044/045 in /workspace/state/claims.jsonl",
+    "2026-11-24 | read: /workspace/corpus/field_scan.md row 04 and S7/S8 entries (CANopy, qshim, QSplintNX, EtherQ, Patchbay); grep field_scan for shim|foreign|FreeBSD|Linux driver",
+    "2026-11-24 | read: /workspace/corpus/saturation_map.json (top-5 S3,S1,S2,S5,S4 example genes; S8, SUB-restart, SUB-can) for the G2+G3 saturation test",
+    "2026-11-24 | grep: /workspace/corpus (benchmarks, genomes, incumbents) and /mnt/session/uploads/winner_benchmarks.md for shim|io-sock|foreign|FreeBSD|Linux driver|unmodified -> no past-winner neighbor (shadow drivers, SymDrive are tier-1 context only)",
+    "2026-11-24 | web_search: 'dev-can-linux QNX gitlab Linux CAN drivers shim' -> dev-can-linux, devnp-shim, qnx-ctucanfd, QNX shim-file porting guide",
+    "2026-11-24 | web_search: 'Genode DDE Linux device driver environment unmodified drivers user-level' -> dde_linux, DDE-Linux 6.18 (Genode 26.02)",
+    "2026-11-24 | web_search: 'Haiku FreeBSD compatibility layer network drivers unmodified' -> Haiku freebsd_network, LinuxKPI_HaikuOS, QEMU tests",
+    "2026-11-24 | web_search: 'QNX hackathon 2026 Linux driver compatibility layer QNX 8.0 resource manager port Linux driver' -> QSplintNX, qnx-hotswap, resfuzz, resmgr-kit, qnx-ctucanfd; no new foreign-source shim entry found",
+    "2026-11-24 | web_fetch: https://github.com/Deniz-Eren/dev-can-linux -> too_many_requests (README read via search snippets instead)",
+    "2026-11-24 | web_search: 'QNX Global Hackathon FreeBSD driver io-sock port unmodified driver devpost' -> QNX io-sock guide, ure sample, 8.0.1 release notes (FreeBSD 13.3)",
+    "2026-11-24 | web_search: 'QNX io-sock driver porting guide FreeBSD driver io-sock network DDK' -> 'few to no code changes', devs-*.so loading, DMA shutdown handler text",
+    "2026-11-24 | web_search: 'dev-can-linux Deniz-Eren Linux Kernel harmonized drivers unmodified source abstraction QNX' -> confirmed supported-hardware list, per-Linux-version builds",
+    "2026-11-24 | web_search: 'NetBSD rump kernel drivers userspace MINIX 3 reuse unmodified drivers restart' -> rump kernels (100% unmodified drivers), DDEKit/Hurd, Wikipedia anykernel",
+    "2026-11-24 | web_search: 'LinuxKPI QNX OR Linux driver QNX shim userspace unmodified Linux kernel driver Neutrino' -> QNX user-space driver doc, devnp-shim, no QNX LinuxKPI project found (absence is search-based)"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T23:30:00Z",
+  "saturation": {
+    "hit": false,
+    "note": "G2 (API shim + resmgr + one driver per process + secpol/restart + conformance tests) and G3 (zero lines changed; native-vs-foreign perf; crash-restart) do not both match any top-5 cluster (S3, S1, S2, S5, S4) example genes. Partial overlap only with S8 (rank 7) and SUB-restart, neither in the top 5. Advisory only."
+  },
+  "recode_note": "CANopy's 5 is driven by context genes (G5 window, G7 fit, G8 QEMU, G6 kill-the-driver demo) while the core genes differ (G1 different, G2/G3 adjacent). Recoding G6 from same to adjacent gives 3 same + 3 adjacent = 4. The nearest core-mechanism neighbor, dev-can-linux, is 4; recoding its G2 to same gives 5. Verdict 'exists' also rests on the veto's second prong (core mechanism + same stakes public: dev-can-linux, G1 same), so the Evidence Auditor should recode CANopy G2/G3/G6/G7 and dev-can-linux G2/G3 independently.",
+  "load_bearing_claims": [
+    "clm_s4_0_04_001", "clm_s4_0_04_003", "clm_s4_0_04_004", "clm_s4_0_04_005", "clm_s4_0_04_006", "clm_s4_0_04_013", "clm_s4_0_04_014", "clm_s4_0_04_017"
+  ],
+  "claims_path": "/workspace/corpus/staging/stage4_cand_0_04.claims.jsonl",
+  "candidate_claims_checked": "Candidate's 'no shim in field' (clm_s1ht6_039) holds only within the 171-entry field; dev-can-linux exists outside it. 'io-sock on FreeBSD 13.2' is dated (13.3 in 8.0.1, FreeBSD 14.4 man pages cited in 8.0 docs). 'Zero lines changed is stronger than QNX minimal changes': QNX docs say 'few to no code changes', so the edge is thin."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "gn_s3-aps-driver-pair",
+  "source": "candidate",
+  "candidate": {
+    "id": "cand_gen1_s3_1",
+    "slug": "s3-aps-driver-pair",
+    "one_liner": "A QNX driver pair with telecom-grade 1+1 protection switching: kill or hot-upgrade the working driver mid-stream and every open client fd survives. No request is lost or done twice, because the standby checks in-flight work against the device's own completion ledger.",
+    "origin": {"seat": "S3", "thread": "sthr_01T5KqTAUrC6gpV7n6uvQkrH", "diet": "event.json, fit_brief.md, diet/qnx_mechanisms.md", "seed": "analogy-first", "operator": "bridge", "parents": []},
+    "probe_flags": {"prior_violation": false, "bridge": true},
+    "bridge_abc": "A = telecom transmission: SONET/SDH 1+1 APS / SNCP (head-end bridge sends on working and protection paths, tail-end selector picks the healthy one, switch target <50 ms). B = Tandem NonStop process pairs on a message-based OS: the primary sends checkpoint messages to the backup, which takes over with no transaction lost. This turns hardware path protection into software process protection over messages. C = QNX DDK driver run as a working/protection process pair behind a tiny selector resource manager that owns the pathname and all client OCBs. Requests are checkpointed by MsgSend, and the protection driver warm-attaches and reconciles in-flight requests against the device-written virtio used-ring index.",
+    "analogy_mapping": {
+      "working fibre / protection fibre": "working driver process / protection driver process (same DDK binary, or v1/v2 during upgrade)",
+      "head-end bridge": "selector forwards each client request to the working driver and checkpoints it to the protection driver (Tandem checkpoint message = QNX MsgSend)",
+      "tail-end selector": "selector resmgr that owns /dev/<x> and all client OCBs, so clients never see the switch",
+      "signal fail / signal degrade": "working process death (connection/server-death notification), heartbeat miss, driver self-test failure",
+      "APS commands (lockout of protection, forced switch, manual switch, revertive/non-revertive)": "devctl commands on /dev/<x>.aps, exposed by an `apsctl` craft-interface CLI",
+      "Tandem 'no transaction lost'": "exactly-once completion against the device ledger (virtio used idx: device-written, monotonic)"
+    },
+    "analogy_breaks": [
+      "SONET bridges live traffic onto BOTH paths. A device is single-ported (one register set), so only the working driver may touch hardware. We bridge request state, not device I/O, and the protection side must warm-attach (map rings, no device reset) at switchover.",
+      "Tandem pairs had no single point of failure. Our selector is a SPOF, made acceptable by keeping it tiny (no device code, a few hundred lines) and by the QNX argument that a small trusted component plus a large untrusted one beats one large trusted one.",
+      "Exactly-once needs a device-side completion ledger. Devices without one (plain 16550) degrade to at-least-once with idempotency tags, and the demo shows this honestly as a second mode."
+    ]
+  },
+  "genes": {
+    "G1_stakes": {
+      "value": "In fail-operational QNX systems (SDV zonal controllers, robot joints, infusion pumps), driver fault isolation saves the OS but not the transaction. When a driver dies and HAM or a supervisor restarts it, every open client fd breaks and queued requests vanish: the public QNX 8.0 CAN FD driver documents that frames in the dead driver's queues are lost. The client cannot tell whether its last command reached the device, so it either drops it or repeats it. That means a lost or duplicated actuator command, and every OTA driver update needs downtime.",
+      "evidence": ["clm_s3s3_003", "clm_s3s3_031", "clm_s3s3_014", "clm_s3s3_015", "clm_s3s3_036"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "A selector resmgr attaches the public path (secpol_resmgr_attach) and holds all client OCBs. Two instances of a DDK-built serial driver (front end for virtio-console, or 16550 in fallback mode) attach hidden paths, and only the working one maps the device. Each client _IO_WRITE/_IO_DEVCTL gets a sequence number and is checkpointed by synchronous MsgSend to the protection instance before the working instance issues it (the head-end bridge; the send-blocked state gives an ordering barrier for free). When the working driver dies (death notification or heartbeat), the selector switches. The protection driver warm-attaches to the already-initialised virtqueues without resetting the device, reads the device-written used idx, and settles each in-flight request: completed means reply success from the ledger, not completed means re-issue. It also re-arms the interrupt thread (InterruptAttachThread). The same path, run as a manual switch, gives zero-downtime binary upgrade from v1 to v2. Telco APS states (lockout/forced/manual, revertive or not) are exposed through devctl.",
+      "class": "systems",
+      "evidence": ["clm_s3s3_004", "clm_s3s3_005", "clm_s3s3_006", "clm_s3s3_007", "clm_s3s3_008", "clm_s3s3_009", "clm_s3s3_010", "clm_s3s3_016", "clm_s3s3_017", "clm_s3s3_032", "clm_s3s3_033", "clm_s3s3_035", "clm_s3s3_039"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Fault campaign in QEMU: N≥1000 `kill -9` of the working driver at random points, plus 50 live v1→v2 upgrades, under a client workload of sequence-numbered requests. A host-side chardev/virtio backend log is an independent witness of what reached the 'wire'. Reported per run: client-visible errors, lost requests, duplicates. Baseline is the same driver under plain HAM restart. Target: APS 0/0/0 against non-zero baseline counts, all from counts, never wall-clock. Checkpoint overhead is reported as messages per request, not microseconds.",
+      "type": "benchmark",
+      "evidence": ["clm_s3s3_003", "clm_s3s3_037", "clm_s3s3_040", "clm_s3s3_008"],
+      "transferability": 0.7,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Only a message-passing microkernel makes the bridge almost free. All driver I/O is already an explicit message (the precondition shadow drivers needed kernel surgery to get in Linux), the pathname space lets a stable server front a replaceable one, and synchronous send gives ordered checkpoints. Prior art differs on the property that matters: Swift's shadow drivers restart and replay inside a monolithic kernel, with ~5 s of hardware re-probing on live update. MINIX 3 restarts without client rebinding. The ctucanfd QNX driver restarts and loses queued frames. None reconciles against a device-side ledger for exactly-once. A T3 team can carry resmgr, virtqueue and fault-campaign depth.",
+      "evidence": ["clm_s3s3_011", "clm_s3s3_012", "clm_s3s3_013", "clm_s3s3_014", "clm_s3s3_045", "clm_s3s3_003", "clm_s3s3_042"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "QNX opened its DDKs and driver-writing guide to everyone in Jan 2026. QNX 8.0 moved drivers to secpol_resmgr_attach and interrupt threads. The first public QNX-on-QEMU DDK drivers rely on restart-and-lose recovery, so the gap is visible now and judges have a reference point.",
+      "date": "2026-01",
+      "evidence": ["clm_s3s3_002", "clm_s3s3_005", "clm_s3s3_033", "clm_s3s3_003"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "Split screen. Left: a client streams numbered actuator commands through /dev/vcon0. Right: the host-side witness log and an `apsctl status` panel (WORKING=A, PROTECTION=B, SF count). Presenter runs a loop that kill -9's the working driver 20 times in a row, then does a live v1→v2 binary upgrade with `apsctl manual-switch`. Counters stay at lost=0, dup=0, client errors=0, and the witness sequence has no gaps. Cut to the same run under plain HAM restart: EBADF errors and red gaps in the witness log. End card: the 1000-kill campaign table.",
+      "memory_token": "Kill it twenty times, lose nothing.",
+      "evidence": ["clm_s3s3_040", "clm_s3s3_037"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: resmgr selector, MsgSend checkpoints, death notification, InterruptAttachThread, secpol, a DDK serial driver, virtqueue warm attach. Design: a telco-style craft CLI (`apsctl`), and failure states made visible. Potential Impact: fail-operational SDV/robotics, OTA driver updates with no downtime, and why QNX (message passing plus pathname space is the mechanism). Innovation: telecom APS and Tandem pairs never before transplanted into a microkernel driver with ledger reconciliation. Bonus fit: Best Use of QNX-specific Technologies (message passing, resource managers, microkernel architecture, security policies).",
+      "rubric_lines": ["Technological Implementation", "Design", "Potential Impact", "Innovation & AI Creativity", "Best Use of QNX-specific Technologies"],
+      "sponsor": "QNX",
+      "evidence": ["clm_s3s3_046", "clm_s3s3_047", "clm_s3s3_048", "clm_s3s3_036"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: (1) selector resmgr; (2) one DDK-built serial driver binary that can run as working or protection; (3) checkpoint protocol plus warm-attach and ledger reconciliation for virtio-console, with an at-least-once fallback for 16550; (4) apsctl CLI; (5) fault-campaign harness and host witness; (6) README mapping each claim to files. Stretch: the protection driver runs its own health self-test before accepting a switch.",
+      "not_build": ["1:N or N+1 protection groups", "cross-node pairs over Qnet", "network drivers inside io-sock", "web dashboard (terminal UI only)", "hypervisor-based redundancy", "any wall-clock switchover-time claim"],
+      "evidence": ["clm_s3s3_042", "clm_s3s3_038", "clm_s3s3_040"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G2 exactly-once only works with a device that keeps a completion ledger (virtio used idx). With a plain 16550 the G3 'dup=0' claim degrades to at-least-once, so G3 and the device choice in G8 are coupled.",
+    "G4's distance from shadow drivers and MINIX RS depends on G2's ledger reconciliation and client-fd survival. Drop either and the candidate collapses to 'HAM restart', which is a QNX sample.",
+    "G6's emotional beat (20 kills, zero loss) needs G3's independent host-side witness, or judges see only the guest's own self-report."
+  ],
+  "ddk_framework": "Serial DDK (io-char framework, assumption clm_s3s3_038) for the driver binary. The selector is a plain iofunc/dispatch resource manager.",
+  "qemu_cannot_prove": "Switchover time in µs/ms (so no '<50 ms' claim). Behaviour of real silicon devices without a device-side ledger, or with DMA in flight at the moment of death. Electrical effects of a half-completed register write sequence. SMP race windows at real core speeds. Whether the checkpoint overhead fits a real control-loop budget."
+}

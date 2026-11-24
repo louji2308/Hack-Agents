@@ -1,0 +1,109 @@
+{
+ "candidate": "cand_1_08",
+ "neighbors": [
+  {
+   "name": "deadline-ci (vinit1009) - QNX 8.0 QEMU -icount deterministic timing CI",
+   "link": "https://github.com/vinit1009/deadline-ci",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "Current-field entry (Developer Tooling). Boots QNX 8.0 in QEMU with -icount shift=0,sleep=off; two boots agree within 0.5 us at p99; reports emulated-time numbers, pass/fail budgets. Same 'honest emulated time' stance and same icount lever on QNX as G5/G4 claim nobody has used. Differs: host trace checker, no watchdog/supervisor, no PI on/off table, no record/replay, no icount-of-bite. clm_s4_1_08_001/002"
+  },
+  {
+   "name": "siege-qnx (Siddhartha20242) - QNX 8.0 isolation stress, PINV none|inherit, supervisor restart",
+   "link": "https://github.com/Siddhartha20242/siege-qnx",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "Current-field. Priority-inversion scenario with PINV=none|inherit, scenario x profile result table (15 runs, 95% intervals), supervisor that restarts the detector, sieged resmgr /dev/siege, QEMU. Statistical wall-clock evidence instead of logical-time replay; no hardware watchdog. clm_s4_1_08_003"
+  },
+  {
+   "name": "kevscope (Aschenbath) - QNX .kev priority-inversion finder, rtdemo bad/good via _NTO_CHF_FIXED_PRIORITY",
+   "link": "https://github.com/Aschenbath/kevscope",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "Current-field (Dev Tooling; a second kevscope by Khozhijon also exists). Already uses the exact QNX lever: channel with _NTO_CHF_FIXED_PRIORITY = PI off vs on, measured on QNX 8.0 QEMU (55/300 over budget vs 0). Before/after PI demo is the same demo beat as cand_1_08 G6. Host-side analyzer; ms numbers; no watchdog. clm_s4_1_08_004"
+  },
+  {
+   "name": "qnx-trace-studio (puranikyashaswin) - lo/hog/hi PI on/off scenario + QEMU CI check",
+   "link": "https://github.com/puranikyashaswin/qnx-trace-studio",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "Current-field. Same low(10)/mid-hog(20)/high(30) three-priority scenario with ts_psrv channel with or without _NTO_CHF_FIXED_PRIORITY, QNX 8.0 QEMU x86_64 and aarch64 TCG, ci_qemu_check.sh gate. Analyzer, no watchdog, no icount. Siblings: qnx-trace-lens, qnx-pulse-studio, DeadlineLens, kevlint, QNX-PulseScope all show PI off/on inversions. clm_s4_1_08_005"
+  },
+  {
+   "name": "Sentinel - deadline supervision for QNX 8.0 (This-HW/sentinel-qnx-2026)",
+   "link": "https://github.com/This-HW/sentinel-qnx-2026",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "Current-field, saturation cluster S3. /dev/sentinel resmgr, deadline timers via SIGEV_PULSE, latched SAFE-STOP, CRC event log, QEMU. Supervisor engine overlaps G2's supervision half; no hardware-watchdog kick, no PI harness, no icount. Peers in cluster S3: Latewatch, infrasentinel-rt, qnx-healthwatch, mini-ecu, qsentry, Deterministic Edge Watchdog. clm_s4_1_08_006/007"
+  },
+  {
+   "name": "BitFlippers - Automotive ECU Watchdog & Recovery (QNX India 2026 finalist)",
+   "link": "https://github.com/MANYA-M005/Automotive-ECU-Watchdog-Recovery-Framework-using-QNX-RTOS-BIT_FLIPPERS",
+   "kind": "winner",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "Past QNX hackathon finalist (corpus bm_qnxindia26_bitflippers_ecu). Pulse-heartbeat supervisor, missed-beat/overrun fault, priority-ordered restart; corpus note: >=7 public repos for this statement, textbook mechanism. No HW watchdog, no PI, no deterministic replay. clm_s4_1_08_014"
+  },
+  {
+   "name": "mini-ecu (rogemega) - QNX 8.0 QEMU: priority inheritance + heartbeat watchdog + secpol",
+   "link": "https://github.com/rogemega/mini-ecu",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "Current-field (S3 row, field_scan.md line 130). Coded from the one-line description only; repo fetch was refused by the tool (url_not_in_prior_context), so treat as low-confidence. clm_s4_1_08_015"
+  },
+  {
+   "name": "qemu-replay-mcp (0xmortuex) - QEMU record/replay time-travel by icount",
+   "link": "https://github.com/0xmortuex/qemu-replay-mcp",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "adjacent", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "Not QNX. Public precedent for 'jump to exact icount, positions reproducible' on bare -kernel single-CPU images; disk boots (blkreplay) planned. Shows the replay half of G2/G6 is a known QEMU feature, and that record/replay of a QNX disk/IFS guest is an unproven, harder case. clm_s4_1_08_010/011"
+  },
+  {
+   "name": "keystone-scheduler (CLiun) - icount logical-time methodology for RT scheduler measurement",
+   "link": "https://github.com/CLiun/keystone-scheduler/issues/27",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "Not QNX (RISC-V). Thesis methodology: wall-clock QEMU timing host-load-sensitive (+83%), -icount gives 0.21% spread, report only logical-time/dimensionless metrics. Precedent for the 'no stopwatch, logical time' framing. clm_s4_1_08_013"
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "Nearest neighbor deadline-ci (distance 2) already runs QNX 8.0 under -icount for deterministic emulated-time numbers, and kevscope / qnx-trace-studio / siege-qnx already show the PI-on-vs-off (_NTO_CHF_FIXED_PRIORITY) low/mid/high inversion on QNX QEMU; what none of them does is put a supervised hardware-watchdog manager (resmgr kicking an i6300esb/ib700 only if all clients pass) in the loop and report 'WDT bite @ icount N' with QEMU record/replay trace-hash identity - that combination is unshown in anything found, but each ingredient is public and the 'nobody has used icount for QNX' G5 claim is false as stated.",
+ "contamination_flag": false,
+ "queries_run": [
+  "2026-11-24 web_search: QNX watchdog QEMU icount deterministic replay priority inversion",
+  "2026-11-24 web_search: QNX hackathon watchdog manager priority inheritance heartbeat checkpoint supervision resource manager QEMU",
+  "2026-11-24 web_search: QEMU icount record replay RTOS priority inversion reproducible scheduling trace",
+  "2026-11-24 web_search: QNX 8.0 QEMU \"-icount\" deterministic hackathon",
+  "2026-11-24 web_search: QNX wdtkick watchdog i6300esb ib700 startup driver QEMU",
+  "2026-11-24 web_search: deterministic replay RTOS watchdog supervision priority inversion QEMU instruction count FreeRTOS Zephyr",
+  "2026-11-24 web_fetch: github.com/rogemega/mini-ecu (refused: url_not_in_prior_context)",
+  "2026-11-24 web_fetch: github.com/Jean-Regis-M/latewatch (refused: url_not_in_prior_context)",
+  "2026-11-24 web_fetch: arxiv.org/html/2608.07143 (refused: url_not_in_prior_context; G5 paper unverified)",
+  "2026-11-24 corpus grep: watchdog|icount|priority inversion|record/replay across /workspace/corpus (field_scan.md, saturation_map.json, benchmarks/, genomes/)",
+  "2026-11-24 file read: saturation_map.json cluster S3 members and example_genes; bm_qnxindia26_bitflippers_ecu.json; stage0_feasibility_facts.md HAM/QPLMS lines; gen1/S2/claims.jsonl clm_s3s2_011,044-051",
+  "2026-11-24 grep: candidates/*.md and audit/L1_screen_S7.md for cand_1_08 / watchdog overlaps (cand_1_04 Bite shares watchdog stake; L1 flags cand_1_08 AT-RISK M-H on category fit)"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T21:00:00Z",
+ "recode_diff_genes": 1,
+ "recode_note": "Recoded G1-G8 from one_liner and G2 text. Only G5 differs in substance: the generator's window ('nobody has used icount to make RTOS scheduling claims reproducible for QNX') is contradicted by deadline-ci, so the window is only the combination (icount + HW watchdog bite + record/replay), not icount-on-QNX. 1 differing gene < 2, so the generator's coding was used for the distance computation (G5 would not change any distance).",
+ "saturation_hit": false,
+ "saturation_note": "Top cluster S3 (35 members, runtime safety supervisors/watchdogs). cand_1_08 G2 matches the cluster example G2 (supervisor kicks/safes on missed heartbeat or deadline) but G3 does not (cluster example G3 = N faults / M missed deadlines / detection latency in us-ms; candidate shows icount-of-bite and replay-hash table with zero microsecond numbers). G2 AND G3 not both matched -> no hit; theme overlap is heavy but theme overlap alone is not a hit. The timing/IPC-analyser cluster (rank 2) G2 (tracelogger -> inversion detection) also does not match G2. Cluster membership not audited by the Evidence Auditor.",
+ "load_bearing_findings": [
+  "G5 novelty claim is false as stated: QNX 8.0 under QEMU -icount is already in this hackathon (deadline-ci). No public QNX record/replay (rr=record/replay) or icount-stamped watchdog bite found, but absence in 12 queries is not proof.",
+  "G6 demo beat (PI off vs on on the QNX three-priority scenario with _NTO_CHF_FIXED_PRIORITY) is shared by at least kevscope, qnx-trace-studio, siege-qnx, qnx-trace-lens, qnx-pulse-studio: expect judges to have seen it; the differentiator must be the watchdog bite + replay identity.",
+  "Cluster S3 crowding: 35 supervisor/watchdog entries incl. Deterministic Edge Watchdog, Latewatch, Sentinel, infrasentinel-rt, healthwatch; none found that kicks a real/QEMU hardware watchdog device through a DDK resmgr.",
+  "Feasibility risk (informational): QEMU record/replay needs blkreplay on all block devices and works cleanly only for simple setups; no public QNX-under-record/replay example found; Xilinx issue reports QNX hang with -icount 1 on zcu102 (different machine).",
+  "L1 screen (S7) already rates category fit AT-RISK M-H; and cand_1_04 (Bite) shares the watchdog-driver stake."
+ ],
+ "neighbors_summary": {"total": 9, "current_field": 6, "past_winners": 1, "papers_products_repos": 2, "max_clone_distance": 2}
+}

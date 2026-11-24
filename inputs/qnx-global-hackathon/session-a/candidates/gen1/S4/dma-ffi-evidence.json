@@ -1,0 +1,76 @@
+{
+  "id": "gn_s4_dma_ffi_evidence",
+  "source": "candidate",
+  "genes": {
+    "G1_stakes": {
+      "value": "Practitioner: the safety integrator/system architect on a mixed-criticality QNX ECU who must argue ISO 26262 freedom from interference (FFI) between a QM DMA-capable peripheral and ASIL memory. The step that hurts: CPU-side isolation is enforced by the kernel's MMU page tables, but a DMA device bypasses them, so the FFI argument rests on IOMMU/SMMU configuration - which today is evidenced by configuration review, not by an executable test. If smmuman has not programmed the IOMMU, the device has unrestricted memory access. Who loses: the integrator (assessor rejects an un-evidenced FFI claim, or a single wrong mapping line silently voids it) and the OEM (a rogue or buggy DMA descriptor corrupts safety data). No cost figure is claimed.",
+      "evidence": ["clm_s3s4_041", "clm_s3s4_045", "clm_s3s4_049", "clm_s3s4_048", "clm_s3s4_043"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "A DDK PCI DMA driver that derives its own least-privilege DMA map, plus a rogue-DMA campaign whose verdicts come from the IOMMU, not from the driver's good intentions. Device: edu-derived QEMU PCI device with a 'rogue' mode in which descriptor source/destination are chosen by seed (own buffer, neighbor ASIL service buffer, kernel page, off-by-one-page, read vs write). Driver: resmgr that uses libsmmu (smmu_init, smmu_obj_create, smmu_device_add_pci, smmu_mapping_add) to grant exactly its buffer windows, with policy generated into the smmuman startup config (the mode QNX recommends for safety systems) and a secpol type per driver. Oracle: smmuman's records of rejected DMA attempts AND canary-page integrity in neighbor memory. Matrix: (device x target region x R/W) with expected verdict from the policy; mutation test: widen one mapping by a page and the matrix must go red in exactly that cell.",
+      "class": "systems",
+      "evidence": ["clm_s3s4_033", "clm_s3s4_041", "clm_s3s4_042", "clm_s3s4_043", "clm_s3s4_044", "clm_s3s4_017", "clm_s3s4_018"],
+      "transferability": 0.55,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Two runs of the identical rogue campaign, side by side: smmuman off - canary in the neighbor buffer overwritten (hexdump shown); smmuman on with the generated map - every non-granted transfer rejected with a logged fault record, canary intact, granted transfers succeed. Then the mutation: one extra page granted, the matrix cell flips and the report names it. Results are pass/fail counts of cells, independent of timing.",
+      "type": "live",
+      "evidence": ["clm_s3s4_041", "clm_s3s4_031", "clm_s3s4_050"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Bridge from hostile-peripheral DMA research (Thunderclap: DMA from untrusted peripherals, IOMMU as the defence) via the safety reading of IOMMU as the executable form of spatial FFI, to a QNX driver that programs smmuman. SMMUMAN is a distinctive QNX component (x86 VT-d and ARM SMMU, safety variant) that a generic sample cannot cover. The team needs systems depth and a willingness to spike the platform first (see kill-risk). Nearest prior art: none found for QNX; Linux VFIO/IOMMU tests exist but target a different OS and claim.",
+      "evidence": ["clm_s3s4_048", "clm_s3s4_049", "clm_s3s4_041", "clm_s3s4_057"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "QNX's DDK guide (updated 2026-09-24) and SMMUMAN docs are public for 8.0; SoC consolidation of QM and ASIL workloads makes DMA FFI a live integrator question; QEMU emulates both Intel VT-d and Arm SMMUv3, so the evidence loop can run without a board for the first time for outside developers.",
+      "date": "2026-09",
+      "evidence": ["clm_s3s4_002", "clm_s3s4_046", "clm_s3s4_047"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "0:00-0:25 matrix wall (rows: rogue DMA targets, columns: allowed/denied) all red because smmuman is off; a hexdump shows the ASIL canary 'CAFEBABE' replaced by 'DEADBEEF'. 0:25-1:30 smmuman on with the generated policy: matrix green, a scrolling log of 'DMA FAULT dev pci:0:3.0 W 0x... denied' records, canary intact. 1:30-2:15 mutation: one extra page in the allow list, rerun, one red cell with its coordinates named. 2:15-3:00 how the map is generated from a 12-line policy, secpol type for the driver, file map. (Addresses/values illustrative.)",
+      "memory_token": "Same bug, two outcomes",
+      "evidence": ["clm_s3s4_041", "clm_s3s4_044", "clm_s3s4_006"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: DDK driver + libsmmu + secpol + generated config + oracle. Design: one-command campaign and a matrix report that reads without running. Potential Impact: ISO 26262 FFI for mixed-criticality ECUs, CRA least-privilege, why-QNX: SMMUMAN + user-space driver + secpol give DMA containment as configuration that can be tested. Innovation: FFI evidence as an executable matrix with mutation sensitivity. Bonus prize: security policies + resource managers + the smmuman service as a QNX-specific capability.",
+      "rubric_lines": ["Technological Implementation", "Design", "Potential Impact", "Innovation & AI Creativity"],
+      "sponsor": "Best Use of QNX-specific Technologies",
+      "evidence": ["clm_s3s4_043", "clm_s3s4_044", "clm_s3s4_021", "clm_s3s4_059"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: one PCI DMA driver, one rogue-DMA device mode, generated smmuman startup config + libsmmu calls, a campaign matrix with mutation test, on QNX 8.0 x86_64 (VT-d) with aarch64 SMMUv3 only if the first spike makes it free.",
+      "not_build": [
+        "No hypervisor pass-through / nested stage-2 DMA",
+        "No temporal (IOMMU contention) interference measurement",
+        "No PASID/ATS, no peer-to-peer DMA",
+        "No performance claims",
+        "No certification claim; output is evidence for a human safety argument",
+        "No hardware"
+      ],
+      "evidence": ["clm_s3s4_050", "clm_s3s4_045", "clm_s3s4_031"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G3 only convinces because the oracle (G2) is the IOMMU's own rejected-DMA record plus canary integrity, not the driver's self-report.",
+    "G2 depends on G4's platform bet: if QNX's smmu-vtd support library will not talk to QEMU's emulated VT-d, the whole candidate fails at spike 0 (kill-risk).",
+    "G7's safety-impact claim is bounded by G8: spatial FFI only; temporal FFI through IOMMU contention is real-hardware-only and explicitly out."
+  ],
+  "created_by": "S4",
+  "stage": 3,
+  "ts": "2026-11-24T14:30:00Z"
+}

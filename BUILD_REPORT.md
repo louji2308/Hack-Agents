@@ -217,3 +217,6 @@ publishing benchmark data (unverified; ask the organizers).
 Account strategy: the system is defined entirely by this repository. Each account gets its own lockfile
 (`ant apply --lock-file claude-lock.<account>.json`, client `GM_LOCK_FILE`). Sessions are staged and exported between
 stages (`export_session.py`, `run.py start --prior`), so a budget or account change never loses work.
+| 2026-11-24 | Second account ("backup"): full system deployed (27 resources, `claude-lock.backup.json`) |
+| 2026-11-24 | Session A (`sesn_01URhNys9ke1LgALWYmxs9hZ`), $40 cap: restored run 1, minimal Stage 1, Stage 3 blind generation (12 candidates), Stage 4 prior art (17 of 21 reports) before the cap at $40.70. Exported to `inputs/qnx-global-hackathon/session-a/` |
+| 2026-11-24 | Found: the Stage 4 workflow failed once because the lead's plan used `red-team` (L1 screen) in a workflow, and 12.3 lists red-team only under subagents. The lead re-planned (L2-only workflow). **Open fix:** add `red-team` to the orchestrator's workflow list before the next new session |

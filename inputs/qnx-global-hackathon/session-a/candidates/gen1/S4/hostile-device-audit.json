@@ -1,0 +1,76 @@
+{
+  "id": "gn_s4_hostile_device_audit",
+  "source": "candidate",
+  "genes": {
+    "G1_stakes": {
+      "value": "Practitioner: the field/BSP engineer who inherits a DDK-based or vendor driver and gets the call 'it hangs once in a long while, ECU returned, no fault found'. The step that hurts: making the device misbehave on demand. On the bench you cannot make real silicon lie about a length field, hold busy, fire an interrupt twice or change a register between two reads, so the bug stays 'intermittent' and the return goes NFF. Who loses: the Tier-1/OEM field-quality team (repeat returns, unexplained resets) and the product-security team (a driver that trusts its device is a driver a compromised peripheral can crash). Nothing in the QNX tool set I found makes a device hostile on purpose; Linux has PeriScope-style research tooling, RTOS targets are called under-served. Stakes are qualitative; no cost figure is claimed.",
+      "evidence": ["clm_s3s4_035", "clm_s3s4_036", "clm_s3s4_039", "clm_s3s4_040", "clm_s3s4_020"],
+      "transferability": 0.6,
+      "decay": "fresh"
+    },
+    "G2_mechanism": {
+      "value": "A logical-time adversary device model + replayable campaign. The device (custom QEMU PCI model, or ivshmem+host process) advances on driver-visible events (the Nth MMIO access), not wall-clock time, so an adversary policy is a pure function of (seed, access trace): grammar-guided mutation of register reads and descriptor fields (lying length, out-of-range index, ring pointers that go backwards), double-fetch (value differs between two reads), busy-forever, IRQ at access #N including during probe/teardown, IRQ that is never cleared (storm after unmask), DMA completion before doorbell. Oracles: driver process death (signal, location), hang (no client progress in K device events), and a containment check that runs after each crash - SLM restarts the driver, a canary client and a second unrelated driver must be unaffected and the kernel must not have panicked. Coverage is device-side (which register/state transitions the driver visited), deterministic and free of binary instrumentation. Findings are minimised to the shortest access-trace that still crashes.",
+      "class": "systems",
+      "evidence": ["clm_s3s4_033", "clm_s3s4_034", "clm_s3s4_035", "clm_s3s4_038", "clm_s3s4_051", "clm_s3s4_056"],
+      "transferability": 0.55,
+      "decay": "fresh"
+    },
+    "G3_receipt": {
+      "value": "Per finding, a one-line replay (`replay --seed 0x...`) that crashes the same driver at the same access number 3/3 times, plus a containment ledger: N seeds run, X driver crashes, Y hangs, 0 kernel panics, 0 collateral process deaths, canary intact. After the hardening patch the same N seeds run clean. If a stock QNX driver is attackable black-box, its findings come with the same replay line; if not, the team's own DDK driver supplies them (its first-draft bugs are real, found by the harness). Determinism is in access-count, so the numbers hold under QEMU.",
+      "type": "live",
+      "evidence": ["clm_s3s4_031", "clm_s3s4_032", "clm_s3s4_038", "clm_s3s4_058"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G4_position": {
+      "value": "Why this approach: user-space drivers make a crash an observable, containable event instead of a panic, which is exactly the property to demonstrate; a deterministic emulated device is the only way to make a 'once in 10^5 hours' behavior happen on demand without hardware. Linux research (PeriScope/PeriFuzz) established the class of bugs; the delta is a QNX/RTOS driver target, logical-time replayability, and the containment oracle. Needs T3: device model, harness, crash triage, and willingness to write hostile-device descriptions for a real DDK driver. Neighbor risk: coldchain-guard-qnx (resmgr+SLM restart+mutations) is adjacent only on the restart mechanism.",
+      "evidence": ["clm_s3s4_035", "clm_s3s4_036", "clm_s3s4_037"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G5_window": {
+      "value": "QNX opened DDK frameworks plus a driver course in Jan 2026 and the hackathon is the first public driver-writing push, so many first-draft third-party drivers are about to exist; QNX says hackathons show it where the product has rough edges; CRA reporting duties (2026-09) make a driver that a hostile peripheral can crash a reportable-vulnerability question for customers.",
+      "date": "2026-01",
+      "evidence": ["clm_s3s4_003", "clm_s3s4_005", "clm_s3s4_020"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    },
+    "G6_demo": {
+      "value": "Cold open at 0:00: no title card - a QNX driver process dies on screen ('SIGSEGV in rx_ring_parse+0x4c, seed 0x7F3A'), the console shows the rest of the system still alive. 0:10-0:50 `replay --seed 0x7F3A` three times: same crash, same access #1,204. 0:50-1:40 a live ledger scrolls through seeds: crashes, hangs, a line that stays at 'kernel panics: 0'. 1:40-2:20 the hardening diff (6 lines: bounds check, snapshot-then-validate for a double-fetched field), rerun of all seeds: clean. 2:20-3:00 'why QNX' beat: the same bug in a monolithic-kernel driver would take the machine down (claim stated, not demonstrated; Linux comparison is out of scope) and file map. (Seed value and counts are illustrative placeholders for the storyboard.)",
+      "memory_token": "Seed 7F3A crashes it every time",
+      "evidence": ["clm_s3s4_006", "clm_s3s4_038", "clm_s3s4_015"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G7_fit": {
+      "value": "Technological Implementation: device model + replayable adversary + containment oracle + triage. Design: the finding report format (seed, minimal trace, source line, fix) is the product. Potential Impact: field NFF and peripheral-compromise exposure, tied to why a microkernel is the right foundation (crash containment is the receipt). Innovation: hostile-device testing for an RTOS driver, with logical-time replay. Bonus prize: microkernel architecture + resource managers + restart under SLM as demonstrated properties.",
+      "rubric_lines": ["Technological Implementation", "Potential Impact", "Innovation & AI Creativity", "Design"],
+      "sponsor": "Best Use of QNX-specific Technologies",
+      "evidence": ["clm_s3s4_038", "clm_s3s4_015", "clm_s3s4_059", "clm_s3s4_005"],
+      "transferability": 0.5,
+      "decay": "fresh"
+    },
+    "G8_scope": {
+      "value": "Core: one device model with a mutation/interleaving engine, one hardened DDK driver (ring + IRQ + DMA descriptor pattern), replay + minimiser + containment oracle, a findings report. If stock QNX drivers are attackable, one is added as a black-box target.",
+      "not_build": [
+        "No coverage-guided fuzzing with binary instrumentation",
+        "No kernel (procnto) fuzzing and no exploit development",
+        "No USB/network stack fuzzing beyond one device class",
+        "No Linux comparison run (claim only, flagged as such)",
+        "No auto-patching",
+        "No hardware"
+      ],
+      "evidence": ["clm_s3s4_058", "clm_s3s4_032", "clm_s3s4_031"],
+      "transferability": 0.4,
+      "decay": "fresh"
+    }
+  },
+  "epistasis": [
+    "G2 logical-time determinism is what makes G3's 3/3 replay honest under QEMU; with wall-clock timing the replay claim would be false.",
+    "G1/G7 depend on G4: the containment ledger is only a receipt because QNX drivers are separate processes; the same harness on a monolithic-kernel driver would report a different, less interesting thing.",
+    "The prior-violation (headline is failure, sponsor's drivers are targets) only works if G3 includes a fixed, clean second run; failure without the fix reads as complaint, not product."
+  ],
+  "created_by": "S4",
+  "stage": 3,
+  "ts": "2026-11-24T14:30:00Z"
+}

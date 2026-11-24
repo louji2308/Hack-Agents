@@ -1,0 +1,94 @@
+{
+ "candidate": "cand_1_05",
+ "neighbors": [
+  {
+   "name": "Validating Traces of Distributed Programs Against TLA+ Specifications (Cirstea, Kuppe, Loillier, Merz)",
+   "link": "https://arxiv.org/abs/2404.16075",
+   "kind": "paper",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 0,
+   "evidence": "clm_s4_1_05_007. Same technique (instrumented trace checked against a TLA+ spec via TLC) on distributed Java programs; no QNX, no driver, no TPM, no client-death model."
+  },
+  {
+   "name": "OmniLink: trace validation of unmodified concurrent systems (Hackett et al.)",
+   "link": "https://arxiv.org/abs/2601.11836",
+   "kind": "paper",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_05_004. Timebox + TLC linearization of API-level traces (WiredTiger, BAT, ConcurrentQueue); it is the candidate's own G5 window. Candidate's validator over a QNX kernel trace is a re-implementation/adaptation. Candidate's cited date 2026-01-21 is wrong (v1 is 16 Jan 2026)."
+  },
+  {
+   "name": "Specula (Cheng et al.): agentic TLA+ spec authoring + trace validation + TLC",
+   "link": "https://arxiv.org/abs/2607.25333",
+   "kind": "paper",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "adjacent", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_05_005. LLM agents write TLA+ specs, trace validation aligns model to code, TLC finds bugs reproduced at code level (249 bugs / 48 systems; open source). Candidate's 'agent drafts, checkers decide' is this principle. No QNX/TPM/driver target."
+  },
+  {
+   "name": "Takibi issue #606: trace validation of real kernel runs against TLA+ models",
+   "link": "https://github.com/takibi-lang/takibi/issues/606",
+   "kind": "repo",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+   "clone_distance": 0,
+   "evidence": "clm_s4_1_05_006. An OS-kernel project that holds TLA+ kernel-protocol models and records the intended method (record real kernel protocol events, ask TLC if the sequence is allowed). Planned 'someday', not built; weakens the candidate's 'nobody has pointed this at an OS kernel' wording but is not QNX/driver/TPM."
+  },
+  {
+   "name": "Linux TPM stack: tpm_tis_core + in-kernel resource manager /dev/tpmrm0 + tpm2-abrmd (and wolfTPM / tpm2-tss QNX ports)",
+   "link": "https://docs.kernel.org/security/tpm/tpm_tis.html",
+   "kind": "product",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_05_008, _002, _003. Production multi-client TPM TIS driver + resource manager exists on Linux (same stakes, same scope), tested conventionally; QNX has TPM libraries (wolfTPM, tpm2-tss) but no QNX resmgr TIS driver was found. No formal model or trace validation."
+  },
+  {
+   "name": "Sendgraph (QNX Global Hackathon entry; QNX IPC deadlocks from a kernel trace)",
+   "link": "https://github.com/ClaudeOpusPremiumAgent/sendgraph",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_05_012, _011. Same input (QNX tracelogger message-passing trace) and PASS/FAIL-style output, but property-pattern detection without a spec, no driver, no TPM. Part of the crowded S1 trace-analyser cluster (32 entries). Tagline-level check only."
+  },
+  {
+   "name": "resfuzz (QNX Global Hackathon entry; stateful fuzzing of QNX resource managers on QEMU)",
+   "link": "https://github.com/itulo/resfuzz",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "adjacent", "G8": "different"},
+   "clone_distance": 1,
+   "evidence": "clm_s4_1_05_013. Finds client-op-sequence bugs in QNX resmgrs, minimised reproducers replay on a fresh server; fuzzing not formal model, generic not TPM, tooling not a driver."
+  }
+ ],
+ "verdict": "adjacent",
+ "delta_statement": "The technique (TLA+ spec + TLC counterexample + trace validation, with LLM-authored specs) is public (Cirstea 2024, OmniLink 2026, Specula 2026), and Linux ships a multi-client TPM TIS driver plus resource manager; what no neighbor does is combine a QNX resmgr TIS driver, a TLA+ model of UNBLOCK/DISCONNECT client death, and replay of real QNX instrumented-kernel message-passing traces with a named-event REJECT and a mutant table. Nearest clone distance is 1 of 8, so this is an instantiation delta, not a mechanism delta - judges who know the formal-methods papers will see the method as borrowed, and the QNX-specific trace-to-TLA+ mapping is the only new part.",
+ "contamination_flag": false,
+ "queries_run": [
+  "2026-11-24 web_search: QNX TPM TIS driver resource manager (only generic QNX resmgr docs/examples; no TPM TIS resmgr)",
+  "2026-11-24 web_search: QNX TLA+ trace validation resource manager (found Cirstea et al. 2404.16075; QNX trace-studio entries; no QNX+TLA+)",
+  "2026-11-24 web_search: TLA+ specification TPM TIS FIFO interface model checking driver (only Linux tpm_tis_core / TCG docs; no TLA+ model of TIS found)",
+  "2026-11-24 web_search: QNX Global Hackathon devpost TLA+ formal model (only generic hackathon pages/repos; no TLA+ entry)",
+  "2026-11-24 web_search: QNX TPM 2.0 driver tpm2-tss QNX Neutrino /dev/tpm0 (tpm2-tss(-engine) QNX support, wolfTPM QNX, tpm2-abrmd/tpmrm0 explainer)",
+  "2026-11-24 web_search: TLA+ trace validation operating system device driver kernel trace conformance (found Takibi #606, Pressler Trace.pdf, Cirstea 2404.16075, SysMoBench)",
+  "2026-11-24 web_search: formally verified TPM driver microkernel seL4 TIS client isolation (seL4/HYDRA only; no verified TPM driver)",
+  "2026-11-24 web_search: github QNX 8.0 tpm tis resource manager swtpm QEMU hackathon (resmgr-kit, resfuzz, qsplintnx, telltale; QEMU tpm.rst; no TPM resmgr)",
+  "2026-11-24 web_search: QNX Neutrino TLA+ model checking IPC message passing specification github (QNX IPC docs only; no QNX TLA+ repo)",
+  "2026-11-24 web_search: OmniLink trace validation TLA+ concurrent systems timebox arXiv 2601.11836 (verified paper; v1 date 16 Jan 2026)",
+  "2026-11-24 web_search: Specula agentic TLA+ trace validation 249 bugs arXiv 2607.25333 (verified paper, repo specula-org/Specula)",
+  "2026-11-24 grep corpus: /workspace/corpus/benchmarks and /workspace/corpus/genomes for TPM|TLA|model.check|formal|spec.*conform (0 matches in past QNX India 2026 / HT6 2025 projects)",
+  "2026-11-24 read+grep /workspace/corpus/field_scan.md and saturation_map.json for TPM|TLA|formal|verif|trace (TPM row 'none'; no TLA+ entry; S1 trace-analyser cluster examples)",
+  "2026-11-24 read /workspace/state/claims.jsonl clm_s3s2_001..016, 050..053 (candidate's own claims checked against sources)",
+  "2026-11-24 web_fetch arxiv.org/abs/2601.11836 and /2607.25333 (refused: URL not in prior context; verified via search snippets instead)"
+ ],
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T22:00:00Z",
+ "recode_diff_genes": 0,
+ "recode_note": "S6 recoded G1-G8 from the one_liner and G2 mechanism text; none differs in substance from the generator's coding (G5's 'nobody has pointed either at an OS driver' is overstated, see clm_s4_1_05_006, but the gene content is unchanged). Generator coding used.",
+ "saturation": {
+  "hit": false,
+  "note": "Not a hit. Closest top-5 cluster is S1 (timing/trace/IPC-wait analysers, 32). Cluster G2 example is tracelogger/.kev -> timeline -> priority-inversion/IPC-deadlock detection and G3 is a labelled trace with PASS/FAIL; cand_1_05 shares the input (kernel trace) but its G2 is spec conformance via TLA+/TLC and its G3 is a TLC counterexample plus ACCEPT/REJECT over a mutant table. G2 AND G3 must both match; they do not. The driver cluster S8 is not top-5 and has no TPM or formal-model entry."
+ },
+ "nearest_clone_distance": 1,
+ "neighbors_count": 7,
+ "fast_answer": false,
+ "claims_path": "/workspace/corpus/staging/stage4_cand_1_05.claims.jsonl"
+}

@@ -1,0 +1,104 @@
+{
+  "candidate": "cand_0_02",
+  "neighbors": [
+    {
+      "name": "Linux TPM stack: tpm_tis/tpm_crb driver (/dev/tpm0, /dev/tpmrm0) + IMA + tpm2-tools/Keylime remote attestation, runnable in QEMU with swtpm",
+      "link": "https://tpm2-software.github.io/2020/10/19/TPM2-Device-Emulation-With-QEMU.html",
+      "kind": "product",
+      "gene_match": {"G1": "same", "G2": "same", "G3": "same", "G4": "different", "G5": "different", "G6": "same", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 4,
+      "evidence": "TIS/CRB char driver exposing /dev/tpm0 + in-kernel RM; IMA hashes every executed binary into PCR10 with an event log; verifier replays log, checks nonce-bound quote vs golden values; QEMU tpm-tis + swtpm needs no hardware. Same stake (prove which software ran), same mechanism, same receipt (log replays to PCR; patched binary -> PCR diverges -> reject). Differs by OS (Linux, not QNX), no secpol/pathtrust, not hackathon-scoped. clm_s4_0_02_006, _007, _008"
+    },
+    {
+      "name": "TPM-Attest: Hardware-Rooted Integrity Attestation (IMA + tpm2_quote + Merkle log, swtpm-aware verifier)",
+      "link": "https://arxiv.org/html/2609.20909v1",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Linux anti-cheat use: patched executable -> PCR10 Merkle root diverges -> server rejects; nonce-bound quotes. Same tamper->FAIL demo shape, different stake (game anti-cheat) and OS. clm_s4_0_02_007"
+    },
+    {
+      "name": "wolfTPM (wolfSSL) - embedded TPM 2.0 library with QNX platform support, TIS over SPI/MMIO, PCR extend/quote, fwTPM software TPM",
+      "link": "https://github.com/wolfSSL/wolfTPM",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Nearest prior art for a TPM stack on QNX: userspace library with QNX listed as a platform, direct TIS (SPI/MMIO), attestation examples, fwtpm_server replacing swtpm. Not shown to be a /dev/tpm0 resmgr, no boot-time per-driver measurement hooks, no secpol/pathtrust, no QNX 8.0 statement checked. clm_s4_0_02_004 (= clm_s3s4_013)"
+    },
+    {
+      "name": "tpm2-tss (TCG TSS 2.0) with QNX build target, TCTI-device and mssim/swtpm TCTIs, FAPI event log + VerifyQuote",
+      "link": "https://github.com/fengxingwei369/tpm2-tss/blob/master/configure.ac",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "The library the candidate says it would port already has an nto-qnx build case and a QNX changelog line (upstream, 2.2.0). Supplies TSS/FAPI, not a QNX TPM driver, boot hooks or verifier for drivers. Makes the 'depth of the port' risk smaller than the candidate states. clm_s4_0_02_003 (= clm_s1rlf_53)"
+    },
+    {
+      "name": "QNX SDP 8.0 Secure boot (System Security Guide) + secpol + pathtrust",
+      "link": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secure_boot.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "Official QNX approach is verified boot: each stage's signature checked to the IFS with an immutable SoC root of trust; boot stops on failure. No TPM/PCR/event-log/quote mentioned on that page. Candidate's measured-boot-plus-remote-attestation is the complementary half, not a duplicate. clm_s4_0_02_005"
+    },
+    {
+      "name": "qbom - SBOM for QNX 8.0 images from buildfiles plus a resource manager that checks the device against it (current field)",
+      "link": "https://github.com/emilhuseyn/qbom",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Same hackathon window and QEMU scope; 'what is in this image' inventory enforced by a resmgr, but build-time SBOM/CVE triage with no hardware root of trust, no measurement of running drivers, no quote. field_scan.md S2 cluster; clm_s1ht6_051, clm_s4_0_02_009"
+    },
+    {
+      "name": "MD-Confirm RTOS (CenterDigitalTrust) - Ed25519/Merkle-logged camera-frame attestation on QNX 8.0 (current field)",
+      "link": "https://github.com/CenterDigitalTrust/MD-Confirm-RTOS",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "adjacent"},
+      "clone_distance": 2,
+      "evidence": "Signed attestation of frames, not of which drivers run; lists hardware TPM 2.0 only as a feature/roadmap item, no TPM driver. clm_s1ht6_039, clm_s1ht6_051"
+    },
+    {
+      "name": "funes-the-memorious - verifiable build provenance, test evidence and tamper detection for QNX 8.0 (current field repo)",
+      "link": "https://github.com/annatchijova/funes-the-memorious",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "adjacent", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "Tagline-level coding only (repo fetch refused: URL not in prior context). Build provenance/tamper detection, not boot-time measurement into a TPM. field_scan.md; clm_s4_0_02_009"
+    }
+  ],
+  "verdict": "adjacent",
+  "delta_statement": "The nearest neighbor (the Linux tpm_tis + IMA + quote/replay stack, distance 4) already does measure-every-binary-into-PCRs, event-log replay and one-byte-tamper rejection with swtpm in QEMU; what cand_0_02 adds is only that it would be the first QNX-native /dev/tpm0 resource-manager TPM driver with per-driver measurement at start, secpol/pathtrust gating and a QNX-specific verifier (no QNX-native instance found; wolfTPM and tpm2-tss on QNX are userspace libraries), so its novelty is the port plus QNX-specific mechanisms, not the mechanism, the receipt or the demo.",
+  "contamination_flag": true,
+  "queries_run": [
+    "2026-11-24 web: 'QNX TPM 2.0 driver tpm2-tss QNX' -> tpm2-tss QNX build (configure.ac nto-qnx, tss2-engine 'Fix QNX build issues'), wolfTPM lists QNX; no QNX TPM driver",
+    "2026-11-24 web: 'QNX measured boot remote attestation PCR TPM' -> only generic Linux/UEFI/TF-A measured-boot material (Fraunhofer measured-boot-tools, U-Boot TCG2, TPMSpy); no QNX hit",
+    "2026-11-24 web: 'devpost QNX hackathon TPM attestation measured boot' -> no QNX Global entry with TPM; qnx-rt-probe, pdx-guardian (Ed25519 verifier, no TPM) surfaced as non-matches",
+    "2026-11-24 web: 'github qnx tpm resource manager /dev/tpm0 swtpm' -> swtpm, wolfTPM, go-tpm2/devtpm (Linux /dev/tpmrm0), tpm2-software QEMU tutorial; no QNX repo",
+    "2026-11-24 web: 'QNX SDP 8.0 secure boot measured boot TPM support documentation' -> QNX System Security Guide 'Secure boot' (verified boot, no TPM mention); fetched page in full",
+    "2026-11-24 web: '\"QNX\" \"tpm\" github hackathon 2026 attestation driver QEMU' -> wolfTPM QNX, pdx-guardian; no new QNX TPM entry",
+    "2026-11-24 web: 'QNX Neutrino TPM 2.0 dev-tpm / tpm2 resource manager QNX BSP trusted platform module' -> wolfTPM QNX, tpm2-tss-engine QNX build fix, Linux in-kernel RM; no QNX-shipped TPM driver found",
+    "2026-11-24 web: 'QNX 8.0 driver integrity attestation PCR hackathon devpost software' -> TPM-Attest (arXiv 2609.20909, Linux IMA anti-cheat); no QNX entry",
+    "2026-11-24 grep: /workspace/corpus for TPM|attest|measured boot|root of trust (benchmarks/, genomes/ = past QNX India 2026 + Hack the 6ix 2025 winners) -> no past-winner hit; field_scan.md + staged claims only",
+    "2026-11-24 grep: /workspace/corpus for secure boot|signed image|integrity|attest|tamper -> field_scan.md (qbom, MD-Confirm, funes) and s1_ht6_field claims only",
+    "2026-11-24 grep: /mnt/session/uploads/winner_benchmarks.md (Part B) for TPM|attest|measured boot|root of trust -> only the supplied direction text itself",
+    "2026-11-24 grep: /workspace/candidates/cand_1_*.json for tpm -> internal siblings cand_1_01..05, 1_13 (one-liners of 1_02, 1_05, 1_13 are TPM stacks)",
+    "2026-11-24 fetch: github.com/annatchijova/funes-the-memorious -> refused (URL not in prior context); funes coded from field_scan.md tagline only",
+    "2026-11-24 read: saturation_map.json top-5 (S3, S1, S2, S5, S4) example G2/G3 vs cand_0_02 G2/G3 -> no match, saturation hit false",
+    "2026-11-24 read: /workspace/corpus/incumbents/qemu-emulated-devices.md and claims clm_s5s0_0039/0040, clm_s1rlf_39/53, clm_s1ht6_039/051, clm_s3s4_013"
+  ],
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T22:00:00Z",
+  "nearest_neighbor": "Linux tpm_tis/tpm_crb + IMA + tpm2-tools/Keylime remote-attestation stack (swtpm in QEMU)",
+  "nearest_clone_distance": 4,
+  "neighbors_breakdown": {"past_winners": 0, "current_field": 3, "papers_products_repos": 5},
+  "internal_siblings_not_counted": ["cand_1_02 (measure-later boot, TPM TIS resmgr)", "cand_1_05 (TPM driver, TLA+ client-death protocol)", "cand_1_13 (TPM 2.0 stack, secpol-gated resmgr, host-verified quote)"],
+  "saturation": {
+    "hit": false,
+    "rule": "G2 mechanism AND G3 receipt must both match example genes of one top-5 cluster (S3, S1, S2, S5, S4)",
+    "g2_g3_check": "G2 (TPM TIS/CRB command resmgr, PCR-extend hooks, quote verifier) and G3 (golden attests, one-byte tamper fails, event-log replay, ms cost) match no top-5 cluster's G2+G3. Closest by theme is S2 (image/SBOM auditors, qbom/ifscan) but those are host-static scanners with 'N findings' receipts; resmgr form overlaps S3/S4 by theme only. Advisory only; not a kill. clm_s4_0_02_011"
+  },
+  "fast_answer": false,
+  "veto_note": "Fixed rule: nearest distance 4 (<5), verdict adjacent, so no L2 kill on distance. Seat veto text ('core mechanism plus the same stakes exist publicly') is arguably met by Linux IMA/TPM; I do NOT call it 'exists' because the hackathon is QNX-specific and no QNX-native TPM driver or measured-boot/attestation entry was found, but the lead/judges should weigh that the demo moment and receipt are textbook Linux. Load-bearing claims remain unchecked (clm_s4_0_02_001..015). Candidate's own claim 'No QNX TPM support turned up' is absence-based and only partly supported (userspace tpm2-tss and wolfTPM exist on QNX; wolfTPM port form unverified).",
+  "claims_path": "/workspace/corpus/staging/stage4_cand_0_02.claims.jsonl"
+}

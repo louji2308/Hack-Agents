@@ -1,0 +1,105 @@
+{
+ "candidate": "cand_0_01",
+ "verdict": "adjacent",
+ "delta_statement": "Versus the nearest hackathon neighbors (CAN FD for QNX in QEMU, Patchbay) this candidate adds a TC6 chunk/control SPI transport, an io-sock NIC driver and PLCA devctl for 10BASE-T1S, plus an authored QEMU SSI MAC-PHY model shared with a Linux lan865x guest for cross-OS interop, which no entry in the field has; versus Linux, Zephyr and Microchip's oa-tc6-lib the TC6 protocol and 10BASE-T1S stakes already exist, so the only new things are the QNX 8.0 port (no public QNX TC6 driver found, but absence is not proof) and the QEMU model scaffolding.",
+ "contamination_flag": false,
+ "queries_run": [
+  "2026-11-24 web q1: 'QNX 10BASE-T1S LAN8650 driver' -> no QNX hit; Linux microchip_t1s.c, Microchip oa-tc6-lib, tsnlab/10base-t1s-sdk, MPLAB Harmony net_10base_t1s, knieriem/t1s",
+  "2026-11-24 web q2: 'OPEN Alliance TC6 MAC-PHY QNX io-sock SPI driver github' -> no QNX hit; Linux oa_tc6.c + kernel doc, ADI no-OS oa_tc6 (PR 3288), hermes-tc6, Microchip tc6.c",
+  "2026-11-24 web q3: 'QEMU LAN8650 OR LAN865x OR oa_tc6 device model emulation' -> no QEMU model hit; LWN patch series for Linux TC6",
+  "2026-11-24 web q4: 'devpost QNX Global Hackathon 10BASE-T1S TC6 Ethernet SPI' -> only event pages/trackers; no TC6 entry surfaced",
+  "2026-11-24 web q5: 'QNX 10BASE-T1S support Microchip LAN8670 BSP automotive zonal' -> no QNX hit; Linux PHY driver, Zephyr PR 81271, FreeBSD PR 2505 (lan867xphy)",
+  "2026-11-24 web q6: 'FreeBSD LAN8650 LAN8651 TC6 MAC-PHY driver spibus' -> no FreeBSD TC6 MAC-PHY driver; tsnlab SDK PRs (spec-only TC6 model, TC6 checker, RTL back end), Espressif esp-eth-drivers lan865x",
+  "2026-11-24 web q7: '\"QNX\" \"10BASE-T1S\" OR \"T1S\" OR \"OA TC6\" driver SPI hackathon 2026' -> no QNX hit; hermes-tc6 (Rust, fake_tc6 emulator), tsnlab PRs, Microchip bridge_lan865x_100baseT",
+  "2026-11-24 web q8: 'QEMU SSI device model 10BASE-T1S MAC-PHY virtual LAN8651 Linux guest test' -> no QEMU model hit; Arduino/Harmony/Linux TC6 only",
+  "2026-11-24 web q9: web_fetch https://github.com/Marc-Dvci/Patchbay -> refused by tool (URL not in prior context); Patchbay coded from field_scan.md line 195 only",
+  "2026-11-24 web q10: 'QNX SDP 8.0 io-sock SPI Ethernet driver ENC28J60 OR ADIN2111 OR LAN8651 devnp' -> no QNX SPI-Ethernet driver hit; mikroSDK, Espressif drivers",
+  "2026-11-24 web q11: 'devpost software qnx \"TC6\" OR \"10BASE-T1S\" OR \"single pair ethernet\" QNX 8.0 driver' -> no QNX entry; Arduino_10BASE_T1S, chace219/lan865x_10base_t1s, esphome request",
+  "2026-11-24 corpus grep: /workspace/corpus (field_scan.md, saturation_map.json, incumbents/*.md, benchmarks/*.json, genomes/*.json) for TC6|T1S|LAN865|SPI|MAC-PHY|Ethernet|io-sock; read incumbents/oa-tc6-lan865x.md and qemu-emulated-devices.md in full",
+  "2026-11-24 file read: saturation_map.json (top-5 clusters S3,S1,S2,S5,S4 example genes G2/G3), candidates/cand_0_01.json, genomes/gn_cand_0_01.json, 01-zonal-ethernet-on-one-spi-link.md, schemas distance_report/claim; /mnt/memory searched for cand_0_01|OA-TC6|10BASE-T1S: no prior notes"
+ ],
+ "neighbors": [
+  {
+   "name": "CAN FD for QNX in QEMU (NikhilGogu/qnx-ctucanfd) [+ CANopy, Mizzen-Studios, same kill/restart pattern]",
+   "link": "https://github.com/NikhilGogu/qnx-ctucanfd",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "same", "G8": "different"},
+   "clone_distance": 4,
+   "evidence": "clm_s4_0_01_012. Same hackathon, same Low-level/DDK category; automotive in-vehicle network driver on QNX 8.0 for a QEMU-modelled device; 'SIGKILL the driver, supervisor restarts it, traffic/count continues' matches the candidate's kill-driver demo. Differs: CAN (libcan) not Ethernet/TC6; uses QEMU's shipped ctucan_pci model so no device-model authoring (G8 different); no Linux interop, no PLCA. Highest clone distance of the set, driven by shared window/fit genes (G5, G7) and the restart demo."
+  },
+  {
+   "name": "Patchbay: virtio I2C and SPI drivers for QNX (Marc-Dvci)",
+   "link": "https://github.com/Marc-Dvci/Patchbay",
+   "kind": "gallery",
+   "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_0_01_010. Same hackathon and DDK category; supplies the 'QNX-drivable SPI master under QEMU + modelled SPI peripheral back end' scaffold the candidate says does not exist. Differs: sensors on I2C/SPI, not a network MAC-PHY; no TC6, PLCA, io-sock or Linux interop. Page not fetched in full (tool refused); coded from field_scan tagline. Possible reuse/overlap risk for the scaffold half of the candidate."
+  },
+  {
+   "name": "EtherQ: EtherCAT for QNX 8.0 on io-sock-bpf (thosuperman)",
+   "link": "https://github.com/thosuperman/etherq",
+   "kind": "gallery",
+   "gene_match": {"G1": "adjacent", "G2": "different", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "same", "G8": "adjacent"},
+   "clone_distance": 3,
+   "evidence": "clm_s4_0_01_011. Same hackathon; industrial/vehicle-adjacent Ethernet on QNX io-sock, hardware-free testing, crash-safe outputs. Differs: user-space SOEM fieldbus master on a generic NIC, not a SPI MAC-PHY NIC driver. Tagline-level coding only."
+  },
+  {
+   "name": "Linux OPEN Alliance TC6 framework (oa_tc6.c) + Microchip LAN865x driver",
+   "link": "https://docs.kernel.org/networking/oa-tc6-framework.html",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_01_002, _003, _017. Same stakes (10BASE-T1S TC6 MAC-PHY for automotive/industrial) and the same protocol mechanism (chunks, control transactions, PLCA, interrupt thread, PTP) on a different OS; tested with iperf3 at 9.4 Mbps on real LAN8650 hardware between two nodes. Differs: Linux SPI/netdev plumbing, real silicon, upstream merged 2024 - not QNX, no QEMU model, no kill-driver demo. This is the 'bar' the candidate names. By the plain-language test 'core mechanism + same stakes exist publicly' this is the technical nearest neighbor, but on another OS."
+  },
+  {
+   "name": "Microchip oa-tc6-lib (TC6 v1.1 protocol driver for LAN8650/1, Harmony/lwIP examples)",
+   "link": "https://github.com/MicrochipTech/oa-tc6-lib",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_01_004. OS-independent C TC6 driver with PLCA configuration and ping/iperf over a two-node 10BASE-T1S setup on real hardware. A QNX transport layer could wrap it (inference). Differs: bare-metal/lwIP, no io-sock, no QNX, no QEMU, no interop-with-Linux-on-a-model, no restart demo."
+  },
+  {
+   "name": "Zephyr eth_lan865x + oa_tc6 + phy_microchip_t1s + OA TC14 PLCA lib (PR 81271)",
+   "link": "https://github.com/zephyrproject-rtos/zephyr/pull/81271",
+   "kind": "repo",
+   "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_01_005. Closest RTOS (non-Linux) analogue: MAC driver / TC6 lib / T1S PHY / PLCA lib split on a second OS. Search-snippet level only (G3/G6 coded 'adjacent' conservatively without full page). Zephyr merge status not checked."
+  },
+  {
+   "name": "hermes-tc6 (Spooky-Firefox): no_std Rust TC6 driver + fake_tc6 emulator",
+   "link": "https://github.com/Spooky-Firefox/hermes-tc6",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_01_007. TC6 transport with high/low-priority interrupt split, authored host-side TC6 device emulator, frames between two real LAN8651 nodes since 2026-11-11. Its README states the emulator shares the driver author's spec reading - the same self-referential-model weakness the candidate's QEMU model would have. Differs: Rust/RTIC/smoltcp, not QNX, not QEMU, secure-bootloader goal."
+  },
+  {
+   "name": "tsnlab/10base-t1s-sdk (Linux LAN865x driver + spec-only TC6 model + TC6 v1.1 checker + RTL MAC-PHY)",
+   "link": "https://github.com/tsnlab/10base-t1s-sdk",
+   "kind": "repo",
+   "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "adjacent"},
+   "clone_distance": 2,
+   "evidence": "clm_s4_0_01_008. Public prior art for an authored TC6 device model plus protocol-conformance checker driven by a real host driver (user-space harness and cocotb/Verilator RTL), TX retransmission on loss-of-framing, measured gPTP. Linux/RPi, not QNX, not QEMU; no cross-OS interop on a shared model, no ping-while-kill demo."
+  }
+ ],
+ "saturation_check": {
+  "hit": false,
+  "rule": "G2 mechanism AND G3 receipt must both match the example genes of one top-5 cluster (S3,S1,S2,S5,S4); theme overlap is not a hit",
+  "result": "No top-5 cluster matches on G2 (TC6 SPI transport + io-sock NIC + authored QEMU SSI model vs supervisors / trace analysers / linters / run harnesses / medical monitors) or on G3 (Linux-interop on shared model, restart under traffic vs injected faults / labelled trace / rules re-classified / tests pass / alarm latency). Partial overlap only with non-top-5 S8 (drivers: 'kill the driver and it comes back') and SUB-restart, which are not saturation-eligible. Evidence Auditor verification of cluster membership is therefore not needed for a kill; none proposed.",
+  "claim_ids": ["clm_s4_0_01_014", "clm_s4_0_01_012"]
+ },
+ "fast_answer": false,
+ "contract_checks": {
+  "nearest_clone_distance_fixed_definition": 4,
+  "l2_kill_threshold": 5,
+  "kill_on_clone_distance": false,
+  "kill_on_exists_veto": false,
+  "exists_veto_reasoning": "Core mechanism + same stakes DO exist publicly, but only on other OSes (Linux, Zephyr, Microchip bare-metal, ADI no-OS) and the candidate itself names Linux as the bar; no public QNX TC6 driver and no QEMU TC6 device model were found in 11 queries. Verdict 'adjacent', not 'exists'. The L2 pass condition 'every load-bearing claim verified' is open: 'no QNX support exists' (clm_s4_0_01_001) is a negative search result only and cannot be proven; QNX customer BSPs or QNX Foundry may hold a private 10BASE-T1S driver (unchecked).",
+  "judge_framing_risk": "A QNX judge may read this as a port of a commodity protocol (Linux/Zephyr/Microchip already ship it). The differentiators are the QNX integration (SPI DDK, io-sock, interrupt thread, restart) and the authored model; both are scaffolding the judges cannot verify on wire. A driver validated only against the team's own model shares one spec reading (hermes-tc6 README names this exact weakness; clm_s4_0_01_007)."
+ },
+ "created_by": "S6",
+ "stage": 4,
+ "ts": "2026-11-24T21:05:00Z"
+}

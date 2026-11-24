@@ -1,0 +1,142 @@
+{
+  "candidate": "cand_0_05",
+  "title": "Zero-loss driver resurrection",
+  "neighbors": [
+    {
+      "name": "qnx-hotswap (atss0)",
+      "link": "https://github.com/atss0/qnx-hotswap",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 5,
+      "evidence": "Same hackathon, same architecture front half: a small stable shell process owns the /dev path and channel, holds incoming requests, a swappable core holds driver logic and state, state handover, switch-over, new core on probation with automatic rollback if it crashes. 4 clients at 1 kHz: 0 failed reads, 0 sequence breaks through swap and rollback; conventional restart loses 1402 reads each. Differences: trigger is a planned upgrade (a crash of the NEW core is handled by rollback), state restored from a handover snapshot (README: whatever the failed core changed before crashing is lost), no journal of in-flight requests, no replay contract, no hang or corruption injection, no large campaign. [clm_s4_0_05_004, clm_s4_0_05_012]. G7 category not verified from the README. Coded same where the thing is identical (G5 event window, G8 QEMU-only), adjacent otherwise; G4 'adjacent' = both are generic hackathon positioning. Sensitivity: 4 if G4 or G7 is recoded 'different', 5 if kept; 6 if G4 is 'same'."
+    },
+    {
+      "name": "Phoenix Driver: the rear camera survives driver crashes (wongang2)",
+      "link": "https://devpost.com/software/phoenix-driver-the-rear-camera-survives-driver-crashes",
+      "kind": "gallery",
+      "gene_match": {"G1": "same", "G2": "adjacent", "G3": "adjacent", "G4": "adjacent", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 5,
+      "evidence": "Same hackathon, QEMU, resmgr restarted by a procmgr death-pulse supervisor, frame counter in POSIX shared memory so a new driver continues at the next frame number: 8 restarts, 0 skipped and 0 repeated of 954 frames, freeze <= 30 ms (kill -9 and crash). Same stakes (continuity with no loss or duplicates) and same demo moment (kill -9 and the stream continues). Differs: shared-memory counter rather than a front resmgr with journal, synthetic camera not a bus device, 8 restarts not 1e5, no replay contract or hang/corruption classes. Source is S5's field scan (clm_s1ht6_041); S6 could not fetch the page, so this row is second-hand [clm_s4_0_05_005]. Sensitivity: 4 if G1 is recoded 'adjacent' and G4 'different'."
+    },
+    {
+      "name": "qnx-safepulse-lab (Lainholic)",
+      "link": "https://github.com/Lainholic/qnx-safepulse-lab",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "different", "G8": "same"},
+      "clone_distance": 4,
+      "evidence": "Same hackathon. A posix_spawn watcher respawns a resmgr after injected SIGSEGV/SIGFPE/SIGABRT/SIGILL; 50/50 recovered in a 50-crash marathon (47.8-107.6 ms), state in a shared-memory ring buffer, 622 retained / 0 dropped in the single-crash gate. Largest crash campaign S6 found in the current field (50 faults). Safety-linter product framing; no front resmgr, no replay contract; data loss not measured by the marathon [clm_s4_0_05_008]."
+    },
+    {
+      "name": "CANopy: incident recorder for CAN driver crashes (Mizzen-Studios)",
+      "link": "https://github.com/Mizzen-Studios/canopy-qnx",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 4,
+      "evidence": "Same hackathon; SLM-supervised libcan driver (dev-can-linux on emulated Kvaser) killed and restarted with a new PID; an independent host check reports ordered byte-exact 100 RX / 100 TX; narrated 2:42 demo video; says 'not a safety or latency claim'. Plain supervisor restart, one kill, no journal/replay/front process [clm_s4_0_05_006]."
+    },
+    {
+      "name": "qnx-ctucanfd CAN FD driver for QEMU (NikhilGogu; fork puranikyashaswin)",
+      "link": "https://github.com/NikhilGogu/qnx-ctucanfd",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "same", "G8": "same"},
+      "clone_distance": 4,
+      "evidence": "A real DDK libcan driver on the QEMU ctucan_pci model; ctucan-supervisor restarts the plain driver process, 'slay -s KILL' then the consumer reopens and telemetry resumes; tests cover driver restart under load and a fault injector for error/bus-off paths. The candidate's own text names this as the thing it beats (frames queued in the dead driver are lost, S5 clm_s1ht6_042) [clm_s4_0_05_003]. This is the DDK-driver slot the candidate would also have to fill or wrap."
+    },
+    {
+      "name": "Faultline (zuhairhalawa)",
+      "link": "https://github.com/zuhairhalawa/faultline",
+      "kind": "repo",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "adjacent", "G7": "adjacent", "G8": "same"},
+      "clone_distance": 4,
+      "evidence": "Same hackathon fault-injection and recovery lab for QNX 8.0: crash, freeze, CPU flood, slow reply, corrupted reading against a simulated pump with a motor-driver resmgr; JSON campaign (nine faults), recovery time and late-tick limits, pass/fail report, QEMU demo video. Covers the injector and harness genes at small scale; no zero-loss/replay claim [clm_s4_0_05_009]. Related and unfetched: qshim (record/replay + fault injection in front of an unmodified driver), qnx-recovery-lab, ChaosBrake, cellguard, per field_scan.md."
+    },
+    {
+      "name": "Shadow drivers: Recovering Device Drivers (Swift, Annamalai, Bershad, Levy; OSDI 2004)",
+      "link": "https://www.usenix.org/conference/osdi-04/recovering-device-drivers",
+      "kind": "paper",
+      "gene_match": {"G1": "same", "G2": "same", "G3": "adjacent", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 3,
+      "evidence": "Core mechanism and stakes exist in the literature: a shadow driver sits between kernel and driver, records requests and configuration, covers for the device while the driver is down and re-initialises it, and replays missed requests into the restarted driver, so applications run correctly when drivers fail; evaluated with injected faults on a dozen Linux drivers. Linux 2.4 with Nooks, not QNX, no sequence-number/non-replayable contract, no 1e5 campaign. The candidate itself cites it as the bar [clm_s4_0_05_002]."
+    },
+    {
+      "name": "qnx-faultlab (vijay-v-bhoyar)",
+      "link": "https://github.com/vijay-v-bhoyar/qnx-faultlab",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "same"},
+      "clone_distance": 3,
+      "evidence": "Same hackathon (Developer-tooling style). Commit-then-crash-before-reply then retry on QNX 8.0 QEMU: the naive service double-applies, the service with a persisted operation id recognises the retry; three bad/good pairs. This is the 'sequence numbers stop duplicates' half of the candidate's replay contract, demonstrated on an application service rather than a driver [clm_s4_0_05_007]."
+    },
+    {
+      "name": "restartproof (gnanam1990)",
+      "link": "https://github.com/gnanam1990/restartproof",
+      "kind": "repo",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "adjacent", "G4": "different", "G5": "same", "G6": "different", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 3,
+      "evidence": "Same hackathon. Measures duplicate effects after a restart with a lost reply at an independent receipt sink: plain sink gives two effects, keyed (operation id) sink gives one; journal-driven runner. README says the real QNX guest run is unverified, host fixture only. Same duplicate-suppression idea, host-side test tool [clm_s4_0_05_007]."
+    },
+    {
+      "name": "MINIX 3 reincarnation server and its 2.4 million-fault campaign (Herder, Bos, Tanenbaum et al.)",
+      "link": "https://www.usenix.org/system/files/login/articles/61781-tanenbaum.pdf",
+      "kind": "paper",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "same", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "different"},
+      "clone_distance": 2,
+      "evidence": "The receipt shape the candidate copies: 2.4 million injected faults, thousands of driver crashes, system kept running; reincarnation server restarts failed drivers, data store keeps state; Tanenbaum demos kill-and-recover live. It is the 'bar to clear', so G3 is the same kind of receipt at 24x the scale. Recovery is mostly transparent for block/network drivers, not a zero-loss claim for all request types [clm_s4_0_05_001]."
+    },
+    {
+      "name": "QNX HA client recovery library (QNX 6.5 HA docs; HAM/HA framework deprecated in 8.0)",
+      "link": "http://www.qnx.com/developers/docs/6.5.0SP1.update/com.qnx.doc.ham_en_ham/clientover.html",
+      "kind": "product",
+      "gene_match": {"G1": "adjacent", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "different", "G7": "different", "G8": "different"},
+      "clone_distance": 1,
+      "evidence": "QNX's own answer to client-visible driver recovery: drop-in MsgSend/libc I/O wrappers that recover stale connections (EBADF/ESRCH) by reopen or retransmission/renegotiation, paired with HAM-restarted servers. Client-side, not a front process with a journal; no campaign; deprecated by 8.0 per S5 [clm_s4_0_05_010, clm_s4_0_05_011]. Shows that a QNX judge knows the problem space."
+    },
+    {
+      "name": "QNX India 2026 finalist: Automotive ECU Watchdog & Recovery (bitflippers)",
+      "link": "https://github.com/MANYA-M005/Automotive-ECU-Watchdog-Recovery-Framework-using-QNX-RTOS-BIT_FLIPPERS",
+      "kind": "winner",
+      "gene_match": {"G1": "different", "G2": "adjacent", "G3": "different", "G4": "different", "G5": "different", "G6": "adjacent", "G7": "different", "G8": "adjacent"},
+      "clone_distance": 1,
+      "evidence": "Past-event placed entry (finalist). Heartbeat supervisor, targeted restart in priority order, 1-3 ms restart, keyboard fault injection and live dashboard. Corpus re-rating calls this supervisor/heartbeat mechanism saturated (>=7 public repos for the statement). Shows judges have already rewarded 'kill it and it comes back' with measured numbers, but only for process-level restart [clm_s4_0_05_016]."
+    }
+  ],
+  "verdict": "exists",
+  "delta_statement": "Nearest neighbors qnx-hotswap (stable front shell that holds clients plus state handover, 0 failed reads/0 sequence breaks) and Phoenix Driver (0 skipped/0 repeated frames across supervised restarts) already show the front-process and continuity halves on QNX in this same hackathon; shadow drivers (2004) show journal-and-replay into a restarted driver, and MINIX 3 shows the 2.4M-fault campaign. What this candidate adds that none of them shows is the fusion: a per-operation replayable/non-replayable contract with sequence numbers and a journal that survives a mid-request crash (the case hotswap states it loses), proved by a 100,000+ fault campaign with hang, corruption and device-error classes, all counted; the residual novelty is scale plus the contract on a DDK driver, not the idea.",
+  "contamination_flag": true,
+  "contamination_note": "The thesis is a recombination of two papers the direction text names itself (MINIX 3 campaign, shadow-driver replay); the idea came with its prior art attached, so treat 'new' as low-confidence. Source text names qnx-hotswap and the ctucan driver as foils, and hotswap's stable-shell design turns out to be closer than the text admits (it also handles a crashing new core by rollback).",
+  "queries_run": [
+    "2026-11-24 local: read candidate record, genome gn_cand_0_05, supplied text 05-zero-loss-driver-resurrection.md",
+    "2026-11-24 local: field_scan.md (171 Devpost + ~55 repos), rows named for direction 05 and S7/S8 clusters; saturation_map.json (top-5 + SUB-restart sub-cluster)",
+    "2026-11-24 local: corpus/benchmarks + corpus/genomes (QNX India 2026 x10, HT6 2025 x15) grepped for restart/respawn/crash/recover -> only the ECU watchdog family (bitflippers, poojith, autoguard, codetitans, speedcrashers)",
+    "2026-11-24 local: /mnt/session/uploads/winner_benchmarks.md Part B (MINIX 3, shadow drivers rows); corpus/incumbents/*.md listing checked (no replay-journal incumbent file)",
+    "2026-11-24 web_search Q1: 'qnx-phoenix-driver rear camera survives driver crashes QNX 8.0' -> CANopy, Faultline, qnx-hotswap, pdx-guardian surfaced; Phoenix page itself not returned",
+    "2026-11-24 web_search Q2: 'qnx-hotswap upgrade running QNX 8.0 driver without clients noticing' -> hotswap README (stable shell + swappable core, rollback), QSplintNX",
+    "2026-11-24 web_search Q3: 'qnx-recovery-lab fault-injection recovery-policy QNX 8 bounded restarts' -> Faultline, qnx-faultlab, Reflex, ctucanfd, ECU watchdog repos; qnx-recovery-lab page not returned",
+    "2026-11-24 web_search Q4: 'restartproof QNX operations interrupted before their reply' -> restartproof README and PRs",
+    "2026-11-24 web_search Q5: 'QNX resource manager driver crash transparent recovery journal replay in-flight requests' -> QNX HA client recovery library, the-qnx-quirks resmgr+HAM, pdx-guardian",
+    "2026-11-24 web_search Q6: 'Phoenix Driver rear camera survives driver crashes devpost QNX frame number continues' -> no Phoenix hit (irrelevant results); Phoenix kept as second-hand",
+    "2026-11-24 web_search Q7: 'Swift Annamalai Bershad shadow drivers recovering device drivers OSDI 2004' -> USENIX paper, LWN summary",
+    "2026-11-24 web_search Q8: 'Herder Bos Tanenbaum MINIX 3 fault injection driver recovery reincarnation server data store' -> ;login: 2010 (2.4M faults), CuriOS, OSIRIS",
+    "2026-11-24 web_search Q9: 'cellguard robot-cell supervisor QNX 8.0 restarts only crashed driver' -> not found; surfaced GUARD, qnx-healthwatch, qnx-safepulse-lab (new neighbor)",
+    "2026-11-24 web_search Q10: 'QNX driver fault injection campaign thousands of crashes zero lost duplicated requests restart resource manager' -> Faultline, qnx-faultlab, safepulse (50-crash marathon), dosekeeper; no 1e5 campaign",
+    "2026-11-24 web_search Q11: 'microkernel driver restart transparent recovery replay request log sequence numbers seL4 Genode LionsOS' -> LionsOS only (no replay-journal driver recovery found); Q12 not run for GitHub-wide generic search because Q5/Q10 already returned only the same repos (saturation of results)",
+    "not searched: Product Hunt, Hacker News (no hit expected for a QNX-driver idea); not fetched (URL not provided to this seat): Phoenix devpost, qnx-recovery-lab, cellguard, qshim, ChaosBrake, Recheck pages - their rows rest on field_scan.md / S5 claims"
+  ],
+  "neighbors_breakdown": {
+    "past_winners_or_finalists": 1,
+    "current_field": 8,
+    "papers": 2,
+    "products": 1,
+    "total": 12
+  },
+  "saturation": {
+    "hit": false,
+    "rule": "G2 mechanism AND G3 receipt must both match example genes of one top-5 cluster (S3, S1, S2, S5, S4); advisory; can kill only if S13 verifies membership.",
+    "comparison": "Candidate G2 (stacked front resmgr + request journal + replay contract + sequence numbers + supervisor + fault injector) does not match S3 G2 (supervisor/arbiter that safes an actuator on missed heartbeat; AI-proposes/kernel-gates). Candidate G3 (N injected faults, every outcome counted, recovery histogram) overlaps S3 G3 ('N injected faults ... under QEMU') and S4/S5 only on 'QEMU report'. G2 fails, so no hit. S1/S2/S5/S4 mechanisms (trace analysis, linting, run harness, medical monitor) do not match at all.",
+    "real_overlap": "SUB-restart (8 members: ctucanfd, CANopy, Phoenix, cellguard, RearGuard, Recheck, hotswap, restartproof) and S7 fault-injection (7 members) match G2 supervisor/restart and G3 counted continuity. Neither is top-5, so the rule cannot fire; saturation_map's stage4_caution states the same. Claim: clm_s4_0_05_015"
+  },
+  "borderline_note": "Clone distance 5 for the two nearest hackathon neighbors is coding-dependent: G4 ('no team-specific position') and G7 are the soft genes. Recoding either to 'different' gives 4. Verdict 'exists' also rests on the veto test 'core mechanism plus same stakes exist publicly': shadow drivers (replay into restarted driver, apps unaware) and hotswap/Phoenix (front process, zero loss) satisfy it for the mechanism, but nobody has the QNX contract + 1e5 campaign. S13 should recompute distance independently (A4.3).",
+  "thin_corpus_note": "Corpus holds only 25 past QNX projects (15 HT6 2025, 10 QNX India 2026); a low distance to past winners is weak evidence of novelty. The decisive neighbors are in the live field of this hackathon, which is still growing until 2026-12-15 and was only scanned once.",
+  "created_by": "S6",
+  "stage": 4,
+  "ts": "2026-11-24T22:30:00Z"
+}
