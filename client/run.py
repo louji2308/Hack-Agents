@@ -608,7 +608,19 @@ class Runner:
         print(f"\n[session idle: {reason}] See the session in the Console; `resume` reattaches.")
         return "stopped"
 
+    def queued_messages(self) -> int:
+        """user.message events not yet processed (processed_at is null while queued). A turn can end while
+        a message we sent is still waiting; the lead reads it next, so the work is not done."""
+        try:
+            return sum(1 for e in self.client.beta.sessions.events.list(self.sid, types=["user.message"])
+                       if as_dict(e).get("type") == "user.message" and not as_dict(e).get("processed_at"))
+        except Exception:
+            return 0
+
     def turn_ended(self) -> str | None:
+        if self.queued_messages():
+            print("\n[turn ended, but a message to the lead is still queued; keep following]")
+            return None
         if not self.attended:
             if self.outcome_active and self.nudges < MAX_NUDGES:
                 self.nudges += 1
@@ -955,6 +967,14 @@ def finish(client, runner: Runner, verdict: str) -> None:
         print("Lessons are waiting for review: python client/apply_lessons.py")
 
 
+def cmd_message(args) -> None:
+    """Send one steering message to a running session without following it (another client may be following)."""
+    client = make_client()
+    client.beta.sessions.events.send(session_id=args.session, events=[
+        {"type": "user.message", "content": [{"type": "text", "text": args.text}]}])
+    print(f"Sent to {args.session}.")
+
+
 def cmd_download(args) -> None:
     download_outputs(make_client(), args.session, Path(args.out) if args.out else None)
 
@@ -991,6 +1011,10 @@ def main() -> None:
     r.add_argument("--max-iterations", type=int, help="outcome grader iterations for --outcome, 1-20")
     r.add_argument("--yes", action="store_true", help="do not ask before changing the budget")
     r.set_defaults(func=cmd_resume)
+    m = sub.add_parser("message", help="send one steering message to a session (does not follow it)")
+    m.add_argument("--session", required=True)
+    m.add_argument("--text", required=True)
+    m.set_defaults(func=cmd_message)
     d = sub.add_parser("download", help="download /mnt/session/outputs/ of a session")
     d.add_argument("--session", required=True)
     d.add_argument("--out", help="target folder (default client/runs/<session>/outputs)")

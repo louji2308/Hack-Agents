@@ -405,6 +405,23 @@ check("kickoff carries restore command and operator plan",
       "tar -xzf /mnt/session/uploads/prior/prior_state.tar.gz -C /workspace" in text and text.endswith("Stages 3-4 only."))
 check("restore command passes the bash policy", run.bash_policy("tar -xzf /mnt/session/uploads/prior/prior_state.tar.gz -C /workspace")[0] == "allow")
 
+
+# ------------------------------------------------------------------ a queued steering message keeps the client following
+with tempfile.TemporaryDirectory() as td:
+    run.RUNS_DIR = Path(td)
+    queued = {"id": "um1", "type": "user.message", "processed_at": None, "content": [{"type": "text", "text": "new plan"}]}
+    script = [{"id": "e1", "type": "session.status_idle", "stop_reason": {"type": "end_turn"}},
+              {"id": "e2", "type": "session.status_running"},
+              {"id": "e3", "type": "session.status_idle", "stop_reason": {"type": "end_turn"}}]
+    fq = FakeClient([script], [[queued]], [], {})
+    rq = run.Runner(fq, "sesn_q2", attended=False, rubric_file_id=None, max_iterations=3, run_meta={})
+    calls = {"n": 0}
+    def fake_queued():
+        calls["n"] += 1
+        return 1 if calls["n"] == 1 else 0   # queued at the first end_turn, processed by the second
+    rq.queued_messages = fake_queued
+    check("queued message: first end_turn keeps following, second is done", rq.follow(None) == "done" and calls["n"] == 2)
+
 # findings 7, 8, 10, 11: scoring
 k1 = score.ranks_from_placements({"A": "finalist", "B": "finalist", "C": "none", "D": "none", "E": "none", "F": "none"})
 check("review 7a: worst ranking scores 0 top-3", score.top_k_hit_rate({"C": 1, "D": 2, "E": 3, "F": 4, "A": 5, "B": 6}, k1) == 0.0)
