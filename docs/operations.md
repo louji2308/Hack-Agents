@@ -75,7 +75,20 @@ client/runs/SESSION_ID/
 
 Files created only through bash **cannot be reconstructed** from those calls. The manifest lists missed edits and paths touched only by bash; inspect it before claiming an export is complete. Reading history is not model-token generation, but still involves account access and sensitive data.
 
-To restore an exported workspace into a new staged session, pass the directory containing the reconstructed workspace contents to `run.py start --prior`, normally `client/runs/SESSION_ID/workspace/workspace/`. Supply the usual brief, benchmarks, event, and budget flags too. A new session and uploads need separate approval.
+To restore an exported workspace into a new staged session, first copy only the reconstructed `/workspace` contents to a separate staging folder **outside `client/runs/`**. The client deliberately refuses uploads from that private log directory, including its subdirectories.
+
+For example, in PowerShell, replace `SESSION_ID` and prepare a new temporary folder:
+
+```powershell
+$staging = Join-Path ([System.IO.Path]::GetTempPath()) ("hack-agents-prior-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $staging | Out-Null
+Get-ChildItem -LiteralPath "client/runs/SESSION_ID/workspace/workspace" -Force |
+  Copy-Item -Destination $staging -Recurse -Force
+```
+
+Review that folder for credentials, answer keys, private source material, and unnecessary files before uploading. Do not copy the session's parent directory, thread logs, or approval history.
+
+Pass `--prior "$staging"` to `python client/run.py start` alongside the usual brief, benchmarks, event, run-store, and budget flags. Choose `--mvp` only if you want the reduced workflow; a full run requires your own full-orchestrator deployment. A new session and uploads need separate approval.
 
 ## Multiple accounts
 
