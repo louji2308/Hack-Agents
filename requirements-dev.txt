@@ -1,0 +1,7 @@
+# Offline validation dependencies. No credentials or API access required.
+# Run: python -m pip install -r requirements-dev.txt
+# Then: python tests/validate.py
+#       python tests/test_client.py
+PyYAML>=6.0,<7
+jsonschema>=4.0,<5
+pytest>=8.0,<10

@@ -1,9 +1,48 @@
 # Secrets and private scoring material: never commit (CLAUDE.md rule 4)
 .env
+.env.*
+!.env.example
+!.env.*.example
 client/keys/
 client/lesson_queue/
+*.pem
+*.key
 
 # Local run logs (full session events, approvals, downloaded outputs)
 client/runs/
+*.log
 
+# Python bytecode, virtual environments, and packaging output
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+/build/
+/dist/
+
+# Test, lint, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Local editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Optional isolated working copies
+/.worktrees/
+/worktrees/
