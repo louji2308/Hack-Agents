@@ -8,4 +8,4 @@ Session `sesn_01URhNys9ke1LgALWYmxs9hZ`, full orchestrator, run unattended on 20
 21 candidates (9 supplied, 12 generated blind), 20 distance reports, 4 finalists (cand_1_03, cand_1_06, cand_1_10, cand_1_13).
 The export was rebuilt at no token cost by `client/export_session.py`. Files created only with bash are listed in `export_manifest.json`. They remain in the paused session.
 
-`spike-logs/` holds copies of the four Stage 5 spike thread logs: code, outputs, result JSON and claims, exactly as recorded. The sandbox files themselves were never exported. The finalist dossiers built from this evidence are in `results/qnx-global-hackathon/`.
+`spike-logs/` holds copies of the four Stage 5 spike thread logs: code, outputs, result JSON and claims, exactly as recorded. The sandbox files themselves were never exported. The finalist dossiers built from this evidence are in [../../finalists/](../../finalists/).

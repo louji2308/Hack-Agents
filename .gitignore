@@ -5,6 +5,7 @@
 !.env.*.example
 client/keys/
 client/lesson_queue/
+claude-lock.local*.json
 *.pem
 *.key
 

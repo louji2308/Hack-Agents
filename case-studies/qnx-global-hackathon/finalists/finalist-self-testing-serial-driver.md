@@ -240,7 +240,7 @@ Analogy for novelty: the built-in test of an avionics line-replaceable unit, app
 ## Sources
 Root: `C:\Users\LOUJAN B\Workspace\grandmaster\`. WS = `client\runs\sesn_01URhNys9ke1LgALWYmxs9hZ\workspace\workspace\`.
 - `hackathon_brief.md` = `inputs\qnx-global-hackathon\hackathon_brief.md`
-- `level6-hackathon-grandmaster-build-file.md` (Parts 1.3, 1.4); `skills\dossier-template\SKILL.md`; `rubrics\level6-dossier.md`
+- [Build specification](../../../docs/spec/build-file.md) (Parts 1.3, 1.4); `skills\dossier-template\SKILL.md`; `rubrics\level6-dossier.md`
 - `s3-bit-fmeda-uart.json` = WS`candidates\gen1\S3\s3-bit-fmeda-uart.json` (the source of cand_1_10, per the spike log @10:39:26Z: `source_genome`). WS`candidates\gen1\S4\fmeda-measured-dc.json` became the absorbed variant cand_1_14.
 - `distance/cand_1_10.json` = WS`candidates\distance\cand_1_10.json`
 - `cand_1_10_stage4.md`, `cand_1_10_L2_unblock.md`, `L1_screen_S7.md` = WS`candidates\audit\`

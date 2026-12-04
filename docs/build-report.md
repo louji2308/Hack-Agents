@@ -1,5 +1,17 @@
 # BUILD_REPORT
 
+> Historical implementation report, originally written on 2026-11-24. The early status and
+> risk statements below describe that point in the build; the later operations log records
+> subsequent SDK installation and real sessions. For current instructions, use
+> [Getting started](getting-started.md) and [Operations](operations.md).
+>
+> Organization update (2026-12-04): this file was `BUILD_REPORT.md`; the specification is now
+> [spec/build-file.md](spec/build-file.md), builder prompts are
+> [spec/builder-prompts.md](spec/builder-prompts.md), and QNX inputs/results are consolidated in
+> [the case study](../case-studies/qnx-global-hackathon/README.md).
+> Paths and account/session details in the historical log remain as originally recorded.
+> `BUILD_REPORT D2`-style references elsewhere retain the decision IDs below.
+
 Build file **v1.2** (2026-11-24). Status: **Phases 1–3 done; Phase 4 (MVP) applied on 2026-11-24** (16 resources, IDs in `claude-lock.json`).
 Installed: `ant` 2.13.0 (`~/.local/bin`, checksum-verified). Not yet done: SDK install, corpus seeding, any session, any commit.
 

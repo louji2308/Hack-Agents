@@ -163,7 +163,7 @@ The person who loses is the product-security engineer on a QNX gateway or ECU wh
 ## Sources
 All paths are under `C:\Users\LOUJAN B\Workspace\grandmaster\`. RUN = `client\runs\sesn_01URhNys9ke1LgALWYmxs9hZ\workspace\workspace\`.
 - BRIEF: `inputs\qnx-global-hackathon\hackathon_brief.md` (§1–7, plus the appendix sections "Key dates" and "Low-level Software")
-- LADDER: `level6-hackathon-grandmaster-build-file.md` §1.3–1.4; template `skills\dossier-template\SKILL.md`; rubric `rubrics\level6-dossier.md`
+- LADDER: [build specification](../../../docs/spec/build-file.md) §1.3–1.4; template `skills\dossier-template\SKILL.md`; rubric `rubrics\level6-dossier.md`
 - CAND: `RUN\candidates\gen1\S4\tpm-measured-boot-broker.json`
 - DIST: `RUN\candidates\distance\cand_1_13.json`; DIST-0_02, DIST-1_02, DIST-1_05: `RUN\candidates\distance\cand_0_02.json`, `cand_1_02.json`, `cand_1_05.json`
 - AUD4: `RUN\candidates\audit\cand_1_13_stage4.md`; AUDL2: `RUN\candidates\audit\cand_1_13_L2_unblock.md`; L1S: `RUN\candidates\audit\L1_screen_S7.md`

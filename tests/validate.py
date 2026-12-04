@@ -33,7 +33,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
-SPEC = ROOT / "level6-hackathon-grandmaster-build-file.md"
+SPEC = ROOT / "docs" / "spec" / "build-file.md"
 PLATFORM = Path(__file__).resolve().parent / "platform_schemas"
 VERBOSE = "--verbose" in sys.argv
 

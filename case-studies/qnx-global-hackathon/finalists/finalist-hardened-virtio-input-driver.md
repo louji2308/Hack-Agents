@@ -164,7 +164,7 @@ The person who loses is the integrator of a mixed-criticality vehicle or hypervi
 ## Sources
 All paths are under `C:\Users\LOUJAN B\Workspace\grandmaster\`. SESS = `client\runs\sesn_01URhNys9ke1LgALWYmxs9hZ\`; RUN = `SESS\workspace\workspace\`.
 - BRIEF: `inputs\qnx-global-hackathon\hackathon_brief.md` (§2–7, plus the appendix sections "Key dates" and "Low-level Software")
-- LADDER: `level6-hackathon-grandmaster-build-file.md` §1.3–1.4; template `skills\dossier-template\SKILL.md`; rubric `rubrics\level6-dossier.md`
+- LADDER: [build specification](../../../docs/spec/build-file.md) §1.3–1.4; template `skills\dossier-template\SKILL.md`; rubric `rubrics\level6-dossier.md`
 - GEN: genome `devh-virtio-hostile` (S2 generator, written as `/workspace/candidates/gen1/S2/devh-virtio-hostile.json`), recorded in `SESS\threads\sthr_01Hs2dnPezAwXcaZQCkHRass.jsonl` (the file is not in the local snapshot)
 - FIN: `state/finalists.md` and the reworded pitch, as written by the lead and recorded in `SESS\events.jsonl` (2026-11-24T10:26Z and 10:36Z)
 - DIST: `RUN\candidates\distance\cand_1_06.json`

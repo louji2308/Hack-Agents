@@ -180,7 +180,7 @@ From `cand_1_03_L2_unblock.md` §3 and §5, `cand_1_03_stage4.md` §6 and `contr
 ## Sources
 Files (base `C:\Users\LOUJAN B\Workspace\grandmaster\`):
 - `inputs\qnx-global-hackathon\hackathon_brief.md`
-- `level6-hackathon-grandmaster-build-file.md` (Parts 1.2–1.4)
+- [Build specification](../../../docs/spec/build-file.md) (Parts 1.2–1.4)
 - `skills\dossier-template\SKILL.md`
 - `rubrics\level6-dossier.md`
 - `client\runs\sesn_01URhNys9ke1LgALWYmxs9hZ\workspace\workspace\candidates\distance\cand_1_03.json`

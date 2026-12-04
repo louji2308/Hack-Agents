@@ -2,13 +2,15 @@
 
 Two prompts. Use **Prompt 1** in Claude Code (recommended: it can read the build file, write the repo, fetch the live docs and run checks). Use **Prompt 2** in any Claude chat with web search, or in Claude Code, to prepare the input files and test sets.
 
+Repository paths below are relative to the repository root, not this document's folder. Original `BUILD_REPORT` decision identifiers are retained in the extracted configurations.
+
 ---
 
 ## PROMPT 1 — Agent Builder (paste into Claude Code, in a repo that contains the build file)
 
 ```text
 You are building a multi-agent system on Claude Managed Agents from a written
-specification. The specification is `level6-hackathon-grandmaster-build-file.md` in this
+specification. The specification is `docs/spec/build-file.md` in this
 repository (the "build file"). It is the single source of truth.
 
 RULES
@@ -24,9 +26,9 @@ RULES
    docs (overview, agent-setup, tools, skills, multiagent-orchestration, workflow-runs,
    define-outcomes, memory, files, budgets, vaults) and compare them with Part 12 of the
    build file. Where a field name, limit, model ID or beta header differs, follow the
-   docs and record the difference in BUILD_REPORT.md.
+   docs and record the difference in docs/build-report.md.
 4. If the build file is ambiguous or contradicts itself, do not guess silently. Pick the
-   most conservative reading, and list it in BUILD_REPORT.md under "Decisions needed".
+   most conservative reading, and list it in docs/build-report.md under "Decisions needed".
 5. Do not run `ant apply`, create sessions, upload files or spend money without asking
    me first. Never write a secret into the repo.
 6. Work in phases. At the end of each phase, stop, give me a 5-line summary, and wait.
@@ -80,7 +82,7 @@ Write and run tests/validate.py that checks:
 - the 12 Laws appear verbatim in the lead prompt;
 - custom tool names don't start with mcp__ or ant__ and don't match built-in tool names;
 - budget amounts are whole-cent strings.
-Fix failures. Then write BUILD_REPORT.md with: a table mapping every generated file to
+Fix failures. Then write docs/build-report.md with: a table mapping every generated file to
 its source section; deviations from the live docs; decisions needed; and the MVP subset.
 STOP.
 
